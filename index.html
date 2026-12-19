@@ -770,6 +770,13 @@ html[lang="ja"] .cliff-line,
 html[lang="ja"] .metric-card .mc-d{word-break:normal;overflow-wrap:break-word;}
 .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;}
 @media (max-width:345px){.metric-grid{grid-template-columns:1fr;}}
+.share-x-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;margin:0 0 14px;padding:0 14px;
+  border-radius:14px;border:1px solid rgba(231,194,125,.42);background:rgba(231,194,125,.07);color:var(--gold-2);
+  font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.01em;line-height:1.3;cursor:pointer;
+  transition:background .2s,border-color .2s,transform .1s;}
+.share-x-btn:hover{background:rgba(231,194,125,.14);border-color:var(--gold);}
+.share-x-btn:active{transform:scale(.985);}
+.share-x-btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px;}
 .metric-card{position:relative;border-radius:18px;padding:12px 11px 11px;border:1px solid rgba(231,194,125,.38);
   background:radial-gradient(180px 90px at 88% 0%, rgba(231,194,125,.17), transparent 70%),linear-gradient(180deg,#211a45,#131029);
   box-shadow:0 10px 24px rgba(0,0,0,.28);overflow:hidden;}
@@ -3294,6 +3301,9 @@ function renderTeaser(){
   });
   html += '</div>';
 
+  // 4-b) X(트위터) 결과 공유 버튼 — 핵심 지표 1개 + 사이트 링크
+  html += '<button type="button" class="share-x-btn" data-action="share-x">' + t('𝕏 내 결과 공유하기', '𝕏 結果をシェアする') + '</button>';
+
   // 5) blurred / mosaic cliffhanger right above the CTA
   html += '<div class="cliff-card">'
     + '<p class="cc-eyebrow"><img class="fox-mini" src="assets/fox-01.png" alt="" width="22" height="22"> ' + t('백여우가 직전에서 멈췄어요', '白狐が直前で止まりました') + '</p>';
@@ -3549,6 +3559,34 @@ function scrollToPay(){
   } catch(e){}
 }
 
+/* ---------- 무료 맛보기 결과 X(트위터) 공유 ---------- */
+var SHARE_SITE_URL = 'https://wolhadang-aigf.vercel.app';
+function shareTeaser(){
+  var id = state.productId;
+  var metrics = (state.teaser && state.teaser.metrics) ? state.teaser.metrics : [];
+  var m = metrics[0] || {};
+  var val = (m.v !== undefined && m.v !== null) ? String(m.v) : '';
+  var unit = m.unit ? String(m.unit) : '';
+  var url = isJa() ? (SHARE_SITE_URL + '/?lang=ja') : SHARE_SITE_URL;
+  var text;
+  if (isJa()){
+    var jaHead = id === 'love' ? 'あの人の本音の惹かれ温度は' + val + unit + 'だった'
+      : id === 'year2027' ? '私の2027年運勢スコアは' + val + unit + 'だった'
+      : 'ふたりの縁の温度は' + val + unit + 'だった';
+    var jaTag = id === 'love' ? ' #恋愛占い' : (id === 'match' ? ' #相性占い' : '');
+    text = '【月下堂・白狐の韓国四柱推命】' + jaHead + '🦊🌙 今韓国で人気のサジュ、20秒で無料お試しできるよ👇 ' + url + ' #四柱推命 #韓国占い #月下堂' + jaTag;
+  } else {
+    var koHead = id === 'love' ? '내 연애운 속마음 끌림 온도는 ' + val + unit + ' 나왔어'
+      : id === 'year2027' ? '내 2027년 대박운 지수는 ' + val + unit + ' 나왔어'
+      : '우리 두 사람 인연 온도는 ' + val + unit + ' 나왔어';
+    var koTag = id === 'love' ? ' #연애운' : (id === 'match' ? ' #궁합' : '');
+    text = '【월하당 · 백여우 사주】 ' + koHead + ' 🦊🌙 생년월일만 넣으면 20초 무료 맛보기 가능! 👇 ' + url + ' #월하당 #사주 #백여우사주' + koTag;
+  }
+  var shareUrl = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+  window.open(shareUrl, '_blank', 'noopener');
+  return shareUrl;
+}
+
 /* ---------- 결제 버튼 ---------- */
 function handlePay(kind){
   var url = kind === 'gumroad'
@@ -3618,6 +3656,8 @@ function boot(){
         doUnlock();
       } else if (action === 'pay'){
         handlePay(btn.getAttribute('data-kind'));
+      } else if (action === 'share-x'){
+        shareTeaser();
       } else if (action === 'print'){
         window.print();
       }
@@ -5000,7 +5040,7 @@ var API = {
   buildReportLove: buildReportLove, buildReport2027: buildReport2027, buildReportMatch: buildReportMatch,
   makeRng: makeRng,
   _state: state,
-  _ui: { openProduct: openProduct, renderInput: renderInput, renderLoading: renderLoading, renderTeaser: renderTeaser, renderLock: renderLock, handleStart: handleStart, doUnlock: doUnlock, verifyLicenseKey: verifyLicenseKey, looksLikeLicenseKey: looksLikeLicenseKey, renderReport: renderReport, handlePay: handlePay, renderGreeting: renderGreeting, renderIntro: renderIntro, vnAdvance: vnAdvance, closeSheet: closeSheet }
+  _ui: { openProduct: openProduct, renderInput: renderInput, renderLoading: renderLoading, renderTeaser: renderTeaser, renderLock: renderLock, handleStart: handleStart, doUnlock: doUnlock, verifyLicenseKey: verifyLicenseKey, looksLikeLicenseKey: looksLikeLicenseKey, renderReport: renderReport, handlePay: handlePay, shareTeaser: shareTeaser, renderGreeting: renderGreeting, renderIntro: renderIntro, vnAdvance: vnAdvance, closeSheet: closeSheet }
 };
 if (typeof window !== 'undefined') window.Wolhadang = API;
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
