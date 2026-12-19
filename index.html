@@ -1674,7 +1674,7 @@ function ojaSummaryHtml(A){
   if (isJa()){
     var sJa = ELEMENTS_JA[A.strongest], wJa = ELEMENTS_JA[A.weakest];
     var absentJa = A.absent.length
-      ? '命式に現れない五行は ' + A.absent.map(function(i){ return ELEMENTS_JA[i].ko + '（' + ELEMENTS_JA[i].hanja + '）'; }).join('、') + ' です。'
+      ? '命式に現れない五行は ' + A.absent.map(function(i){ return ELEMENTS_JA[i].ko + '（' + ELEM_JA_READ[i] + '）'; }).join('、') + ' です。'
       : '五つの五行すべてが命式に揃っています。';
     var weakJa = (A.absent.indexOf(A.weakest) !== -1)
       ? wJa.ko + 'の気が命式にまったくありません'
@@ -3402,6 +3402,8 @@ var BRANCH_JA_NOTE = [
   '広い海のように包容力と感受性が深い場所'
 ];
 
+var ELEM_JA_READ = ['もく', 'か', 'ど', 'こん', 'すい'];
+
 var ELEMENTS_JA = [
   {
     ko:'木', hanja:'木', core:'成長・始まり・企画', emoji:'🌿',
@@ -3955,7 +3957,7 @@ function jaOjaHtml(A){
   var rows = '';
   for (var i = 0; i < 5; i++){
     var w = A.counts[i] === 0 ? 0 : Math.max(A.pct[i], 6);
-    rows += '<div class="oja-row el-' + i + '"><span class="oja-name"><b>' + ELEMENTS_JA[i].ko + '</b> ' + ELEMENTS_JA[i].hanja + '</span>'
+    rows += '<div class="oja-row el-' + i + '"><span class="oja-name"><b>' + ELEMENTS_JA[i].ko + '</b> ' + ELEM_JA_READ[i] + '</span>'
       + '<div class="oja-bar"><div class="oja-fill" style="width:' + w + '%"></div></div>'
       + '<span class="oja-num">' + A.counts[i] + '個・' + A.pct[i] + '%</span></div>';
   }
@@ -4113,7 +4115,7 @@ function buildReportLoveJa(A, P, rng, now){
   if (P){
     var stP = STEM_DETAIL_JA[P.stem.ko];
     h1 += paragraph('<span class="hl">' + pwho + 'の日干は ' + jaStemLabel(P) + ' — 「' + stP.title + '」</span>です。' + stP.essence + ' 恋に向き合うあの人はこんな人です。' + stP.love);
-    h1 += paragraph(pwho + 'の命式で最も強い気は' + ELEMENTS_JA[P.strongest].ko + '、' + ELEMENTS_JA[P.weakest].ko + 'の気が最も弱い部分です。' + ELEMENTS_JA[P.strongest].strongLove + ' ' + ELEMENTS_JA[P.weakest].weakLove);
+    h1 += paragraph(pwho + 'の命式で最も強い気は' + ELEMENTS_JA[P.strongest].ko + '（' + ELEM_JA_READ[P.strongest] + '）、' + ELEMENTS_JA[P.weakest].ko + '（' + ELEM_JA_READ[P.weakest] + '）の気が最も弱い部分です。' + ELEMENTS_JA[P.strongest].strongLove + ' ' + ELEMENTS_JA[P.weakest].weakLove);
     var relP = stemRel(A.dayS, P.dayS);
     h1 += paragraph('二人の日干 — ' + A.stem.hanja + 'と' + P.stem.hanja + 'の関係を見ると、' + jaStemPairText(relP, who, pwho, A.stem));
     h1 += '<p><b>あの人がまだ言えていないこと</b></p>';
@@ -4345,7 +4347,7 @@ function buildReport2027Ja(A, rng, now){
     + '<div class="mini-tile"><p class="mt-k">幸運のアイテム</p><p class="mt-v">' + weakEl.item + '</p><p class="mt-d">バッグ・机・部屋の一角に置くと良いです</p></div>'
     + '<div class="mini-tile"><p class="mt-k">幸運の食べ物</p><p class="mt-v">' + weakEl.food + '</p><p class="mt-d">無理のない範囲で</p></div>'
     + '<div class="mini-tile"><p class="mt-k">幸運の数字</p><p class="mt-v">' + luckyNum + ' · ' + (luckyNum + 1) + ' · ' + luckyNum2 + '</p><p class="mt-d">大切な日に少し重ねてみてください</p></div>'
-    + '<div class="mini-tile"><p class="mt-k">あなたを活かす気</p><p class="mt-v">' + suppElem.ko + '（' + suppElem.hanja + '）</p><p class="mt-d">つらいときは ' + suppElem.fix + '</p></div>'
+    + '<div class="mini-tile"><p class="mt-k">あなたを活かす気</p><p class="mt-v">' + suppElem.ko + '（' + ELEM_JA_READ[(A.dayElem + 4) % 5] + '）</p><p class="mt-d">つらいときは ' + suppElem.fix + '</p></div>'
     + '</div>';
   h6 += insight('<strong>2027年のひとこと：</strong> 「' + pick(rng, YEAR_QUOTES_JA) + '」');
   chapters.push({ num:'第6章', title:'2027年 幸運の鍵', html:h6 });
