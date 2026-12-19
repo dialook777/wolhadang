@@ -123,9 +123,28 @@ h1,h2,h3,h4,p{margin-top:0;}
   background:linear-gradient(135deg,#d4314e,#8f1a37);color:#fff5e4;border:1px solid rgba(246,223,174,.3);
   box-shadow:0 6px 18px rgba(194,40,67,.3);
 }
+.lang-switch{
+  display:inline-flex;align-items:center;gap:2px;flex:none;margin-left:2px;padding:3px;
+  border:1px solid var(--line-soft);border-radius:999px;background:rgba(255,255,255,.03);
+}
+.lang-btn{
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;cursor:pointer;
+  font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.02em;line-height:1;
+  color:var(--muted);padding:5px 8px;border-radius:999px;
+  transition:color .2s, background .2s;
+}
+.lang-btn:hover{color:var(--gold-2);}
+.lang-btn.is-active{background:rgba(231,194,125,.18);color:var(--gold-2);box-shadow:inset 0 0 0 1px rgba(231,194,125,.4);}
+.lang-sep{color:rgba(231,194,125,.35);font-size:10px;line-height:1;}
+html[lang="ja"] .seller-link{display:none !important;}
+@media (max-width:400px){
+  .lang-btn{font-size:11px;padding:5px 6px;}
+  .header-inner{gap:8px;}
+}
 @media (min-width:760px){
   .nav{display:flex;margin-left:auto;}
   .header-cta{margin-left:8px;}
+  .lang-switch{margin-left:4px;}
   .header-inner{height:70px;}
 }
 
@@ -744,12 +763,17 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
       <span class="brand-moon" aria-hidden="true"></span>
       <span class="brand-text"><strong>월하당</strong><span>月下堂</span></span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#products">운세 상품</a>
-      <a href="#how">이용 방법</a>
-      <a href="#faq">자주 묻는 질문</a>
+    <nav class="nav" aria-label="주요 메뉴" data-i18n-aria="nav-aria">
+      <a href="#products" data-i18n="nav-products">운세 상품</a>
+      <a href="#how" data-i18n="nav-how">이용 방법</a>
+      <a href="#faq" data-i18n="nav-faq">자주 묻는 질문</a>
     </nav>
-    <a class="header-cta" href="#products">운세 보기</a>
+    <a class="header-cta" href="#products" data-i18n="nav-cta">운세 보기</a>
+    <div class="lang-switch" role="group" aria-label="언어 선택" data-i18n-aria="lang-aria">
+      <button type="button" class="lang-btn is-active" data-set-lang="ko" aria-pressed="true">한국어</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+    </div>
   </div>
 </header>
 
@@ -757,24 +781,24 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">🌙 웹툰으로 읽는 프리미엄 사주·타로</p>
-        <h1>밤이 깊을수록,<br><em>별은 더 선명해지니까</em></h1>
-        <p class="hero-sub">월하당(月下堂)은 전통 사주 명리와 타로의 언어를 웹툰처럼 읽히는 이야기로 풀어냅니다. 생년월일 하나로, 당신만의 별자리를 읽어드릴게요.</p>
+        <p class="eyebrow" data-i18n="hero-eyebrow">🌙 웹툰으로 읽는 프리미엄 사주·타로</p>
+        <h1 data-i18n="hero-h1">밤이 깊을수록,<br><em>별은 더 선명해지니까</em></h1>
+        <p class="hero-sub" data-i18n="hero-sub">월하당(月下堂)은 전통 사주 명리와 타로의 언어를 웹툰처럼 읽히는 이야기로 풀어냅니다. 생년월일 하나로, 당신만의 별자리를 읽어드릴게요.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#products">오늘의 운세 보기 <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#product-2027">2027 신년운세 미리보기</a>
+          <a class="btn btn-primary" href="#products" data-i18n="hero-cta1">오늘의 운세 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#product-2027" data-i18n="hero-cta2">2027 신년운세 미리보기</a>
         </div>
         <ul class="hero-points">
-          <li><span aria-hidden="true">☾</span> 만세력 기반 사주 계산</li>
-          <li><span aria-hidden="true">✎</span> 무료 맛보기 제공</li>
-          <li><span aria-hidden="true">⚡</span> 결제 후 즉시 열람</li>
+          <li data-i18n="hero-point1"><span aria-hidden="true">☾</span> 만세력 기반 사주 계산</li>
+          <li data-i18n="hero-point2"><span aria-hidden="true">✎</span> 무료 맛보기 제공</li>
+          <li data-i18n="hero-point3"><span aria-hidden="true">⚡</span> 결제 후 즉시 열람</li>
         </ul>
       </div>
       <div class="hero-visual">
         <figure class="hero-frame">
-          <img src="assets/hero.png" alt="달빛 눈 내리는 한옥 툇마루, 남색 벨벳 쿠션 위에 도도하게 앉아 황금빛 타로 카드를 띄운 월하당 백여우 일러스트" width="756" height="1344">
+          <img src="assets/hero.png" alt="달빛 눈 내리는 한옥 툇마루, 남색 벨벳 쿠션 위에 도도하게 앉아 황금빛 타로 카드를 띄운 월하당 백여우 일러스트" data-i18n-attr="hero-img-alt" data-i18n-val="alt:月明かりの雪が降る韓屋の縁側、紺色のベルベットクッションの上で優雅に座り、金色のタロットカードを浮かべる月下堂の白狐イラスト" width="756" height="1344">
           <span class="seal" aria-hidden="true">月下堂</span>
-          <figcaption class="hero-tag"><span>月下堂</span>달 아래에서, 당신의 이야기를 읽다</figcaption>
+          <figcaption class="hero-tag" data-i18n="hero-tag"><span>月下堂</span>달 아래에서, 당신의 이야기를 읽다</figcaption>
         </figure>
       </div>
     </div>
@@ -784,12 +808,12 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">FOR YOU</p>
-        <h2>오늘, 별이 건네는 세 가지 이야기</h2>
-        <p class="section-sub">궁금한 주제를 고르세요. 무료 맛보기로 먼저 확인하고, 마음에 들면 프리미엄 리포트를 열람할 수 있어요.</p>
+        <h2 data-i18n="products-h2">오늘, 별이 건네는 세 가지 이야기</h2>
+        <p class="section-sub" data-i18n="products-sub">궁금한 주제를 고르세요. 무료 맛보기로 먼저 확인하고, 마음에 들면 프리미엄 리포트를 열람할 수 있어요.</p>
         <div class="ornament" aria-hidden="true"><span></span><b>☾</b><span></span></div>
       </div>
       <div class="product-grid" id="productGrid">
-        <noscript><p style="text-align:center;color:#a79fc0;">운세 상품을 보려면 JavaScript를 켜 주세요.</p></noscript>
+        <noscript><p style="text-align:center;color:#a79fc0;">운세 상품을 보려면 JavaScript를 켜 주세요. / 運勢テーマを見るにはJavaScriptを有効にしてください。</p></noscript>
       </div>
     </div>
   </section>
@@ -798,25 +822,25 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">HOW TO</p>
-        <h2>세 번의 탭, 별을 읽는 시간</h2>
-        <p class="section-sub">복잡한 가입도, 앱 설치도 필요 없어요. 생년월일만 입력하면 바로 시작됩니다.</p>
+        <h2 data-i18n="how-h2">세 번의 탭, 별을 읽는 시간</h2>
+        <p class="section-sub" data-i18n="how-sub">복잡한 가입도, 앱 설치도 필요 없어요. 생년월일만 입력하면 바로 시작됩니다.</p>
         <div class="ornament" aria-hidden="true"><span></span><b>☾</b><span></span></div>
       </div>
       <ol class="steps">
         <li class="step-card">
           <span class="step-num" aria-hidden="true">壹</span>
-          <h3>상품 선택 &amp; 생년월일 입력</h3>
-          <p>궁금한 운세를 고르고 생년월일·태어난 시간을 입력하세요. 시간을 몰라도 시주를 제외하고 풀이해 드려요. 궁합은 두 사람의 정보를 함께 넣어요.</p>
+          <h3 data-i18n="step1-h3">상품 선택 &amp; 생년월일 입력</h3>
+          <p data-i18n="step1-p">궁금한 운세를 고르고 생년월일·태어난 시간을 입력하세요. 시간을 몰라도 시주를 제외하고 풀이해 드려요. 궁합은 두 사람의 정보를 함께 넣어요.</p>
         </li>
         <li class="step-card">
           <span class="step-num" aria-hidden="true">貳</span>
-          <h3>무료 맛보기로 사주 확인</h3>
-          <p>사주 원국(천간·지지)과 오행 밸런스를 자동으로 계산하고, 별이 들려주는 맛보기 이야기 세 토막을 무료로 보여드려요.</p>
+          <h3 data-i18n="step2-h3">무료 맛보기로 사주 확인</h3>
+          <p data-i18n="step2-p">사주 원국(천간·지지)과 오행 밸런스를 자동으로 계산하고, 별이 들려주는 맛보기 이야기 세 토막을 무료로 보여드려요.</p>
         </li>
         <li class="step-card">
           <span class="step-num" aria-hidden="true">參</span>
-          <h3>결제 후 열람코드로 전체 열람</h3>
-          <p>카카오페이로 상품 금액을 정확히 송금하고 송금자명·상품명을 인스타그램 DM으로 보내면 확인 후 열람코드를 보내드려요. 받은 열람코드를 입력하면 잠겨 있던 프리미엄 리포트가 화면에서 바로 펼쳐집니다.</p>
+          <h3 data-i18n="step3-h3">결제 후 열람코드로 전체 열람</h3>
+          <p data-i18n="step3-p">카카오페이로 상품 금액을 정확히 송금하고 송금자명·상품명을 인스타그램 DM으로 보내면 확인 후 열람코드를 보내드려요. 받은 열람코드를 입력하면 잠겨 있던 프리미엄 리포트가 화면에서 바로 펼쳐집니다.</p>
         </li>
       </ol>
     </div>
@@ -826,29 +850,29 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">FAQ</p>
-        <h2>궁금한 것들</h2>
+        <h2 data-i18n="faq-h2">궁금한 것들</h2>
         <div class="ornament" aria-hidden="true"><span></span><b>☾</b><span></span></div>
       </div>
       <div class="faq">
         <details>
-          <summary>생년월일은 양력인가요, 음력인가요?</summary>
-          <p class="faq-a">입력은 <b>양력 생년월일</b> 기준이에요. 음력 생일이신 분은 네이버 등에서 ‘음력-양력 변환기’로 양력 날짜를 확인한 뒤 입력해 주세요. 절기 경계일(입춘·경칩 등)은 ±1일 정도 오차가 있을 수 있어요.</p>
+          <summary data-i18n="faq1-q">생년월일은 양력인가요, 음력인가요?</summary>
+          <p class="faq-a" data-i18n="faq1-a">입력은 <b>양력 생년월일</b> 기준이에요. 음력 생일이신 분은 네이버 등에서 ‘음력-양력 변환기’로 양력 날짜를 확인한 뒤 입력해 주세요. 절기 경계일(입춘·경칩 등)은 ±1일 정도 오차가 있을 수 있어요.</p>
         </details>
         <details>
-          <summary>태어난 시간을 모르면 어떻게 하나요?</summary>
-          <p class="faq-a">‘모름’을 선택하시면 시주(時柱)를 제외한 년·월·일 3주(6글자)로 풀이해요. 시주가 빠진 만큼 조금 더 넓은 결로 읽지만, 리포트는 똑같이 열람하실 수 있어요.</p>
+          <summary data-i18n="faq2-q">태어난 시간을 모르면 어떻게 하나요?</summary>
+          <p class="faq-a" data-i18n="faq2-a">‘모름’을 선택하시면 시주(時柱)를 제외한 년·월·일 3주(6글자)로 풀이해요. 시주가 빠진 만큼 조금 더 넓은 결로 읽지만, 리포트는 똑같이 열람하실 수 있어요.</p>
         </details>
         <details>
-          <summary>결제 후 리포트는 어떻게 받나요?</summary>
-          <p class="faq-a">카카오페이로 해당 상품의 정확한 금액을 송금하신 뒤, 송금자명과 상품명을 인스타그램 DM으로 보내주시면 확인 후 열람코드를 보내드려요. 받으신 열람코드를 입력하면 화면에서 즉시 프리미엄 리포트가 열리고, 같은 기기에서는 다시 들어와도 열람 상태가 유지돼요.</p>
+          <summary data-i18n="faq3-q">결제 후 리포트는 어떻게 받나요?</summary>
+          <p class="faq-a" data-i18n="faq3-a">카카오페이로 해당 상품의 정확한 금액을 송금하신 뒤, 송금자명과 상품명을 인스타그램 DM으로 보내주시면 확인 후 열람코드를 보내드려요. 받으신 열람코드를 입력하면 화면에서 즉시 프리미엄 리포트가 열리고, 같은 기기에서는 다시 들어와도 열람 상태가 유지돼요.</p>
         </details>
         <details>
-          <summary>환불이 가능한가요?</summary>
-          <p class="faq-a">보이는 즉시 전달되는 디지털 콘텐츠 특성상, 열람을 시작한 뒤에는 환불이 어려워요. 열람 전 궁금한 점은 인스타그램 DM으로 편하게 문의해 주세요.</p>
+          <summary data-i18n="faq4-q">환불이 가능한가요?</summary>
+          <p class="faq-a" data-i18n="faq4-a">보이는 즉시 전달되는 디지털 콘텐츠 특성상, 열람을 시작한 뒤에는 환불이 어려워요. 열람 전 궁금한 점은 인스타그램 DM으로 편하게 문의해 주세요.</p>
         </details>
         <details>
-          <summary>이 리포트는 얼마나 정확한가요?</summary>
-          <p class="faq-a">월하당은 전통 사주 명리학의 만세력 계산(천간·지지·오행·십신)을 바탕으로, 이를 현대적인 storytelling으로 재해석한 <b>오락·참고용 콘텐츠</b>를 제공해요. 의료·법률·투자 등 중요한 결정의 근거로는 사용하지 마세요.</p>
+          <summary data-i18n="faq5-q">이 리포트는 얼마나 정확한가요?</summary>
+          <p class="faq-a" data-i18n="faq5-a">월하당은 전통 사주 명리학의 만세력 계산(천간·지지·오행·십신)을 바탕으로, 이를 현대적인 storytelling으로 재해석한 <b>오락·참고용 콘텐츠</b>를 제공해요. 의료·법률·투자 등 중요한 결정의 근거로는 사용하지 마세요.</p>
         </details>
       </div>
     </div>
@@ -856,10 +880,10 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
 
   <section class="cta-band">
     <div class="cta-inner">
-      <p class="eyebrow">달이 오늘의 답을 알고 있다면</p>
-      <h2>지금 내 별이 궁금하다면,<br>달 아래로 오세요</h2>
-      <p>무료 맛보기까지 20초면 충분해요.</p>
-      <a class="btn btn-gold" href="#products">운세 상품 보러 가기 <span aria-hidden="true">→</span></a>
+      <p class="eyebrow" data-i18n="cta-eyebrow">달이 오늘의 답을 알고 있다면</p>
+      <h2 data-i18n="cta-h2">지금 내 별이 궁금하다면,<br>달 아래로 오세요</h2>
+      <p data-i18n="cta-p">무료 맛보기까지 20초면 충분해요.</p>
+      <a class="btn btn-gold" href="#products" data-i18n="cta-btn">운세 상품 보러 가기 <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
@@ -871,22 +895,22 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
       <strong>월하당</strong><span>月下堂</span>
     </div>
     <ul class="biz-info">
-      <li><b>상호명</b> 월하당(月下堂)</li>
-      <li><b>대표</b> ○○○</li>
-      <li><b>사업자등록번호</b> 000-00-00000</li>
-      <li><b>통신판매업신고</b> 제0000-○○○호</li>
-      <li><b>주소</b> 서울특별시 ○○구 ○○로 00, 0층</li>
-      <li><b>문의</b> hello@wolhadang.example</li>
+      <li><b data-i18n="footer-biz-brand">상호명</b> <span data-i18n="footer-biz-brand-v">월하당(月下堂)</span></li>
+      <li><b data-i18n="footer-biz-ceo">대표</b> ○○○</li>
+      <li><b data-i18n="footer-biz-reg">사업자등록번호</b> <span data-i18n="footer-biz-reg-v">000-00-00000</span></li>
+      <li><b data-i18n="footer-biz-mail">통신판매업신고</b> <span data-i18n="footer-biz-mail-v">제0000-○○○호</span></li>
+      <li><b data-i18n="footer-biz-addr">주소</b> <span data-i18n="footer-biz-addr-v">서울특별시 ○○구 ○○로 00, 0층</span></li>
+      <li><b data-i18n="footer-biz-contact">문의</b> hello@wolhadang.example</li>
     </ul>
-    <p class="disclaimer">월하당의 모든 리포트는 전통 사주 명리학을 현대적으로 재해석한 오락·참고용 콘텐츠이며, 의료·법률·투자·재무 등 중요한 결정의 근거가 될 수 없습니다. 입력하신 생년월일 정보는 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다. · 이용약관(준비 중) · 개인정보처리방침(준비 중)</p>
+    <p class="disclaimer" data-i18n="footer-disclaimer">월하당의 모든 리포트는 전통 사주 명리학을 현대적으로 재해석한 오락·참고용 콘텐츠이며, 의료·법률·투자·재무 등 중요한 결정의 근거가 될 수 없습니다. 입력하신 생년월일 정보는 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다. · 이용약관(준비 중) · 개인정보처리방침(준비 중)</p>
     <div class="footer-bottom">
       <div class="footer-links">
         <a href="https://instagram.com/wolhadang_official" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.threads.net/@wolhadang_official" target="_blank" rel="noopener">Threads</a>
-        <a href="mailto:hello@wolhadang.example">이메일 문의</a>
+        <a href="mailto:hello@wolhadang.example" data-i18n="footer-link-mail">이메일 문의</a>
       </div>
       <div class="footer-links">
-        <span>© 2026 월하당(月下堂). All rights reserved.</span>
+        <span data-i18n="footer-copy">© 2026 월하당(月下堂). All rights reserved.</span>
         <button type="button" class="seller-link" id="openSellerNote">판매자 안내</button>
       </div>
     </div>
@@ -898,12 +922,12 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
   <div class="sheet-backdrop" id="sheetBackdrop"></div>
   <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <header class="sheet-head">
-      <button type="button" class="sheet-icon-btn" id="sheetBack" aria-label="뒤로 가기">←</button>
+      <button type="button" class="sheet-icon-btn" id="sheetBack" aria-label="뒤로 가기" data-i18n-aria="sheet-back-aria">←</button>
       <div class="sheet-title-wrap">
-        <p class="sheet-eyebrow" id="sheetEyebrow">무료 맛보기</p>
-        <h2 class="sheet-title" id="sheetTitle">운세 리포트</h2>
+        <p class="sheet-eyebrow" id="sheetEyebrow" data-i18n="sheet-eyebrow">무료 맛보기</p>
+        <h2 class="sheet-title" id="sheetTitle" data-i18n="sheet-title">운세 리포트</h2>
       </div>
-      <button type="button" class="sheet-icon-btn" id="sheetClose" aria-label="닫기">✕</button>
+      <button type="button" class="sheet-icon-btn" id="sheetClose" aria-label="닫기" data-i18n-aria="sheet-close-aria">✕</button>
     </header>
     <div class="sheet-body" id="sheetBody"></div>
   </div>
@@ -953,6 +977,19 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
  * ============================================================ */
 (function(){
 'use strict';
+
+/* ------------------------------------------------------------
+ * 0-a. 言語設定 (한국어 / 日本語)
+ *    - 기본: 한국어 (lang === 'ko')
+ *    - URL에 ?lang=ja 가 있으면 日本語로 동작해요.
+ * ------------------------------------------------------------ */
+var LANG = 'ko';
+try {
+  if (typeof location !== 'undefined' && location.search && /[?&]lang=ja(?:&|$)/.test(String(location.search))) LANG = 'ja';
+} catch(e){}
+function isJa(){ return LANG === 'ja'; }
+function t(ko, ja){ return LANG === 'ja' ? ja : ko; }
+function pL(koArr, jaArr){ return LANG === 'ja' ? jaArr : koArr; }
 
 /* ------------------------------------------------------------
  * 0. CONFIG — 판매 전 여기만 바꾸면 돼요
@@ -1259,17 +1296,19 @@ function dayPillarIndex(y, m, d){
   return mod(jdn + 49, 60);  // 2024-01-01 = 갑자일(0) 검증 완료
 }
 
+var SIGNS_KO = ['물병자리', '물고기자리', '양자리', '황소자리', '쌍둥이자리', '게자리', '사자자리', '처녀자리', '천칭자리', '전갈자리', '사수자리', '염소자리'];
+var SIGNS_JA = ['みずがめ座', 'うお座', 'おひつじ座', 'おうし座', 'ふたご座', 'かに座', 'しし座', 'おとめ座', 'てんびん座', 'さそり座', 'いて座', 'やぎ座'];
 function starSign(m, d){
   var cuts = [
-    [1, 20, '물병자리'], [2, 19, '물고기자리'], [3, 21, '양자리'], [4, 20, '황소자리'],
-    [5, 21, '쌍둥이자리'], [6, 22, '게자리'], [7, 23, '사자자리'], [8, 24, '처녀자리'],
-    [9, 24, '천칭자리'], [10, 24, '전갈자리'], [11, 23, '사수자리'], [12, 22, '염소자리']
+    [1, 20, 0], [2, 19, 1], [3, 21, 2], [4, 20, 3],
+    [5, 21, 4], [6, 22, 5], [7, 23, 6], [8, 24, 7],
+    [9, 24, 8], [10, 24, 9], [11, 23, 10], [12, 22, 11]
   ];
-  var sign = '염소자리';
+  var idx = 11; // 염소자리
   for (var i = 0; i < cuts.length; i++){
-    if (m > cuts[i][0] || (m === cuts[i][0] && d >= cuts[i][1])) sign = cuts[i][2];
+    if (m > cuts[i][0] || (m === cuts[i][0] && d >= cuts[i][1])) idx = cuts[i][2];
   }
-  return sign;
+  return isJa() ? SIGNS_JA[idx] : SIGNS_KO[idx];
 }
 
 function tenGod(dayStem, targetElem, targetPol){
@@ -1285,45 +1324,49 @@ function tenGod(dayStem, targetElem, targetPol){
 
 var HAP6 = [[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
 var HAP6_NAMES = ['자축합','인해합','묘술합','진유합','사신합','오미합'];
+var HAP6_NAMES_JA = ['子丑合','寅亥合','卯戌合','辰酉合','巳申合','午未合'];
 var TRIADS = [[8,0,4],[11,3,7],[2,6,10],[5,9,1]];
 var TRIAD_NAMES = ['신자진 수국','해묘미 목국','인오술 화국','사유축 금국'];
+var TRIAD_NAMES_JA = ['申子辰 水局','亥卯未 木局','寅午戌 火局','巳酉丑 金局'];
 var CLASH = [[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]];
 var CLASH_NAMES = ['자오충','축미충','인신충','묘유충','진술충','사해충'];
+var CLASH_NAMES_JA = ['子午冲','丑未冲','寅申冲','卯酉冲','辰戌冲','巳亥冲'];
 
 function branchRel(a, b){
-  if (a === b) return { type:'same', label:'같은 지지', name: BRANCHES[a].ko + BRANCHES[a].hanja };
+  if (a === b) return { type:'same', label: t('같은 지지', '同じ地支'), name: isJa() ? BRANCHES[a].hanja : BRANCHES[a].ko + BRANCHES[a].hanja };
   var i;
   for (i = 0; i < 6; i++){
     if ((HAP6[i][0] === a && HAP6[i][1] === b) || (HAP6[i][0] === b && HAP6[i][1] === a))
-      return { type:'hap', label:'육합', name: HAP6_NAMES[i] };
+      return { type:'hap', label: t('육합', '六合'), name: isJa() ? HAP6_NAMES_JA[i] : HAP6_NAMES[i] };
   }
   for (i = 0; i < 6; i++){
     if ((CLASH[i][0] === a && CLASH[i][1] === b) || (CLASH[i][0] === b && CLASH[i][1] === a))
-      return { type:'chung', label:'충', name: CLASH_NAMES[i] };
+      return { type:'chung', label: t('충', '冲'), name: isJa() ? CLASH_NAMES_JA[i] : CLASH_NAMES[i] };
   }
   for (i = 0; i < 4; i++){
     if (TRIADS[i].indexOf(a) !== -1 && TRIADS[i].indexOf(b) !== -1)
-      return { type:'samhap', label:'삼합', name: TRIAD_NAMES[i] };
+      return { type:'samhap', label: t('삼합', '三合'), name: isJa() ? TRIAD_NAMES_JA[i] : TRIAD_NAMES[i] };
   }
-  return { type:'neutral', label:'무난한 기류', name: '' };
+  return { type:'neutral', label: t('무난한 기류', '穏やかな気流'), name: '' };
 }
 
 var STEM_HAP = [[0,5],[1,6],[2,7],[3,8],[4,9]];
 var STEM_HAP_NAMES = ['갑기합','을경합','병신합','정임합','무계합'];
+var STEM_HAP_NAMES_JA = ['甲己合','乙庚合','丙辛合','丁壬合','戊癸合'];
 
 function stemRel(a, b){
-  if (a === b) return { type:'same', label:'같은 천간', name: STEMS[a].ko + STEMS[b].ko };
+  if (a === b) return { type:'same', label: t('같은 천간', '同じ天干'), name: isJa() ? STEMS[a].hanja + STEMS[b].hanja : STEMS[a].ko + STEMS[b].ko };
   for (var i = 0; i < 5; i++){
     if ((STEM_HAP[i][0] === a && STEM_HAP[i][1] === b) || (STEM_HAP[i][0] === b && STEM_HAP[i][1] === a))
-      return { type:'hap', label:'천간합', name: STEM_HAP_NAMES[i] };
+      return { type:'hap', label: t('천간합', '天干合'), name: isJa() ? STEM_HAP_NAMES_JA[i] : STEM_HAP_NAMES[i] };
   }
   var ea = STEMS[a].elem, eb = STEMS[b].elem;
   var rel = mod(eb - ea, 5);
-  if (rel === 0) return { type:'sameElem', label:'같은 오행', name: ELEMENTS[ea].ko + ELEMENTS[ea].hanja };
-  if (rel === 1) return { type:'produce', label:'상생(내가 생하는)', name:'' };
-  if (rel === 4) return { type:'producedBy', label:'상생(나를 생하는)', name:'' };
-  if (rel === 2) return { type:'control', label:'상극(내가 제어하는)', name:'' };
-  return { type:'controlled', label:'상극(나를 제어하는)', name:'' };
+  if (rel === 0) return { type:'sameElem', label: t('같은 오행', '同じ五行'), name: isJa() ? ELEMENTS_JA[ea].ko : ELEMENTS[ea].ko + ELEMENTS[ea].hanja };
+  if (rel === 1) return { type:'produce', label: t('상생(내가 생하는)', '相生（自分が生む）'), name:'' };
+  if (rel === 4) return { type:'producedBy', label: t('상생(나를 생하는)', '相生（自分を生む）'), name:'' };
+  if (rel === 2) return { type:'control', label: t('상극(내가 제어하는)', '相剋（自分が制する）'), name:'' };
+  return { type:'controlled', label: t('상극(나를 제어하는)', '相剋（自分が制される）'), name:'' };
 }
 
 function computeSaju(inp){
@@ -1380,11 +1423,11 @@ function computeSaju(inp){
     dayS: dayS, dayB: dayB,
     stem: stem, branch: branch,
     dayElem: stem.elem, dayPol: stem.pol,
-    detail: STEM_DETAIL[stem.ko],
+    detail: isJa() ? STEM_DETAIL_JA[stem.ko] : STEM_DETAIL[stem.ko],
     counts: counts, total: total, pct: pct,
     strongest: strongest, weakest: weakest, tiedStrongest: tiedStrongest, absent: absent,
     yang: yang, yin: yin,
-    zodiac: BRANCHES[ym.yearB].animal + '띠',
+    zodiac: isJa() ? BRANCH_JA_ANIMAL[ym.yearB] + '年' : BRANCHES[ym.yearB].animal + '띠',
     sign: starSign(m, d),
     allStems: allStems, allBranches: allBranches,
     sajuYear: ym.sajuYear
@@ -1397,9 +1440,9 @@ function monthGanji(y, m){
     y: y, m: m,
     s: ym.monthS, b: ym.monthB,
     stem: STEMS[ym.monthS], branch: BRANCHES[ym.monthB],
-    label: y + '년 ' + m + '월',
-    shortLabel: m + '월',
-    ganji: STEMS[ym.monthS].ko + BRANCHES[ym.monthB].ko,
+    label: isJa() ? (y + '年' + m + '月') : (y + '년 ' + m + '월'),
+    shortLabel: isJa() ? (m + '月') : (m + '월'),
+    ganji: isJa() ? (STEMS[ym.monthS].hanja + BRANCHES[ym.monthB].hanja) : (STEMS[ym.monthS].ko + BRANCHES[ym.monthB].ko),
     ganjiHanja: STEMS[ym.monthS].hanja + BRANCHES[ym.monthB].hanja + '月'
   };
 }
@@ -1578,6 +1621,13 @@ function matchData(A, B){
 }
 
 function matchGrade(score){
+  if (isJa()){
+    if (score >= 92) return { title:'天与の縁', line:'赤い糸が二重に巻かれた縁', desc:'二つの命式が互いを輝かせる場所で出会いました。ありふれた相性ではなく、星がことさらに長く見つめている縁です。' };
+    if (score >= 84) return { title:'息ぴったりの相性', line:'言わなくても通じる間柄', desc:'似ているところと違うところが絶妙に噛み合います。一緒にいるとエネルギーが満ちてくる、長く続けやすい相性です。' };
+    if (score >= 74) return { title:'王道の相性', line:'努力するほど深まる縁', desc:'生まれつきの合は固くなくても、互いを理解しようとするぶんだけ深まる関係です。時間がこの相性のいちばんの味方になってくれます。' };
+    if (score >= 64) return { title:'テンポのいい相性', line:'違うから惹かれ合う間柄', desc:'二人はかなり温度の違う人です。その違いが最初はときめきで、時にはぶつかりにもなりますが — 歩み寄っていく過程そのものがこの縁の魅力です。' };
+    return { title:'不思議な縁', line:'互いに似ていくゆっくりした恋', desc:'すぐには熱くなりませんが、一度心を開けば誰よりも長くそばにいる縁です。急がないぶんだけ強くなります。' };
+  }
   if (score >= 92) return { title:'천생연분', line:'붉은 실이 두 번 감긴 인연', desc:'두 사주가 서로를 빛나게 하는 자리에서 만났어요. 흔해 빠진 궁합이 아니라, 별이 유난히 오래 바라보는 인연입니다.' };
   if (score >= 84) return { title:'찰떡궁합', line:'말 안 해도 통하는 사이', desc:'닮은 점과 다른 점이 절묘하게 맞물려요. 함께 있을 때 에너지가 차오르는, 오래가기 좋은 궁합이에요.' };
   if (score >= 74) return { title:'정석 궁합', line:'노력할수록 깊어지는 인연', desc:'타고난 합은 단단하지 않아도, 서로를 이해하려는 만큼 깊어지는 관계예요. 시간이 이 궁합의 가장 좋은 편이 되어 줍니다.' };
@@ -1601,6 +1651,11 @@ function gwaWa(w){ return w + (hasBatchim(w) ? '과' : '와'); }
 function whoOf(p, fallback){
   if (!p || !p.name) return fallback;
   var n = p.name;
+  if (isJa()){
+    if (/さん$/.test(n)) return n;
+    if (n === '私' || n === 'あなた' || n === 'あの人' || n === '相手' || n === 'お相手' || n === '彼' || n === '彼女') return n;
+    return n + 'さん';
+  }
   if (/님$/.test(n)) return n;
   if (n === '나' || n === '너' || n === '그 사람' || n === '사람' || n === '상대' || n === '상대방' || n === '오빠' || n === '언니') return n;
   return n + '님';
@@ -1612,6 +1667,16 @@ function bullets(arr){ return '<ul class="bullet-list">' + arr.map(function(x){ 
 function pad2(n){ return (n < 10 ? '0' : '') + n; }
 
 function ojaSummaryHtml(A){
+  if (isJa()){
+    var sJa = ELEMENTS_JA[A.strongest], wJa = ELEMENTS_JA[A.weakest];
+    var absentJa = A.absent.length
+      ? '命式に現れない五行は ' + A.absent.map(function(i){ return ELEMENTS_JA[i].ko + '（' + ELEMENTS_JA[i].hanja + '）'; }).join('、') + ' です。'
+      : '五つの五行すべてが命式に揃っています。';
+    var weakJa = (A.absent.indexOf(A.weakest) !== -1)
+      ? wJa.ko + 'の気が命式にまったくありません'
+      : wJa.ko + 'の気が ' + A.counts[A.weakest] + '個で最も弱いです';
+    return '<b>' + sJa.ko + 'の気が ' + A.counts[A.strongest] + '個（' + A.pct[A.strongest] + '%）</b>で最も強く、<b>' + weakJa + '</b>。' + absentJa;
+  }
   var s = ELEMENTS[A.strongest], w = ELEMENTS[A.weakest];
   var absentTxt = A.absent.length
     ? '원국에 보이지 않는 오행은 ' + A.absent.map(function(i){ return ELEMENTS[i].ko + '(' + ELEMENTS[i].hanja + ')'; }).join(', ') + '.'
@@ -1727,7 +1792,9 @@ function year2027Info(A){
   else if (relYb.type === 'samhap') luckScore += 0.3;
   else if (relYb.type === 'chung') luckScore -= 0.4;
   var yearStars = Math.max(1, Math.min(5, Math.round(luckScore)));
-  var moneyLines = ['', '지갑을 단단히 닫고, 실질 자산에 집중해야 하는 해예요.', '새는 곳을 막는 사람이 이기는 해예요.', '버는 만큼 지키는 게 관건인 해예요.', '꾸준히 모으면 두툼해지는, 저축이 맛을 보이는 해예요.', '돈이 직접 굴러 들어오는, 몇 년에 한 번 오는 해예요.'];
+  var moneyLines = isJa()
+    ? ['', '財布をしっかり閉じて、実質的な資産に集中すべき年です。', '漏れる場所を塞いだ人が勝つ年です。', '稼ぐぶんだけ守ることが鍵になる年です。', 'コツコツ貯めると厚みが出る、貯蓄が実感できる年です。', 'お金が直接転がり込む、数年におきに来る年です。']
+    : ['', '지갑을 단단히 닫고, 실질 자산에 집중해야 하는 해예요.', '새는 곳을 막는 사람이 이기는 해예요.', '버는 만큼 지키는 게 관건인 해예요.', '꾸준히 모으면 두툼해지는, 저축이 맛을 보이는 해예요.', '돈이 직접 굴러 들어오는, 몇 년에 한 번 오는 해예요.'];
   return {
     ys: ys, yb: yb, godY: godY, godYb: godYb, relYb: relYb,
     wealthElem: wealthElem, outputElem: outputElem, wc: wc, oc: oc,
@@ -1750,10 +1817,10 @@ function loveMonthInfo(A, month){
   if (loveStars.indexOf(godB) !== -1) score += 0.8;
   if (god === '상관' || god === '겁재') score -= 0.6;
   var label, cls;
-  if (score >= 4.2){ label = '💌 연락이 문을 두드리는 달'; cls = 'hot'; }
-  else if (score >= 2.4){ label = '🌤️ 흐름이 열리는 달'; cls = 'open'; }
-  else if (score >= -0.4){ label = '🌫️ 잔잔한 달'; cls = 'calm'; }
-  else { label = '⚡ 흔들림·전환의 달'; cls = 'caution'; }
+  if (score >= 4.2){ label = t('💌 연락이 문을 두드리는 달', '💌 連絡の扉が開く月'); cls = 'hot'; }
+  else if (score >= 2.4){ label = t('🌤️ 흐름이 열리는 달', '🌤️ 流れが開く月'); cls = 'open'; }
+  else if (score >= -0.4){ label = t('🌫️ 잔잔한 달', '🌫️ 穏やかな月'); cls = 'calm'; }
+  else { label = t('⚡ 흔들림·전환의 달', '⚡ 揺れ・転換の月'); cls = 'caution'; }
   return { rel: rel, god: god, godB: godB, score: score, label: label, cls: cls, isLoveStar: isLoveStar };
 }
 
@@ -1785,11 +1852,11 @@ function month2027Line(A, month, info){
 }
 
 function month2027Tag(info){
-  if (info.stars <= 2) return '⚠️ 주의';
-  if (info.wealth >= 3.2) return '💰 재물';
-  if (info.godS === '정관' || info.godS === '편관' || info.godS === '정인' || info.godS === '편인') return '📈 성장';
-  if (info.godS === '식신' || info.godS === '상관' || info.godS === '편재' || info.godS === '정재') return '✨ 활동';
-  return '🌙 안정';
+  if (info.stars <= 2) return t('⚠️ 주의', '⚠️ 注意');
+  if (info.wealth >= 3.2) return t('💰 재물', '💰 財運');
+  if (info.godS === '정관' || info.godS === '편관' || info.godS === '정인' || info.godS === '편인') return t('📈 성장', '📈 成長');
+  if (info.godS === '식신' || info.godS === '상관' || info.godS === '편재' || info.godS === '정재') return t('✨ 활동', '✨ 活動');
+  return t('🌙 안정', '🌙 安定');
 }
 
 function moneyMonthNote(god){
@@ -2042,6 +2109,7 @@ function pickN(rng, arr, n){
  * 9. 무료 맛보기 (티저) 빌더
  * ------------------------------------------------------------ */
 function teaserLove(A, P, rng){
+  if (isJa()) return teaserLoveJa(A, P, rng);
   var who = whoOf(A, '당신');
   var st = A.detail;
   var s = ELEMENTS[A.strongest], w = ELEMENTS[A.weakest];
@@ -2060,6 +2128,7 @@ function teaserLove(A, P, rng){
 }
 
 function teaser2027(A, rng){
+  if (isJa()) return teaser2027Ja(A, rng);
   var yi = year2027Info(A);
   var who = whoOf(A, '당신');
   var s = ELEMENTS[A.strongest], w = ELEMENTS[A.weakest];
@@ -2070,6 +2139,7 @@ function teaser2027(A, rng){
 }
 
 function teaserMatch(A, B, rng){
+  if (isJa()) return teaserMatchJa(A, B, rng);
   var Awho = whoOf(A, '당신'), Bwho = whoOf(B, '상대방');
   var md = matchData(A, B), grade = matchGrade(md.score);
   var p1 = '<span class="hl">' + Awho + '의 일간은 ' + A.stem.hanja + '(' + A.stem.ko + ') — ‘' + A.detail.title + '’.</span> ' + A.detail.essence;
@@ -2088,6 +2158,7 @@ function buildTeaser(id, A, B, P, rng){
  * 10. 프리미엄 리포트 빌더 — 연애·재회
  * ------------------------------------------------------------ */
 function buildReportLove(A, P, rng, now){
+  if (isJa()) return buildReportLoveJa(A, P, rng, now);
   var who = whoOf(A, '당신');
   var pwho = P ? whoOf(P, '그 사람') : '그 사람';
   var st = A.detail;
@@ -2221,6 +2292,7 @@ function buildReportLove(A, P, rng, now){
  * 11. 프리미엄 리포트 빌더 — 2027 정미년 신년운세·재물운
  * ------------------------------------------------------------ */
 function buildReport2027(A, rng, now){
+  if (isJa()) return buildReport2027Ja(A, rng, now);
   var who = whoOf(A, '당신');
   var yi = year2027Info(A);
   var strongEl = ELEMENTS[A.strongest], weakEl = ELEMENTS[A.weakest];
@@ -2339,6 +2411,7 @@ function buildReport2027(A, rng, now){
  * 12. 프리미엄 리포트 빌더 — 두 사람 궁합·인연
  * ------------------------------------------------------------ */
 function buildReportMatch(A, B, md, rng, now){
+  if (isJa()) return buildReportMatchJa(A, B, md, rng, now);
   var Awho = whoOf(A, '당신'), Bwho = whoOf(B, '상대방');
   var grade = matchGrade(md.score);
   var chapters = [];
@@ -2498,19 +2571,20 @@ function showToast(msg){
 function fmtPrice(n){ return n.toLocaleString('ko-KR') + '원'; }
 
 function productCardHtml(p){
-  var price = p.price.toLocaleString('ko-KR');
+  var q = prodL(p);
+  var price = isJa() ? q.priceLabel : p.price.toLocaleString('ko-KR');
   return '<article class="product-card" id="product-' + (p.anchor || p.id) + '">'
     + '<div class="product-media">'
-    + '<span class="badge ' + p.badgeClass + '">' + p.badge + '</span>'
-    + '<img src="' + p.image + '" alt="' + p.imageAlt + '" loading="lazy" width="' + (p.imgW || 864) + '" height="' + (p.imgH || 1152) + '">'
+    + '<span class="badge ' + q.badgeClass + '">' + q.badge + '</span>'
+    + '<img src="' + p.image + '" alt="' + q.imageAlt + '" loading="lazy" width="' + (p.imgW || 864) + '" height="' + (p.imgH || 1152) + '">'
     + '</div>'
     + '<div class="product-body">'
-    + '<p class="product-emoji">' + p.emoji + ' ' + p.chapters.length + '장의 프리미엄 리포트</p>'
-    + '<h3 class="product-title">' + p.title + '</h3>'
-    + '<p class="product-hook">' + p.hook + '</p>'
-    + '<div class="product-tags">' + p.tags.map(function(t){ return '<span>' + t + '</span>'; }).join('') + '</div>'
-    + '<div class="product-price"><p class="price">' + price + '<small>원</small></p><p class="price-note">무료 맛보기 포함<br>결제 후 즉시 열람</p></div>'
-    + '<button type="button" class="btn btn-primary btn-block" data-open-product="' + p.id + '">' + p.emoji + ' 이 운세 보기</button>'
+    + '<p class="product-emoji">' + p.emoji + ' ' + t(p.chapters.length + '장의 프리미엄 리포트', '全' + q.chapters.length + '章のプレミアムレポート') + '</p>'
+    + '<h3 class="product-title">' + q.title + '</h3>'
+    + '<p class="product-hook">' + q.hook + '</p>'
+    + '<div class="product-tags">' + q.tags.map(function(tg){ return '<span>' + tg + '</span>'; }).join('') + '</div>'
+    + '<div class="product-price"><p class="price">' + price + '<small>' + t('원', 'USD') + '</small></p><p class="price-note">' + t('무료 맛보기 포함<br>결제 후 즉시 열람', '無料おためし付き<br>決済後すぐに閲覧') + '</p></div>'
+    + '<button type="button" class="btn btn-primary btn-block" data-open-product="' + p.id + '">' + p.emoji + ' ' + t('이 운세 보기', 'この運勢を見る') + '</button>'
     + '</div></article>';
 }
 
@@ -2611,27 +2685,30 @@ function vnTypewrite(text){
 
 function renderCutscene(kind){
   var p = getProduct(state.productId);
+  var q = prodL(p);
   var isGreeting = (kind === 'greeting');
-  var text = isGreeting ? VN_GREETING.text : (VN_INTRO.lines[p.id] || VN_INTRO_FALLBACK);
-  var img = isGreeting ? VN_GREETING.image : VN_INTRO.image;
-  var alt = isGreeting ? VN_GREETING.alt : VN_INTRO.alt;
-  var eyebrow = isGreeting ? VN_GREETING.eyebrow : VN_INTRO.eyebrow;
-  var speaker = isGreeting ? VN_GREETING.speaker : VN_INTRO.speaker;
-  var btnLabel = isGreeting ? VN_GREETING.button : VN_INTRO.button;
+  var vg = isJa() ? VN_GREETING_JA : VN_GREETING;
+  var vi = isJa() ? VN_INTRO_JA : VN_INTRO;
+  var text = isGreeting ? vg.text : (vi.lines[p.id] || (isJa() ? VN_INTRO_FALLBACK_JA : VN_INTRO_FALLBACK));
+  var img = isGreeting ? vg.image : vi.image;
+  var alt = isGreeting ? vg.alt : vi.alt;
+  var eyebrow = isGreeting ? vg.eyebrow : vi.eyebrow;
+  var speaker = isGreeting ? vg.speaker : vi.speaker;
+  var btnLabel = isGreeting ? vg.button : vi.button;
   var nextAction = isGreeting ? 'vn-intro' : 'vn-input';
   var view = isGreeting ? 'greeting' : 'intro';
   setCutsceneMode(true);
-  setSheetHead(eyebrow, p.title, false);
+  setSheetHead(eyebrow, q.title, false);
   var html = '<div class="vn" id="vn" data-cut="' + view + '" data-action="vn-skip">'
     + '<img class="vn-art" src="' + img + '" alt="' + alt + '" width="756" height="1344">'
     + '<div class="vn-vignette"></div>'
     + vnMotesHtml()
     + '<p class="vn-orn"><span class="brand-moon" aria-hidden="true"></span>' + eyebrow + '</p>'
-    + '<button type="button" class="vn-close" data-action="close-sheet" aria-label="닫기">✕</button>'
+    + '<button type="button" class="vn-close" data-action="close-sheet" aria-label="' + t('닫기', '閉じる') + '">✕</button>'
     + '<div class="vn-bottom">'
     + '<div class="vn-dialogue is-typing" id="vnDialogue"><p class="vn-speaker">🦊 ' + speaker + '</p>'
     + '<p class="vn-text" id="vnText">' + esc(text) + '</p>'
-    + '<p class="vn-hint" id="vnHint" hidden>▼ 탭해서 계속</p></div>'
+    + '<p class="vn-hint" id="vnHint" hidden>' + t('▼ 탭해서 계속', '▼ タップして続く') + '</p></div>'
     + '<button type="button" class="btn btn-primary btn-block vn-next" id="vnNextBtn" data-action="' + nextAction + '" hidden>' + esc(btnLabel) + ' <span aria-hidden="true">→</span></button>'
     + '</div></div>';
   $('sheetBody').innerHTML = html;
@@ -2668,10 +2745,12 @@ function closeSheet(){
 
 /* ---------- 입력 폼 ---------- */
 function hourOptionsHtml(){
-  var opts = '<option value="">모름 — 시주 제외하고 풀이</option>';
+  var opts = '<option value="">' + t('모름 — 시주 제외하고 풀이', '不明 — 時柱を除いて占う') + '</option>';
   for (var h = 0; h < 24; h++){
     var hb = Math.floor(((h + 1) % 24) / 2);
-    var lbl = pad2(h) + ':00 ~ ' + pad2(h) + ':59 (' + BRANCHES[hb].ko + '시)';
+    var lbl = isJa()
+      ? (pad2(h) + ':00〜' + pad2(h) + ':59（' + BRANCHES[hb].hanja + 'の刻）')
+      : (pad2(h) + ':00 ~ ' + pad2(h) + ':59 (' + BRANCHES[hb].ko + '시)');
     opts += '<option value="' + h + '">' + lbl + '</option>';
   }
   return opts;
@@ -2680,46 +2759,47 @@ function hourOptionsHtml(){
 function personFieldsHtml(prefix, opts){
   var html = '';
   if (opts.showName){
-    html += '<div class="field"><label for="' + prefix + '-name">' + (opts.nameLabel || '부르는 이름') + ' <span class="opt">(선택 · 리포트에 표시돼요)</span></label>'
-      + '<input type="text" id="' + prefix + '-name" name="' + prefix + '-name" maxlength="10" placeholder="' + (opts.namePh || '예: 나윤') + '" autocomplete="off"></div>';
+    html += '<div class="field"><label for="' + prefix + '-name">' + (opts.nameLabel || t('부르는 이름', '呼び名')) + ' <span class="opt">' + t('(선택 · 리포트에 표시돼요)', '（任意・レポートに表示されます）') + '</span></label>'
+      + '<input type="text" id="' + prefix + '-name" name="' + prefix + '-name" maxlength="10" placeholder="' + (opts.namePh || t('예: 나윤', '例：さくら')) + '" autocomplete="off"></div>';
   }
-  html += '<div class="field"><label for="' + prefix + '-date">' + (opts.dateLabel || '생년월일') + ' <span class="req">필수 · 양력</span></label>'
+  html += '<div class="field"><label for="' + prefix + '-date">' + (opts.dateLabel || t('생년월일', '生年月日')) + ' <span class="req">' + t('필수 · 양력', '必須・新暦') + '</span></label>'
     + '<input type="date" id="' + prefix + '-date" name="' + prefix + '-date" min="1920-01-01" max="2026-12-31">'
-    + '<p class="field-hint">음력 생일이라면 양력으로 변환한 날짜를 입력해 주세요.</p>'
-    + '<p class="field-error" id="' + prefix + '-date-err" hidden>생년월일을 입력해 주세요.</p></div>';
+    + '<p class="field-hint">' + t('음력 생일이라면 양력으로 변환한 날짜를 입력해 주세요.', '旧暦の誕生日は新暦に変換した日付を入力してください。') + '</p>'
+    + '<p class="field-error" id="' + prefix + '-date-err" hidden>' + t('생년월일을 입력해 주세요.', '生年月日を入力してください。') + '</p></div>';
   html += '<div class="field-row">'
-    + '<div class="field"><label for="' + prefix + '-hour">태어난 시간 <span class="opt">(모르면 그대로)</span></label>'
+    + '<div class="field"><label for="' + prefix + '-hour">' + t('태어난 시간', '生まれた時間') + ' <span class="opt">' + t('(모르면 그대로)', '（わからなければそのまま）') + '</span></label>'
     + '<select id="' + prefix + '-hour" name="' + prefix + '-hour">' + hourOptionsHtml() + '</select></div>'
-    + '<div class="field"><span class="flabel">성별 <span class="opt">(선택)</span></span>'
-    + '<div class="chip-group" role="radiogroup" aria-label="성별">'
-    + '<label class="chip"><input type="radio" name="' + prefix + '-gender" value="female"><span>여성</span></label>'
-    + '<label class="chip"><input type="radio" name="' + prefix + '-gender" value="male"><span>남성</span></label>'
-    + '<label class="chip"><input type="radio" name="' + prefix + '-gender" value="" checked><span>선택 안 함</span></label>'
+    + '<div class="field"><span class="flabel">' + t('성별', '性別') + ' <span class="opt">' + t('(선택)', '（任意）') + '</span></span>'
+    + '<div class="chip-group" role="radiogroup" aria-label="' + t('성별', '性別') + '">'
+    + '<label class="chip"><input type="radio" name="' + prefix + '-gender" value="female"><span>' + t('여성', '女性') + '</span></label>'
+    + '<label class="chip"><input type="radio" name="' + prefix + '-gender" value="male"><span>' + t('남성', '男性') + '</span></label>'
+    + '<label class="chip"><input type="radio" name="' + prefix + '-gender" value="" checked><span>' + t('선택 안 함', '未選択') + '</span></label>'
     + '</div></div></div>';
   return html;
 }
 
 function renderInput(){
   var p = getProduct(state.productId);
+  var q = prodL(p);
   clearTimeout(vnTimer);
   state.vnTyping = false;
   setCutsceneMode(false);
-  setSheetHead(p.emoji + ' ' + p.badge + ' · ' + fmtPrice(p.price), p.title, false);
+  setSheetHead(p.emoji + ' ' + q.badge + ' · ' + priceText(p), q.title, false);
   var body = '';
-  body += '<div class="form-intro"><span class="fi-emoji">' + p.emoji + '</span><div><h3>' + p.title + '</h3><p>' + p.hook + '</p></div></div>';
+  body += '<div class="form-intro"><span class="fi-emoji">' + p.emoji + '</span><div><h3>' + q.title + '</h3><p>' + q.hook + '</p></div></div>';
   body += '<form class="reading-form" id="readingForm" novalidate>';
   if (p.twoPeople){
-    body += '<fieldset class="person-card"><legend><b>壹</b>나의 정보</legend>' + personFieldsHtml('a', { nameLabel:'내 이름', namePh:'예: 나윤', showName:true }) + '</fieldset>';
-    body += '<fieldset class="person-card"><legend><b>貳</b>상대방 정보</legend>' + personFieldsHtml('b', { nameLabel:'상대방 이름', namePh:'예: 그 사람', showName:true, dateLabel:'상대방 생년월일' }) + '</fieldset>';
+    body += '<fieldset class="person-card"><legend><b>壹</b>' + t('나의 정보', '本人の情報') + '</legend>' + personFieldsHtml('a', { nameLabel:t('내 이름', 'あなたの名前'), namePh:t('예: 나윤', '例：さくら'), showName:true }) + '</fieldset>';
+    body += '<fieldset class="person-card"><legend><b>貳</b>' + t('상대방 정보', 'お相手の情報') + '</legend>' + personFieldsHtml('b', { nameLabel:t('상대방 이름', 'お相手の名前'), namePh:t('예: 그 사람', '例：あの人'), showName:true, dateLabel:t('상대방 생년월일', 'お相手の生年月日') }) + '</fieldset>';
   } else {
-    body += '<fieldset class="person-card"><legend><b>壹</b>나의 정보</legend>' + personFieldsHtml('a', { showName:true, namePh:'예: 나윤' }) + '</fieldset>';
+    body += '<fieldset class="person-card"><legend><b>壹</b>' + t('나의 정보', '本人の情報') + '</legend>' + personFieldsHtml('a', { showName:true, namePh:t('예: 나윤', '例：さくら') }) + '</fieldset>';
     if (p.id === 'love'){
-      body += '<details class="partner-box"><summary>💌 그 사람 생년월일을 안다면? <small>더 정밀한 속마음 풀이</small></summary>'
-        + '<div class="partner-inner">' + personFieldsHtml('p', { showName:true, nameLabel:'그 사람 이름', namePh:'예: 그 사람', dateLabel:'그 사람 생년월일' }) + '</div></details>';
+      body += '<details class="partner-box"><summary>💌 ' + t('그 사람 생년월일을 안다면?', 'あの人の生年月日がわかるなら？') + ' <small>' + t('더 정밀한 속마음 풀이', 'より精密な本音の読み解き') + '</small></summary>'
+        + '<div class="partner-inner">' + personFieldsHtml('p', { showName:true, nameLabel:t('그 사람 이름', 'あの人の名前'), namePh:t('예: 그 사람', '例：あの人'), dateLabel:t('그 사람 생년월일', 'あの人の生年月日') }) + '</div></details>';
     }
   }
-  body += '<button type="submit" class="btn btn-primary btn-block" id="startBtn">무료 맛보기 보기 <span aria-hidden="true">→</span></button>';
-  body += '<p class="form-note">🔒 입력하신 정보는 브라우저 안에서만 계산되고 어디에도 전송되지 않아요.</p>';
+  body += '<button type="submit" class="btn btn-primary btn-block" id="startBtn">' + t('무료 맛보기 보기', '無料おためしを見る') + ' <span aria-hidden="true">→</span></button>';
+  body += '<p class="form-note">🔒 ' + t('입력하신 정보는 브라우저 안에서만 계산되고 어디에도 전송되지 않아요.', '入力された情報はブラウザ内だけで計算され、どこにも送信されません。') + '</p>';
   body += '</form>';
   $('sheetBody').innerHTML = body;
   $('sheetBody').scrollTop = 0;
@@ -2767,7 +2847,7 @@ function handleStart(){
     var pBox = document.querySelector('.partner-box');
     var pd = readPerson('p');
     if (pd && pd.date && !validateDate(pd.date)){
-      showToast('그 사람 생년월일을 다시 확인해 주세요.');
+      showToast(t('그 사람 생년월일을 다시 확인해 주세요.', 'あの人の生年月日をもう一度確認してください。'));
       return;
     }
     if (pd && pd.date && validateDate(pd.date)) pInfo = pd;
@@ -2777,7 +2857,7 @@ function handleStart(){
   if (b){
     if (!validateDate(b.date)){ showFieldError('b', true); ok = false; } else showFieldError('b', false);
   }
-  if (!ok){ showToast('생년월일을 정확히 입력해 주세요. (양력 기준)'); return; }
+  if (!ok){ showToast(t('생년월일을 정확히 입력해 주세요. (양력 기준)', '生年月日を正しく入力してください。（新暦）')); return; }
   state.A = computeSaju(a);
   state.B = b ? computeSaju(b) : null;
   state.P = pInfo ? computeSaju(pInfo) : null;
@@ -2791,15 +2871,21 @@ function handleStart(){
 var loadingTimer = null;
 function renderLoading(){
   var p = getProduct(state.productId);
+  var q = prodL(p);
   clearTimeout(vnTimer);
   state.vnTyping = false;
   setCutsceneMode(false);
-  setSheetHead(p.emoji + ' ' + p.badge + ' · 별을 읽는 중', p.title, false);
-  var lines = ['백여우가 생년월일을 만세력에 옮겨 적는 중…', '백여우가 천간과 지지를 나란히 세우는 중…', '백여우가 오행의 흐름을 꼬리 끝으로 읽는 중…', '백여우가 별빛으로 네 이야기를 쓰는 중…'];
+  setSheetHead(p.emoji + ' ' + q.badge + t(' · 별을 읽는 중', ' · 星を読んでいます'), q.title, false);
+  var lines = isJa()
+    ? ['白狐が生年月日を万年暦に書き写しています…', '白狐が天干と地支を並べています…', '白狐が五行の流れをしっぽの先で読んでいます…', '白狐が星の光であなたの物語を書いています…']
+    : ['백여우가 생년월일을 만세력에 옮겨 적는 중…', '백여우가 천간과 지지를 나란히 세우는 중…', '백여우가 오행의 흐름을 꼬리 끝으로 읽는 중…', '백여우가 별빛으로 네 이야기를 쓰는 중…'];
+  var loadingAlt = isJa()
+    ? '和室の灯りの下、金色に光る四柱のカードを前足でちょんとつつく月下堂の白狐'
+    : '한옥 방 안 촛불 아래, 황금빛으로 빛나는 사주 카드를 앞발로 톡 건드리는 월하당 백여우';
   $('sheetBody').innerHTML = '<div class="loading-view is-scene">'
-    + '<img class="loading-scene" src="assets/scene-reading.png" alt="한옥 방 안 촛불 아래, 황금빛으로 빛나는 사주 카드를 앞발로 톡 건드리는 월하당 백여우" width="756" height="1344">'
+    + '<img class="loading-scene" src="assets/scene-reading.png" alt="' + loadingAlt + '" width="756" height="1344">'
     + '<div class="loading-scrim"></div>'
-    + '<div class="loading-content"><div class="loading-moon"></div><p class="loading-title">백여우가 별을 읽는 중이에요</p><p class="loading-line" id="loadingLine">' + lines[0] + '</p></div>'
+    + '<div class="loading-content"><div class="loading-moon"></div><p class="loading-title">' + t('백여우가 별을 읽는 중이에요', '白狐が星を読んでいます') + '</p><p class="loading-line" id="loadingLine">' + lines[0] + '</p></div>'
     + '</div>';
   $('sheetBody').scrollTop = 0;
   state.view = 'loading';
@@ -2818,6 +2904,18 @@ function renderLoading(){
 
 /* ---------- 원국 · 오행 렌더 ---------- */
 function personStripHtml(S, role){
+  if (isJa()){
+    var genderTxtJa = S.gender === 'female' ? '女性' : S.gender === 'male' ? '男性' : '';
+    var bitsJa = [];
+    if (role) bitsJa.push('<span><b>' + role + '</b></span>');
+    if (S.name) bitsJa.push('<span>' + esc(S.name) + '</span>');
+    bitsJa.push('<span>' + S.y + '.' + pad2(S.m) + '.' + pad2(S.d) + '（新暦）</span>');
+    bitsJa.push('<span>' + (S.hasHour ? pad2(S.hour) + ':00 ' + BRANCHES[S.pillars.hour.b].hanja + 'の刻' : '時間不明') + '</span>');
+    if (genderTxtJa) bitsJa.push('<span>' + genderTxtJa + '</span>');
+    bitsJa.push('<span>日干 <b>' + S.stem.hanja + '（' + STEM_JA_READ[S.dayS] + '）</b></span>');
+    bitsJa.push('<span>' + S.zodiac + ' · ' + S.sign + '</span>');
+    return '<div class="person-strip">' + bitsJa.join('') + '</div>';
+  }
   var genderTxt = S.gender === 'female' ? '여성' : S.gender === 'male' ? '남성' : '';
   var bits = [];
   if (role) bits.push('<span><b>' + role + '</b></span>');
@@ -2832,6 +2930,26 @@ function personStripHtml(S, role){
 
 function pillarsHtml(A){
   var order = ['year', 'month', 'day', 'hour'];
+  if (isJa()){
+    var labelsJa = { year:'年柱', month:'月柱', day:'日柱', hour:'時柱' };
+    var colsJa = '';
+    for (var kj = 0; kj < order.length; kj++){
+      var keyJ = order[kj];
+      var plJ = A.pillars[keyJ];
+      if (!plJ){
+        colsJa += '<div class="pillar is-off"><p class="p-label">' + labelsJa[keyJ] + '</p>'
+          + '<div class="node"><strong>?</strong><small>時間不明</small></div>'
+          + '<div class="node"><strong>?</strong><small>&nbsp;</small></div></div>';
+        continue;
+      }
+      var sj = STEMS[plJ.s], bj = BRANCHES[plJ.b];
+      colsJa += '<div class="pillar"><p class="p-label">' + labelsJa[keyJ] + '</p>'
+        + '<div class="node el-' + sj.elem + '"><strong>' + sj.hanja + '</strong><small>' + STEM_JA_READ[plJ.s] + ' · ' + ELEMENTS_JA[sj.elem].ko + '</small></div>'
+        + '<div class="node el-' + bj.elem + '"><strong>' + bj.hanja + '</strong><small>' + BRANCH_JA_READ[plJ.b] + ' · ' + ELEMENTS_JA[bj.elem].ko + '</small></div>'
+        + '</div>';
+    }
+    return '<div class="pillars">' + colsJa + '</div>';
+  }
   var labels = { year:'년주', month:'월주', day:'일주', hour:'시주' };
   var cols = '';
   for (var k = 0; k < order.length; k++){
@@ -2853,10 +2971,14 @@ function pillarsHtml(A){
 }
 
 function pillarNoteHtml(A){
+  if (isJa()){
+    return '<p class="pillar-note">日柱 <b>' + A.stem.hanja + A.branch.hanja + '</b> — 日干 <b>' + A.stem.hanja + '（' + STEM_JA_READ[A.dayS] + '）</b>、「' + STEM_DETAIL_JA[A.stem.ko].title + '」・陰陽 ' + (A.yang > A.yin ? '陽（よう）優勢 ' : A.yin > A.yang ? '陰（いん）優勢 ' : '陰陽半々 ') + '(' + A.yang + ':' + A.yin + ')・' + A.zodiac + '・' + A.sign + '</p>';
+  }
   return '<p class="pillar-note">일주 <b>' + A.stem.ko + A.branch.ko + '</b> — 일간 <b>' + A.stem.hanja + '(' + A.stem.ko + ')</b>, ‘' + A.detail.title + '’ · 음양 ' + (A.yang > A.yin ? '양(陽) 우세 ' : A.yin > A.yang ? '음(陰) 우세 ' : '음양 반반 ') + '(' + A.yang + ':' + A.yin + ') · ' + A.zodiac + ' · ' + A.sign + '</p>';
 }
 
 function ojaHtml(A){
+  if (isJa()) return jaOjaHtml(A);
   var rows = '';
   for (var i = 0; i < 5; i++){
     var w = A.counts[i] === 0 ? 0 : Math.max(A.pct[i], 6);
@@ -2881,50 +3003,51 @@ function animateBars(){
 /* ---------- 무료 맛보기 ---------- */
 function renderTeaser(){
   var p = getProduct(state.productId);
+  var q = prodL(p);
   setCutsceneMode(false);
   var A = state.A, B = state.B, P = state.P;
   var rng = makeRng(state.rngSeed + '|teaser');
-  var t = buildTeaser(p.id, A, B, P, rng);
-  state.teaser = t;
-  setSheetHead('무료 맛보기 · ' + p.title, p.title, true);
+  var teaser = buildTeaser(p.id, A, B, P, rng);
+  state.teaser = teaser;
+  setSheetHead(t('무료 맛보기 · ' + q.title, '無料おためし · ' + q.title), q.title, true);
   var html = '';
 
-  html += personStripHtml(A, p.twoPeople ? '나' : null);
-  if (B) html += personStripHtml(B, '상대방');
-  if (P) html += personStripHtml(P, '그 사람');
+  html += personStripHtml(A, p.twoPeople ? t('나', 'あなた') : null);
+  if (B) html += personStripHtml(B, t('상대방', 'お相手'));
+  if (P) html += personStripHtml(P, t('그 사람', 'あの人'));
 
-  html += '<div class="card"><div class="card-head"><h4 class="card-title">' + (p.twoPeople ? '나의 ' : '') + '사주 원국 (四柱)</h4><span class="card-sub">년 · 월 · 일' + (A.hasHour ? ' · 시' : '') + '</span></div>' + pillarsHtml(A) + pillarNoteHtml(A) + '</div>';
+  html += '<div class="card"><div class="card-head"><h4 class="card-title">' + (p.twoPeople ? t('나의 ', 'あなたの ') : '') + t('사주 원국 (四柱)', '命式（四柱）') + '</h4><span class="card-sub">' + t('년 · 월 · 일' + (A.hasHour ? ' · 시' : ''), '年・月・日' + (A.hasHour ? '・時' : '')) + '</span></div>' + pillarsHtml(A) + pillarNoteHtml(A) + '</div>';
   if (p.twoPeople && B){
-    html += '<div class="card"><div class="card-head"><h4 class="card-title">상대방의 사주 원국 (四柱)</h4><span class="card-sub">년 · 월 · 일' + (B.hasHour ? ' · 시' : '') + '</span></div>' + pillarsHtml(B) + pillarNoteHtml(B) + '</div>';
+    html += '<div class="card"><div class="card-head"><h4 class="card-title">' + t('상대방의 사주 원국 (四柱)', 'お相手の命式（四柱）') + '</h4><span class="card-sub">' + t('년 · 월 · 일' + (B.hasHour ? ' · 시' : ''), '年・月・日' + (B.hasHour ? '・時' : '')) + '</span></div>' + pillarsHtml(B) + pillarNoteHtml(B) + '</div>';
   }
 
   if (p.id === 'match' && B){
-    html += '<div class="card"><div class="card-head"><h4 class="card-title">오행 밸런스 — 나</h4><span class="card-sub">' + A.total + '글자 기준</span></div>' + ojaHtml(A) + '<p class="oja-summary">' + ojaSummaryHtml(A) + '</p></div>';
-    html += '<div class="card"><div class="card-head"><h4 class="card-title">오행 밸런스 — 상대방</h4><span class="card-sub">' + B.total + '글자 기준</span></div>' + ojaHtml(B) + '<p class="oja-summary">' + ojaSummaryHtml(B) + '</p></div>';
-    var md = t.match, grade = t.grade;
-    html += '<div class="card"><div class="card-head"><h4 class="card-title">두 사람의 인연 온도</h4><span class="card-sub">' + grade.title + '</span></div>'
+    html += '<div class="card"><div class="card-head"><h4 class="card-title">' + t('오행 밸런스 — 나', '五行バランス — あなた') + '</h4><span class="card-sub">' + A.total + t('글자 기준', '文字基準') + '</span></div>' + ojaHtml(A) + '<p class="oja-summary">' + ojaSummaryHtml(A) + '</p></div>';
+    html += '<div class="card"><div class="card-head"><h4 class="card-title">' + t('오행 밸런스 — 상대방', '五行バランス — お相手') + '</h4><span class="card-sub">' + B.total + t('글자 기준', '文字基準') + '</span></div>' + ojaHtml(B) + '<p class="oja-summary">' + ojaSummaryHtml(B) + '</p></div>';
+    var md = teaser.match, grade = teaser.grade;
+    html += '<div class="card"><div class="card-head"><h4 class="card-title">' + t('두 사람의 인연 온도', 'ふたりの縁の温度') + '</h4><span class="card-sub">' + grade.title + '</span></div>'
       + '<div class="gauge-temp">' + md.score + '<small>℃</small></div>'
       + '<div class="gauge"><div class="gauge-fill" style="width:' + md.score + '%"></div></div>'
-      + '<div class="gauge-labels"><span>묘한 인연</span><span>정석 궁합</span><span>천생연분</span></div>'
+      + '<div class="gauge-labels"><span>' + t('묘한 인연', '不思議な縁') + '</span><span>' + t('정석 궁합', '王道の相性') + '</span><span>' + t('천생연분', '天与の縁') + '</span></div>'
       + '<p class="pillar-note"><b>' + grade.title + ' — ' + grade.line + '</b></p></div>';
   } else {
-    html += '<div class="card"><div class="card-head"><h4 class="card-title">오행 밸런스 (五行)</h4><span class="card-sub">' + A.total + '글자 기준</span></div>' + ojaHtml(A) + '<p class="oja-summary">' + ojaSummaryHtml(A) + '</p></div>';
+    html += '<div class="card"><div class="card-head"><h4 class="card-title">' + t('오행 밸런스 (五行)', '五行バランス（五行）') + '</h4><span class="card-sub">' + A.total + t('글자 기준', '文字基準') + '</span></div>' + ojaHtml(A) + '<p class="oja-summary">' + ojaSummaryHtml(A) + '</p></div>';
   }
 
-  html += '<div class="story-title"><span class="st-orn">☾</span><h3>' + p.teaserTitle + '</h3></div>';
+  html += '<div class="story-title"><span class="st-orn">☾</span><h3>' + q.teaserTitle + '</h3></div>';
   html += '<div class="story">';
-  t.paras.forEach(function(x, i){ html += '<p' + (i === 0 ? ' class="story-drop"' : '') + '>' + x + '</p>'; });
+  teaser.paras.forEach(function(x, i){ html += '<p' + (i === 0 ? ' class="story-drop"' : '') + '>' + x + '</p>'; });
   html += '</div>';
 
   var unlocked = !!state.unlocked[p.id];
   html += '<div class="lock-cta">'
-    + '<p class="lc-eyebrow">PREMIUM REPORT · ' + p.chapters.length + ' CHAPTERS</p>'
-    + '<h3>' + (unlocked ? '이미 열람 중인 리포트예요' : '여기까지가 맛보기예요.<br>이야기의 결말이 궁금하다면') + '</h3>'
-    + '<p>' + (unlocked ? '열람코드가 확인되어 잠금이 풀려 있어요. 프리미엄 리포트 전체를 바로 볼 수 있습니다.' : '‘' + p.chapters[0].t + '’부터 ‘' + p.chapters[p.chapters.length - 1].t + '’까지, ' + p.chapters.length + '장의 이야기가 기다리고 있어요.') + '</p>'
-    + '<p class="price-line">' + fmtPrice(p.price) + ' <small>1회 결제 · 기간 제한 없음</small></p>'
-    + '<button type="button" class="btn btn-primary btn-block" data-action="go-lock">' + (unlocked ? '🔓' : '🔒') + ' 프리미엄 리포트 열람하기 <span aria-hidden="true">→</span></button>'
+    + '<p class="lc-eyebrow">PREMIUM REPORT · ' + q.chapters.length + ' CHAPTERS</p>'
+    + '<h3>' + (unlocked ? t('이미 열람 중인 리포트예요', 'すでに閲覧中のレポートです') : t('여기까지가 맛보기예요.<br>이야기의 결말이 궁금하다면', 'ここまでがおためしです。<br>物語の結末が気になるなら')) + '</h3>'
+    + '<p>' + (unlocked ? t('열람코드가 확인되어 잠금이 풀려 있어요. 프리미엄 리포트 전체를 바로 볼 수 있습니다.', 'ライセンスキーが確認され、ロックが解除されています。プレミアムレポートの全文をすぐに読めます。') : t('‘' + p.chapters[0].t + '’부터 ‘' + p.chapters[p.chapters.length - 1].t + '’까지, ' + p.chapters.length + '장의 이야기가 기다리고 있어요.', '「' + q.chapters[0].t + '」から「' + q.chapters[q.chapters.length - 1].t + '」まで、全' + q.chapters.length + '章の物語が待っています。')) + '</p>'
+    + '<p class="price-line">' + priceText(p) + ' <small>' + t('1회 결제 · 기간 제한 없음', '1回決済・期間制限なし') + '</small></p>'
+    + '<button type="button" class="btn btn-primary btn-block" data-action="go-lock">' + (unlocked ? '🔓' : '🔒') + ' ' + t('프리미엄 리포트 열람하기', 'プレミアムレポートを見る') + ' <span aria-hidden="true">→</span></button>'
     + '</div>';
-  html += '<div class="teaser-actions"><button type="button" class="text-btn" data-action="restart">다른 생년월일로 다시 보기</button></div>';
+  html += '<div class="teaser-actions"><button type="button" class="text-btn" data-action="restart">' + t('다른 생년월일로 다시 보기', '別の生年月日でもう一度見る') + '</button></div>';
 
   $('sheetBody').innerHTML = html;
   $('sheetBody').scrollTop = 0;
@@ -2951,8 +3074,47 @@ var LOCK_PREVIEWS = {
   ]
 };
 
+function renderLockJa(p){
+  var q = prodL(p);
+  setCutsceneMode(false);
+  setSheetHead('プレミアムレポート・ロック中', q.title, true);
+  var html = '';
+  var prev = LOCK_PREVIEWS_JA[p.id] || LOCK_PREVIEWS_JA.love;
+  html += '<div class="lock-preview">';
+  prev.forEach(function(line){ html += '<p>' + line + '</p>'; });
+  html += '<div class="lock-badge"><span class="lb-icon">🔒</span><span class="lb-text">' + q.lockTitle + '</span><span class="lb-sub">決済後、ライセンスキーでロックが解除されます</span></div>';
+  html += '</div>';
+  html += '<p><b style="font-family:var(--serif);font-size:17px;color:var(--gold-2);display:block;margin-bottom:10px">ロックされた物語の目次</b></p>';
+  q.chapters.forEach(function(c, i){
+    html += '<div class="chapter-item"><span class="num">第' + (i + 1) + '章</span><div class="ci-text"><h4>' + c.t + '</h4><p>' + c.d + '</p></div><span class="lock-ico" aria-hidden="true">🔒</span></div>';
+  });
+  var gLink = (CONFIG.gumroadLinks && CONFIG.gumroadLinks[p.id]) ? String(CONFIG.gumroadLinks[p.id]) : '';
+  html += '<div class="pay-card">'
+    + '<h3>閲覧方法</h3>'
+    + '<p class="pay-sub"><b>Gumroad</b>のボタンからカードで決済すると、使い捨ての<b>ライセンスキー</b>が発行されます。届いたキーを下に入力すると、ロックされていたプレミアムレポートの全文がすぐに開きます。</p>'
+    + '<ol class="pay-guide">'
+    + '<li>下の<b>Gumroad</b>ボタンから、カードで決済してください（<b>' + q.priceLabel + '</b>・USD）。</li>'
+    + '<li>決済後、画面に表示される<b>ライセンスキー</b>をコピーします（確認メールでも届きます）。</li>'
+    + '<li>下の欄にキーを入力して「閲覧する」を押すと、レポートがすぐに開きます。</li>'
+    + '</ol>'
+    + '<div class="pay-options">'
+    + (gLink ? '<button type="button" class="pay-btn gumroad" data-action="pay" data-kind="gumroad"><span class="pay-mark">G</span><span class="pay-text"><strong>Gumroadでカード決済してライセンスキーを受け取る</strong><small>決済すると使い捨てのライセンスキーが発行されます・キーを下に入力すればすぐに開きます</small></span><span class="pay-arrow" aria-hidden="true">→</span></button>' : '<p class="pay-sub">決済リンクを準備中です。InstagramのDMでお問い合わせください。</p>')
+    + '</div>'
+    + '<div class="pay-or">ライセンスキーをお持ちの方はこちら</div>'
+    + '<div class="code-row">'
+    + '<input type="text" id="codeInput" autocomplete="off" maxlength="64" placeholder="ライセンスキー" aria-label="ライセンスキー">'
+    + '<button type="button" class="btn btn-primary" data-action="unlock" id="unlockBtn">閲覧する</button>'
+    + '</div>'
+    + '<p class="code-error" id="codeError" role="alert"></p>'
+    + '</div>';
+  $('sheetBody').innerHTML = html;
+  $('sheetBody').scrollTop = 0;
+  state.view = 'lock';
+}
+
 function renderLock(){
   var p = getProduct(state.productId);
+  if (isJa()){ renderLockJa(p); return; }
   setCutsceneMode(false);
   setSheetHead('프리미엄 리포트 잠금', p.title, true);
   var html = '';
@@ -3016,12 +3178,12 @@ function verifyLicenseKey(productId, licenseKey){
 function unlockSuccess(){
   state.unlocked[state.productId] = true;
   saveUnlocked();
-  showToast('열람코드가 확인됐어요! 프리미엄 리포트를 엽니다.');
+  showToast(t('열람코드가 확인됐어요! 프리미엄 리포트를 엽니다.', 'ライセンスキーが確認できました！ プレミアムレポートを開きます。'));
   renderReport();
 }
 
 function unlockFail(errEl, input, message){
-  errEl.textContent = message || '열람코드가 맞지 않아요. 다시 확인해 주세요.';
+  errEl.textContent = message || t('열람코드가 맞지 않아요. 다시 확인해 주세요.', 'ライセンスキーが正しくありません。もう一度確認してください。');
   if (input && input.parentNode){
     var row = input.parentNode;
     row.classList.remove('shake');
@@ -3037,7 +3199,7 @@ function doUnlock(){
   if (!input || !errEl) return;
   var raw = input.value.trim();
   var val = raw.toUpperCase();
-  if (!val){ errEl.textContent = '열람코드를 입력해 주세요.'; if (input.focus) input.focus(); return; }
+  if (!val){ errEl.textContent = t('열람코드를 입력해 주세요.', 'ライセンスキーを入力してください。'); if (input.focus) input.focus(); return; }
   var productId = state.productId;
   var expected = CONFIG.unlockCodes ? CONFIG.unlockCodes[productId] : '';
   if (expected && String(expected).toUpperCase() === val){
@@ -3048,19 +3210,19 @@ function doUnlock(){
   var gumroadConfigured = !!(CONFIG.gumroadLinks && CONFIG.gumroadLinks[productId]);
   var canCheckServer = typeof fetch === 'function' && (gumroadConfigured || looksLikeLicenseKey(val));
   if (!canCheckServer){
-    unlockFail(errEl, input, '열람코드가 맞지 않아요. 다시 확인해 주세요.');
+    unlockFail(errEl, input, t('열람코드가 맞지 않아요. 다시 확인해 주세요.', 'ライセンスキーが正しくありません。もう一度確認してください。'));
     return;
   }
   if (state.verifying) return;
   state.verifying = true;
   var btn = $('unlockBtn');
-  if (btn){ btn.disabled = true; btn.textContent = '확인 중…'; }
+  if (btn){ btn.disabled = true; btn.textContent = t('확인 중…', '確認中…'); }
   var finish = function(data){
     state.verifying = false;
-    if (btn){ btn.disabled = false; btn.textContent = '열람하기'; }
+    if (btn){ btn.disabled = false; btn.textContent = t('열람하기', '閲覧する'); }
     if (productId !== state.productId) return;
     if (data && data.ok === true){ unlockSuccess(); return; }
-    var msg = (data && data.error) ? String(data.error) : '라이선스 확인 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.';
+    var msg = (data && data.error) ? (isJa() ? jaServerError(data.error) : String(data.error)) : t('라이선스 확인 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.', 'ライセンス確認サーバーに接続できませんでした。しばらくしてからもう一度お試しください。');
     unlockFail(errEl, input, msg);
   };
   verifyLicenseKey(productId, raw).then(finish, function(){ finish(null); });
@@ -3069,21 +3231,22 @@ function doUnlock(){
 /* ---------- 프리미엄 리포트 ---------- */
 function renderReport(){
   var p = getProduct(state.productId);
+  var q = prodL(p);
   setCutsceneMode(false);
   var rng = makeRng(state.rngSeed + '|report');
   var now = new Date();
   var chapters = buildReport(p.id, state.A, state.B, state.P, rng, now);
-  setSheetHead('프리미엄 리포트 · 열람 중', p.title, true);
-  var whoNames = whoOf(state.A, '당신');
-  if (p.twoPeople && state.B) whoNames += ' ♥ ' + whoOf(state.B, '상대방');
+  setSheetHead(t('프리미엄 리포트 · 열람 중', 'プレミアムレポート・閲覧中'), q.title, true);
+  var whoNames = whoOf(state.A, t('당신', 'あなた'));
+  if (p.twoPeople && state.B) whoNames += ' ♥ ' + whoOf(state.B, t('상대방', 'お相手'));
   var html = '';
   html += '<div class="report-hero">'
     + '<div class="rh-mark">' + p.emoji + '</div>'
-    + '<p class="rh-eyebrow">' + p.badge + ' · PREMIUM REPORT</p>'
-    + '<p class="rh-name">' + esc(whoNames) + '의<br>' + p.title + '</p>'
-    + '<p class="rh-meta">' + now.getFullYear() + '.' + pad2(now.getMonth() + 1) + '.' + pad2(now.getDate()) + ' 발행 · ' + CONFIG.brand + '(月下堂) · 만세력 기준 사주 계산</p>'
+    + '<p class="rh-eyebrow">' + q.badge + ' · PREMIUM REPORT</p>'
+    + '<p class="rh-name">' + esc(whoNames) + t('의<br>', 'の<br>') + q.title + '</p>'
+    + '<p class="rh-meta">' + now.getFullYear() + '.' + pad2(now.getMonth() + 1) + '.' + pad2(now.getDate()) + t(' 발행 · ', ' 発行 · ') + brandLabel() + t(' · 만세력 기준 사주 계산', ' · 干支暦に基づく四柱推命計算') + '</p>'
     + '</div>';
-  html += '<div class="card"><div class="card-head"><h4 class="card-title">' + (p.twoPeople ? '두 사람의 사주 원국' : '사주 원국 요약') + '</h4><span class="card-sub">일간 ' + state.A.stem.ko + '(' + state.A.stem.hanja + ')</span></div>';
+  html += '<div class="card"><div class="card-head"><h4 class="card-title">' + (p.twoPeople ? t('두 사람의 사주 원국', 'ふたりの命式') : t('사주 원국 요약', '命式の要約')) + '</h4><span class="card-sub">' + t('일간 ', '日干 ') + (isJa() ? state.A.stem.hanja + '（' + STEM_JA_READ[state.A.dayS] + '）' : state.A.stem.ko + '(' + state.A.stem.hanja + ')') + '</span></div>';
   html += pillarsHtml(state.A);
   if (state.B){
     html += '<div class="divider" style="margin:16px 0 12px;font-size:13px">♥</div>' + pillarsHtml(state.B);
@@ -3095,10 +3258,10 @@ function renderReport(){
     html += '<section class="chapter"><div class="chapter-head"><span class="chapter-num">' + c.num + '.</span><h3 class="chapter-title">' + c.title + '</h3></div>' + c.html + '</section>';
   });
   html += '<div class="report-actions">'
-    + '<button type="button" class="btn btn-ghost btn-sm" data-action="print">📄 PDF로 저장 / 인쇄</button>'
-    + '<button type="button" class="text-btn" data-action="restart" style="align-self:center">다른 생년월일로 다시 보기</button>'
+    + '<button type="button" class="btn btn-ghost btn-sm" data-action="print">' + t('📄 PDF로 저장 / 인쇄', '📄 PDFで保存 / 印刷') + '</button>'
+    + '<button type="button" class="text-btn" data-action="restart" style="align-self:center">' + t('다른 생년월일로 다시 보기', '別の生年月日でもう一度見る') + '</button>'
     + '</div>';
-  html += '<p class="report-foot-note">이 리포트는 전통 사주 명리학을 현대적으로 재해석한 오락·참고용 콘텐츠예요. 중요한 결정의 근거로는 사용하지 마세요.<br>© ' + CONFIG.brand + '(月下堂)</p>';
+  html += '<p class="report-foot-note">' + t('이 리포트는 전통 사주 명리학을 현대적으로 재해석한 오락·참고용 콘텐츠예요. 중요한 결정의 근거로는 사용하지 마세요.<br>© ' + CONFIG.brand + '(月下堂)', 'このレポートは伝統的な四柱推命を現代的に再解釈した娯楽・参考コンテンツです。大切な決断の根拠にはしないでください。<br>© 月下堂') + '</p>';
   $('sheetBody').innerHTML = html;
   $('sheetBody').scrollTop = 0;
   state.view = 'report';
@@ -3111,7 +3274,7 @@ function handlePay(kind){
     ? ((CONFIG.gumroadLinks && CONFIG.gumroadLinks[state.productId]) ? CONFIG.gumroadLinks[state.productId] : '')
     : CONFIG.kakaoPayUrl;
   if (!url){
-    showToast('결제 링크를 준비 중이에요. 인스타그램 DM으로 문의해 주세요.');
+    showToast(t('결제 링크를 준비 중이에요. 인스타그램 DM으로 문의해 주세요.', '決済リンクを準備中です。InstagramのDMでお問い合わせください。'));
     return;
   }
   window.open(url, '_blank', 'noopener');
@@ -3130,6 +3293,7 @@ function closeSeller(){
 /* ---------- 이벤트 연결 ---------- */
 function boot(){
   if (typeof document === 'undefined') return;
+  initLangUI();
   state.unlocked = loadUnlocked();
 
   var grid = $('productGrid');
@@ -3211,8 +3375,1250 @@ function boot(){
   }
 }
 
+/* ============================================================
+ * 16. 日本語ローカライズ (JA)
+ *    - LANG === 'ja' (?lang=ja) 일 때만 쓰이는 일본어 데이터·빌더
+ *    - 한국어(기본) 데이터와 빌더는 그대로 유지
+ * ============================================================ */
+var STEM_JA_READ = ['きのえ','きのと','ひのえ','ひのと','つちのえ','つちのと','かのえ','かのと','みずのえ','みずのと'];
+var BRANCH_JA_READ = ['ね','うし','とら','う','たつ','み','うま','ひつじ','さる','とり','いぬ','い'];
+var BRANCH_JA_ANIMAL = ['ねずみ','うし','とら','うさぎ','たつ','へび','うま','ひつじ','さる','とり','いぬ','いのしし'];
+var BRANCH_JA_NOTE = [
+  '静かな夜の水紋のように、繊細で観察力に富んだ場所',
+  '黙々と積み重ねる誠実さの場所',
+  '夜明けのように、始まりと挑戦が息づく場所',
+  '春のように柔らかく繊細な感性の場所',
+  '大きな夢と包容力を宿す場所',
+  '炎のように知的好奇心と情熱がきらめく場所',
+  '真昼の太陽のように率直で、表現が熱い場所',
+  '夏の終わりの穀物のように柔らかく忍耐強い場所',
+  '風のように機動力があり、機知に富んだ場所',
+  '宝石のように洗練された感覚と完璧を追う場所',
+  '忠実な犬のように義理と責任感が強い場所',
+  '広い海のように包容力と感受性が深い場所'
+];
+
+var ELEMENTS_JA = [
+  {
+    ko:'木', hanja:'木', core:'成長・始まり・企画', emoji:'🌿',
+    color:'緑・黄緑', dir:'東', item:'小さな鉢植え、緑の小物', food:'新鮮な野菜、甘酸っぱい果物', part:'肝・胆・目・筋肉・ストレス',
+    strong:'考えが木の枝のように伸び広がり、何でも新しく始める力があふれています。人と人をつなぐ橋渡しも自然にこなし、成長する何かをそばに置いておきたいタイプです。',
+    strongLove:'成長志向なぶん、「一緒に前へ進むこと」が愛の核心です。ただ、あまりに急いで相手を変えようとすると負担になることも。',
+    weak:'木が足りないと、始まりの原動力が弱くなりがち。心は大きくても、最初の一歩を踏み出すまでためらいが長引くことがあります。',
+    weakLove:'好きでも先に近づくのをためらって、チャンスを逃しやすいです。小さな連絡の一言が、関係の芽を育てます。',
+    fix:'朝の散歩、緑の小物、植物を育てる'
+  },
+  {
+    ko:'火', hanja:'火', core:'情熱・表現・輝き', emoji:'🔥',
+    color:'赤・オレンジ・ピンク', dir:'南', item:'赤いアクセサリー、小さな照明', food:'辛いもの、赤い果物・野菜', part:'心臓・血圧・目・睡眠',
+    strong:'感情が顔に明るく表れ、表現力に優れています。場の雰囲気を明るくする力があり、人があなたのそばで元気をもらっていきます。',
+    strongLove:'好きなら隠せず一直線なタイプ。愛を熱く広く広げますが、感情の起伏がそのまま顔に出るので、相手が戸惑うこともあります。',
+    weak:'表現の炎が小さくなり、気持ちをぐっと押し込めてしまいがち。内側は熱くても外に伝わりにくく、誤解を招くことがあります。',
+    weakLove:'好きでも気持ちが伝わりにくく、相手が気づいてくれないかも。小さな表現（「楽しかった」「会いたかった」）を惜しまないでください。',
+    fix:'日光を浴びる、赤や暖色の小物、好きなことに情熱を注ぐ'
+  },
+  {
+    ko:'土', hanja:'土', core:'安定・調和・信頼', emoji:'⛰️',
+    color:'黄色・ベージュ・土の色', dir:'南西（または中央）', item:'陶器の小物、暖色のマグカップ', food:'かぼちゃ・さつまいも・穀物', part:'胃腸・消化・肌・お腹',
+    strong:'どっしりとした安心感があります。人の間のバランスを取る調整役が得意で、一度居場所を決めると簡単には揺らぎません。',
+    strongLove:'一途で頼もしい愛を注ぎます。ただ表現が不器用で「無関心」と誤解されやすいので、気持ちは言葉にして伝えてください。',
+    weak:'中心を支える土が浅く、心が揺れやすいです。計画なしで始めると、途中で疲れてしまうことがあります。',
+    weakLove:'関係に根を下ろすまで時間がかかり、小さなことでも安心感を失いやすいです。ルーティンや約束事を決めておくと心が落ち着きます。',
+    fix:'規則正しい食事と睡眠、土に触れる活動（ガーデニング・陶芸）'
+  },
+  {
+    ko:'金', hanja:'金', core:'決断・正義・収穫', emoji:'⚔️',
+    color:'白・シルバー・金色', dir:'西', item:'シルバーのアクセサリー、メモ帳', food:'梨・大根・白い食べ物', part:'肺・呼吸器・大腸・肌',
+    strong:'善悪の区別がはっきりして決断が早いです。混沌とした場面でも中心を保つ「剣」のような存在です。',
+    strongLove:'好きかそうでないかがはっきりしています。クールな魅力で相手を惹きつけますが、ストレートな一言が相手を傷つけることも。',
+    weak:'決断の刃が鈍り、優柔不断になりがち。決断を先延ばしにしてチャンスを逃したり、溜め込んだ感情が一気に爆発したりすることがあります。',
+    weakLove:'気持ちはあっても「で、どうしたいの？」を言えず、相手がもどかしく感じることがあります。小さな決断も言葉で確定してあげてください。',
+    fix:'整理整頓、呼吸運動（ストレッチ）、手放すこと'
+  },
+  {
+    ko:'水', hanja:'水', core:'知恵・柔軟さ・感情', emoji:'🌊',
+    color:'黒・青・紺', dir:'北', item:'水筒、青い文房具', food:'海藻・魚、水分をたっぷり', part:'腎臓・膀胱・腰・水分代謝',
+    strong:'思考が深く柔軟で、人の心をよく酌み取ります。大きな水のように状況を受け入れ、どんな器にもうまく収まります。',
+    strongLove:'感情の波が深く、恋に落ちると抜け出しにくいです。相手の気分に振り回されすぎないよう、軸を保つ練習が必要です。',
+    weak:'知恵と柔軟さの水の流れが枯れやすいです。感情の起伏が大きくなったり、考えが一箇所に澱んで息苦しくなったりします。',
+    weakLove:'不安になると想像がふくらみ、一人で悩みがち。相手の言葉を素直に受け取り、確認は短く一度だけにしましょう。',
+    fix:'水を十分に飲む、半身浴・水泳、感情日記'
+  }
+];
+
+var STEM_DETAIL_JA = {
+  '갑': {
+    title:'天へまっすぐ伸びる青い松', key:'リーダーシップ・成長・誠実',
+    essence:'折れない柱のような人です。先頭に立って道を切り開き、一度決めた方向はなかなか曲げません。',
+    love:'愛はすなわち責任だと信じるタイプ。好きなら先に告白して先頭に立って世話を焼きますが、相手が煮え切らないとじれったくなって早まって結論を出しがちです。',
+    shadow:'プライドが松のように真っ直ぐで、一度傷つくと「なんで俺が？」と心の扉をバタンと閉ざすことがあります。',
+    advice:'ときには柱を少しだけ傾けて、相手に寄りかかってみてください。それは弱さではなく、一緒に育つ柔軟さです。'
+  },
+  '을': {
+    title:'春風に揺れる花と蔦', key:'柔軟さ・繊細さ・粘り強さ',
+    essence:'どこに植えても根を下ろし、風が吹けばしなってまた起き上がる、しなやかな人です。',
+    love:'相手の気分を先に読み取って場を合わせる、繊細な恋愛スタイル。ただ合わせすぎて本音を飲み込んでしまうことも。',
+    shadow:'しなやかなぶん決断を先延ばしにし、心が膿んでも笑って流しているうちに、ふと寂しさを一気にぶちまけることがあります。',
+    advice:'正直な一言が関係の肥料になります。「実はちょっと寂しかったんだ」を練習してみてください。'
+  },
+  '병': {
+    title:'世界を明るく照らす太陽', key:'情熱・存在感・率直さ',
+    essence:'どこにいても人と光を集める、生まれつきのムードメーカーです。',
+    love:'好きなら隠せず一直線！ 愛を広く熱く広げるタイプですが、感情の起伏がそのまま顔に出ます。',
+    shadow:'情熱が早く燃え上がるぶん冷めるのも早く、関心が冷めた相手には肌寒いほどクールになれます。',
+    advice:'小さな温もりを毎日こまめに分けることが、あなたの愛を長く燃やし続ける秘訣です。'
+  },
+  '정': {
+    title:'闇の中でいちばん温かい星明かりのろうそく', key:'直感・温かさ・集中力',
+    essence:'外は穏やかでも内に静かに燃えている人。繊細な直感で人の心をよく読み取ります。',
+    love:'好きな人を密やかに、細やかに気遣うタイプ。表にはあまり出しませんが、相手の小さな一言を長く覚えています。',
+    shadow:'心が優しいぶん、相手のそっけない態度に一人で悩み、結局「もうやめよう」という言葉で遠回りをしてしまうことも。',
+    advice:'望むことは言葉にしてください。ろうそくは放っておくと、周りがその明るさに気づけません。'
+  },
+  '무': {
+    title:'万物を受け止めるどっしりした山', key:'信頼・包容力・粘り強さ',
+    essence:'揺るがない信頼の象徴。言葉より行動で、時間が経つほど真価が現れるタイプです。',
+    love:'一途なスタイル。簡単に心は開きませんが、一度受け入れたらどっしりした山のように守り抜きます。',
+    shadow:'感情表現が不器用で「無関心」と誤解されがち。一度こだわりが固まると、なかなか動きません。',
+    advice:'「好き」「ありがとう」と言葉にするだけで、相手は大きな山ひとつを得た気持ちになります。'
+  },
+  '기': {
+    title:'命を育む温かい畑の土', key:'気配り・現実感・優しさ',
+    essence:'細やかな気配りと現実感覚の持ち主。人がさりげなく頼りにしたり訪ねてきたりする、優しい人です。',
+    love:'世話を焼いて支える愛を注ぎます。相手の日常までこまやかに気遣いますが、そのぶん寂しさも溜まりやすいです。',
+    shadow:'表では平気なふりをして内に抱え込み、別れ際には昔のことを一つひとつ思い出して苦しみます。',
+    advice:'世話の半分は自分に残しておいてください。まず自分を満たす人のほうが、長く愛せます。'
+  },
+  '경': {
+    title:'切り拓き立てる堅い鋼と斧', key:'決断力・推進力・正義感',
+    essence:'善悪がはっきりしていて、一度決意したら後ろを振り返らない人です。',
+    love:'好きかそうでないかが明確です。クールな魅力で相手を惹きつけますが、ストレートな一言が相手を傷つけることも。',
+    shadow:'「で、結論は何だ？」と待ち構えて投げつける事実の一撃が、関係を凍らせてしまうことがあります。',
+    advice:'剣を袖にしまう練習を。言葉の温度を1度だけ下げれば、ずっと遠くまで届きます。'
+  },
+  '신': {
+    title:'輝く宝石と錬金術のはさみ', key:'洗練・鋭さ・審美眼',
+    essence:'洗練された美意識と鋭い感性の持ち主。目立たなくても、ふとした瞬間に確かに輝く人です。',
+    love:'好みと雰囲気を大切にするタイプ。好きな人にだけ見せるあどけない一面が魅力です。',
+    shadow:'プライドと繊細さが高く、相手の一言で傷つき、刃のように冷たくなることがあります。',
+    advice:'宝石は傷つかないよう守るより、輝きを見せるときがいちばん美しいのです。'
+  },
+  '임': {
+    title:'すべてを包む広く深い海', key:'スケール・柔軟さ・自由',
+    essence:'大きな水のように自由で、人を選ばず包み込むスケールの持ち主です。',
+    love:'関係の波は穏やかなようで大きくうねることも。自由を重んじるので、縛られるとすぐに疲れてしまいます。',
+    shadow:'心が広すぎてどこへ流れていくか予測しにくく、相手が不安になることがあります。',
+    advice:'あなたの海に灯台をひとつ立てておいてください。それが相手に「安心」という贅沢を与えます。'
+  },
+  '계': {
+    title:'夜明けを濡らす霧雨と湧き水', key:'感受性・知恵・共感',
+    essence:'水のように柔らかく染み込んで人の心を潤す、静かな知恵の持ち主です。',
+    love:'言葉より眼差しと雰囲気で気持ちを伝えるタイプ。相手の感情に深く共感し、長く忘れられません。',
+    shadow:'考えが多く感情が優しいぶん、一人で想像して不安を膨らませがちです。',
+    advice:'雨が降るときは、傘を差し出してくれる人をそばに置いてください。全部ひとりで濡れる必要はありません。'
+  }
+};
+
+var TEN_GODS_JA = {
+  '비견': {
+    name:'比肩',
+    key:'自尊心・自分の味方',
+    year:'自分と同じ気が入ってくる年です。自分の名前で盤を組みたくなり、同時にライバルも目に入る一年になります。誰よりも自分を信じる力が湧きますが、「こだわり」と「信念」は紙一重です。',
+    money:'実力で稼ぐ力は強いものの、「義理」という名目の出費がついて回りがち。共同事業・共同投資・保証は影の部分まで確認し、自分の消費パターンも一度見直してみてください。',
+    work:'同僚と力がぶつかる場面が起きますが、感情より基準でぶつかりましょう。実績を数字で残しておけば味方になります。',
+    love:'主導権を握ろうとする気が強まり、掛け合いより自分の主張が先に出やすい年です。「私が正しい」より「一緒に確かめてみよう」を練習してみてください。',
+    monthTip:'自分の主張が先走りしやすい月。一歩引く譲り合いが関係を守ります。'
+  },
+  '겁재': {
+    name:'劫財',
+    key:'競争・推進力',
+    year:'競争が激しくなる年です。誰かと同じ目標をめぐってぶつかったり、結果で証明しなければならない場面が来たりします。勝つ力は強いものの、勝ちながら周りを失わないよう速度調整が必要です。',
+    money:'入るお金より、ふいに出ていくお金が多い一年です。衝動買い・知人への貸し付け・「まさかそんな」という提案を見かけたら一拍置いて、大きな出費は3日寝かせるルールを試してみてください。',
+    work:'結果で証明する力は強いです。ただ成果を独り占めしようとするとチームが背を向けるので、一緒に勝つ方法を身につけるのがこの年の宿題です。',
+    love:'嫉妬と執着が顔を出すかもしれません。恋を所有ではなく信頼として扱うべき年です。',
+    monthTip:'嫉妬・競争心が高まりやすい月。確認の強要は禁物！'
+  },
+  '식신': {
+    name:'食神',
+    key:'表現・才能・福',
+    year:'才能と表現力が花開く年です。やりたいことへ向かう足取りが軽くなり、日常の楽しみや食の福までついてきます。肩に力を入れなくても、あなたの魅力が自然ににじみ出ます。',
+    money:'自分の才能やコンテンツがお金になる年です。成果を外に出すほど収入の扉が開きます。ただ居心地よさに甘えて「気持ちのいい出費」が増えないよう、収入の一部は自動貯蓄に回しておきましょう。',
+    work:'慣れた仕事で成果が出ます。新しい資格や副業への挑戦にも道が開けています。',
+    love:'表情に笑顔が増え、魅力が上がる年です。楽しい出会いが縁につながりやすいのでおすすめです。',
+    monthTip:'表現が柔らかくなり、魅力が輝く月。'
+  },
+  '상관': {
+    name:'傷官',
+    key:'個性・弁舌・突破',
+    year:'既存の枠を壊したくなる気持ちが大きくなる年です。自分流のやり方で盤を変えたくなりますが、言葉が先走ると摩擦も大きくなります。この年の鍵は「表現」— 自分の考えをどう伝えるかで、敵になるか味方になるかが分かれます。',
+    money:'アイデアと話術でお金をつくる年です。ただ「今回だけ」という無理な出費は禁物。才能をコンテンツやサービスとして商品化してみるのに良いタイミングです。',
+    work:'上司やルールとぶつかるかもしれませんが、独創的な提案で認められやすい年でもあります。不満は解決策と一緒に伝えましょう。',
+    love:'率直さが魅力になりますが、ストレートさが鋭くなると相手を傷つけることも。「実はね…」のあとに優しい言葉をスプーン一杯添えてください。',
+    monthTip:'言うべきことは言いつつ、言葉に棘を立てないで。'
+  },
+  '편재': {
+    name:'偏財',
+    key:'大きな財・活躍の場',
+    year:'自分にとって「お金」になる気、すなわち財星が入ってくる年です。活躍の場が広がり、ご縁があちこちに伸びていきます。安定した場所にとどまってきたなら、この年は外へ一歩踏み出してみてください。',
+    money:'金運が強く開く年のひとつです。副業・投資・営業・新規顧客の開拓でお金が回り始めます。ただ入るぶん漏れる場所もあるので、帳簿を月に一度だけつけてみてください。',
+    work:'社内より社外の世界が広く見える年です。兼業やサイドプロジェクトに良いタイミングで、人脈を広げるとチャンスが転がり込みます。',
+    love:'ご縁が増える年です。ただ複数の可能性の間で心が散らないよう、軸を保つことが大切です。',
+    monthTip:'ご縁が広がる月。新しい出会いや連絡に開かれています。'
+  },
+  '정재': {
+    name:'正財',
+    key:'堅実な財・安定',
+    year:'安定した財と暮らしが実を結ぶ年です。コツコツと誠実さが最大の武器になり、ここ1〜2年で蒔いてきた努力が静かに実ります。華やかさより、しっかりした堅さが光る一年です。',
+    money:'給料・貯蓄・安定収入が厚くなる年です。地道に積み上がっていくお金が生まれるので、自動貯蓄と固定費の見直しを仕掛けておくと良いでしょう。正直に稼いだお金がいちばん大きく残ります。',
+    work:'任された仕事を黙々とこなし、信頼を得ます。昇進というより「信頼という資産」が積み上がる年なので、チームと顧客の信頼を大切に。',
+    love:'現実的な条件と安心感を重視するようになります。約束・計画・同棲など、一歩先へ進む話が出やすい年です。',
+    monthTip:'現実的な話（約束・計画）がうまく通じる月。'
+  },
+  '편관': {
+    name:'偏官',
+    key:'プレッシャー・鍛錬・成長',
+    year:'自分を鍛えてくれる気が入ってくる年です。プレッシャーと責任は増えますが、そのぶん強くなっていく一年になります。息が詰まる瞬間が来ても、それは階段を一段上っているサインです。',
+    money:'出費のプレッシャーが強まることがあるので、財布をしっかり閉じたい月があります。ただ耐えた先にボーナスや名誉といった報酬がついてきます。大きな出費は必ず事実確認のあとに！',
+    work:'昇進・試験・挑戦に良い年です。忙しく厳しいですが、乗り越えれば一段上に立てます。無理なスケジュールは体力管理とセットで。',
+    love:'関係の緊張感が高まりやすい年です。感情表現より行動で信頼を積み重ねることが大切です。',
+    monthTip:'緊張感が高まりやすい月。感情より行動で信頼を示してください。'
+  },
+  '정관': {
+    name:'正官',
+    key:'名誉・責任・承認',
+    year:'社会的な名誉と責任が一緒に入ってくる年です。公式の場、試験、資格、昇進など「認められること」がうまく進みます。ルールを守ることが、そのまま自分を守る道になる年です。',
+    money:'安定した仕事や役職からの収入が良くなる年です。規則を守ることがお金を守る道で、書類や契約は細かく確認するほど良いでしょう。',
+    work:'昇進・就活・資格・試験合格に最も有利な流れです。組織で信頼を得て、地盤を固めるのに向いています。',
+    love:'責任感のあるご縁が入ってきます。真剣な付き合いや結婚の話が自然に出てくる年です。',
+    monthTip:'真剣な関係や責任の話が行き交う月。'
+  },
+  '편인': {
+    name:'偏印',
+    key:'直感・インスピレーション・アイデア',
+    year:'直感とアイデアが湧き出る年です。人が見えない道を先に見られるようになりますが、考えが多くなり夜が長くなるかもしれません。ひらめきは記録に残してください — この年の「金」は、考えを書き留める手から生まれます。',
+    money:'アイデアがお金になり得ますが、現実性の検証なしで飛び込むと危険です。資格や技術といった「実質的な資産」への投資がおすすめ。魅力的な提案は一か月寝かせてみましょう。',
+    work:'研究・企画・創作・専門職の分野で成果が出ます。一人で没頭する時間がそのまま実力になります。',
+    love:'心が敏感になり、相手の言葉を過剰に解釈しやすくなります。「ただ聞いてみる」が誤解を防ぐ近道です。',
+    monthTip:'考えが多くなり一人で悩みやすい月。相手の言葉を深読みしすぎないで。'
+  },
+  '정인': {
+    name:'印綬',
+    key:'貴人・保護・学び',
+    year:'貴人と保護がついてくる年です。自分を助けてくれる目上の人・師匠・後援者が現れ、学びと安定が一緒に訪れます。上の人の助言があなたの道を照らす灯火になります。',
+    money:'大金がどっさり転がり込むわけではなくても、漏れるお金を防いでくれる年です。安定収入と貴人の支えに恵まれます。大きな出費は目上の人に一度相談してみてください。',
+    work:'学び・資格・学業・昇進の準備に良い年です。上の人の助言が大きな鍵になります。',
+    love:'守られたい、自分を落ち着かせてくれる人に惹かれる年です。温かい一言が大きな力になる月が多いです。',
+    monthTip:'守られたい、温かい一言が大きな力になる月。'
+  }
+};
+
+var PRODUCTS_JA = {
+  love: {
+    badge: 'BEST', badgeClass: 'badge-best',
+    title: '恋愛・復縁・あの人の本音',
+    hook: 'あの人は今、私をどう思っているの？ 連絡が途絶えた夜、星が代わりに読み解きます。',
+    tags: ['#本音', '#復縁タイミング', '#2027年恋愛運'],
+    imageAlt: 'ろうそくの下でウインクしながら赤い縁の糸を手に取る月下堂の白狐イラスト',
+    teaserTitle: '星が先に読んだ、あなたの恋愛気質',
+    lockTitle: 'プレミアムレポート・全5章',
+    priceLabel: '$4.50',
+    chapters: [
+      { t:'あの人の本当の本音', d:'表向きは優しいけれど、その内側は？ あの人が最後まで言えなかった三つのこと' },
+      { t:'近づく連絡・復縁のタイミング', d:'これから12か月、扉が開く月をカレンダーで示します' },
+      { t:'2027年 丁未年の恋愛転機', d:'関係の盤面が変わる年と決定的な月' },
+      { t:'復縁の処方箋', d:'連絡がついたとき、この言葉は禁句でこの言葉は薬になります' },
+      { t:'自分を守る恋愛の取扱説明書', d:'運命のせいにする前に知っておきたい、あなたの恋愛パターン' }
+    ]
+  },
+  year2027: {
+    badge: 'シーズン限定', badgeClass: 'badge-season',
+    title: '2027年 丁未年の新年運勢・金運',
+    hook: '赤い羊の年、2027年 丁未年。あなたのお金の器と一年の地図を、星の光で広げます。',
+    tags: ['#2027新年運勢', '#金運', '#月別カレンダー'],
+    imageAlt: '灯籠と金貨、三日月のお守りのそばに座って金色の星くずをきらめかせる月下堂の白狐イラスト',
+    teaserTitle: '2027年 丁未年、星が先に見た一年の輪郭',
+    lockTitle: 'プレミアムレポート・全6章',
+    priceLabel: '$5.90',
+    chapters: [
+      { t:'2027年 丁未年、一年の大きな流れ', d:'丁火と未土があなたの命式にどう入ってくるか' },
+      { t:'金運 — お金が入る月と扉', d:'お金の器診断＋お金が集まる月・漏れる月' },
+      { t:'仕事・キャリア運', d:'昇進・転職・資格、2027年に最も輝く場所' },
+      { t:'人間関係と健康', d:'人と体が送るサイン、先に整えておきたいこと' },
+      { t:'2027年 月別運勢カレンダー', d:'1月から12月まで、一枚のカレンダーに収めた一年' },
+      { t:'2027年 幸運の鍵', d:'色・方角・アイテム・数字で見る2027年の処方箋' }
+    ]
+  },
+  match: {
+    badge: '人気', badgeClass: 'badge-hot',
+    title: 'ふたりの相性・縁レポート',
+    hook: '私たちはなぜここまで来たの？ ふたりの命式を重ねると、縁の結び目が見えてきます。',
+    tags: ['#相性', '#縁の温度', '#本音相性'],
+    imageAlt: 'ろうそくの灯る和室のベルベットクッションの上、太陽と月の縁カードを優しく見下ろす月下堂の白狐イラスト',
+    teaserTitle: 'ふたりの命式が出会うとき、星が先に微笑みます',
+    lockTitle: 'プレミアムレポート・全5章',
+    priceLabel: '$5.00',
+    chapters: [
+      { t:'ふたりの第一印象と惹かれ合い', d:'二人の日干が出会って生まれる最初の空気' },
+      { t:'日干から見る本音の相性', d:'この人はあなたにとってどんな存在か、惹かれる点とぶつかる点' },
+      { t:'三合・六合・冲 — 縁の結び目を読む', d:'二つの命式の合と冲を一つずつ読み解く関係地図' },
+      { t:'2027年 丁未年、ふたりの転機', d:'二人が肩を並べる月と揺れる月' },
+      { t:'長く続く関係のための処方', d:'お互いの歩幅を合わせる言葉のやり取りの使い方' }
+    ]
+  }
+};
+
+var TEASER_LOVE_HOOKS_JA = [
+  '途切れた連絡の先には、まだ終わっていない一文が残っています。',
+  'あの人は思っている以上に何度もあなたを思い出しています。ただ、それを伝えるのが苦手なだけ。',
+  '復縁の扉は、大げさな出来事ではなく、ごく小さなきっかけで開くことが多いのです。',
+  '心の温度が冷めたのではなく、冷めたふりをしている人がいます。',
+  '星が指し示す方向は、「まだ終わりじゃない」ほうです。'
+];
+var UNSPOKEN_JA = [
+  '実は、すごく会いたかった。',
+  'あのとき、もっとうまくやるべきだった。',
+  '君が去ってから、あの場所はぽっかり空いて見える。',
+  '先に連絡したかったけど、何と言えばいいかわからなかった。',
+  '君が俺のことをもう全部忘れたんじゃないか、それが一番怖い。',
+  'よりを戻そうとはまだ言えないけど、「元気？」なら聞いてみたい。',
+  '君と過ごした時間は、思っていたよりずっと長く残っている。',
+  '正直、まだ整理できていない。'
+];
+var UNSPOKEN2_JA = [
+  '君がいないと、何をしても楽しくない。',
+  '他の人と比べてみても、結局は君だった。',
+  'あの日、背を向けたとき、実はかなり泣いた。',
+  '今からでも遅くないなら、もう一度話したい。',
+  '君が好きだったものを見ると、今でも君を思い出す。'
+];
+var HOPES_JA = [
+  '「先に連絡してくれる勇気」を待っています。',
+  '「大丈夫？」のひと言で十分です。あの人はその一言で長い間頑張ってこられました。',
+  'これ以上の詮索より、以前のように気楽に笑うあなたを待っています。',
+  '「ごめんね」より「その間、お疲れさま」のひと言を待っている人です。',
+  '関係のスピードを焦って追い立てないでほしいと願っています。'
+];
+var SAY_DONT_JA = [
+  '「これまで私に何かしてくれた？」— 過去の採点表を引っ張り出す言葉は禁句です。',
+  '「あなたがいなくても元気だったよ。」— プライドを立てる一言が、相手の心を閉ざします。',
+  '「もう連絡しないで。」— 感情が先走った絶縁宣言は、あとで後悔になって返ってきます。',
+  '「いつ会える？ いつ時間ある？」— せっつく約束の催促は負担に感じられます。',
+  '「他に誰かできた？」— 確かめたい気持ちをメッセージにぶちまけると、相手は身構えます。',
+  '「全部あなたが悪い。」— どちらが正しいかを決めつけた瞬間、会話は終わってしまいます。',
+  '「あなたは昔からそう。」— 人そのものを評価する言葉は、一番長く残る傷になります。',
+  '「あのとき私がこう言ったでしょう。」— 相槌より共感が先です。'
+];
+var SAY_DO_JA = [
+  '「このごろどうしてた？ 変わりなかった？」— 負担のない近況の一行が扉を開きます。',
+  '「思い出して連絡したよ。」— 理由を素直に伝えると、相手も警戒を解きます。',
+  '「あのとき、すごく寂しかったんだ。でも君の気持ちも知りたかった。」— 責めずに気持ちを伝えてみてください。',
+  '「時間のあるときでいいから、気楽に話そう。」— ペースは相手に任せましょう。',
+  '「君が好きだったあのカフェ、まだあったよ。」— 思い出のワンシーンが自然なきっかけになります。',
+  '「返事はゆっくりでいいよ。」— この一言が相手の息を楽にします。',
+  '「ありがたかったことがたくさんあった。」— 認めることと感謝が相手の防御を溶かします。',
+  '「最近、何がいちばん大変？ 聞かせて。」— 相手の話に耳を傾けると、心が開きます。'
+];
+var FIRST_MSG_JA = [
+  '元気にしてる？ 変わりない？',
+  'ふと思い出して、なんとなく連絡してみた。',
+  'この前話してたあのこと、うまくいった？',
+  '近所に新しいカフェができてたよ。君を思い出した。',
+  '元気かなと思って。返事はゆっくりでいいよ。'
+];
+var TIME_HINTS_JA = [
+  '夜8時〜10時の間', '昼休みが終わった午後1時前後', '午前11時前後',
+  '日曜日の午後4〜6時', '金曜の夜7時前後', '遅い夜11時前後（ただし感情的な言葉は禁止）'
+];
+var LOVE_TRAPS_JA = [
+  '好きなほど、相手のペースを自分のペースに合わせたくなる焦りに気をつけて。',
+  '寂しい気持ちを言わずに「わかってくれるはず」と期待すると、期待のぶんだけ失望が大きくなります。',
+  '確かめたい気持ちを相手の連絡パターンで測らず、一度は直接聞いてみてください。',
+  '過去の傷を今の相手に重ねて見た瞬間、関係は少しずつ重くなっていきます。',
+  'プライドのせいで「先に」をためらい、一番いいタイミングを逃しやすいです。'
+];
+var LOVE_WEAPONS_JA = [
+  'あなたの真心は、言葉より長く残る行動で相手に伝わっています。',
+  'あなたがそばにいると相手が「落ち着く」と感じるなら、それはもう大きな愛の証です。',
+  '率直さと優しさを併せ持つ人は、時間が経つほど相手の心に深く残ります。',
+  'あなたの並外れた共感力は、相手の言えない気持ちまで読み取れる恵みです。'
+];
+var LOVE_SELFWORDS_JA = [
+  '「焦らなくていいんだよ。あなたの愛はもう十分に温かい。」',
+  '「先に差し出すひと言が、あなたをもっと大きくしてくれる。」',
+  '「頑張るぶんだけ、あなたも愛されて当然だよ。」',
+  '「2027年のあなたは、今より少しだけ恋に勇敢になれるよ。」',
+  '「手放すものを手放すとき、新しい愛が入る場所ができる。」'
+];
+var LOVE_2027_TIPS_JA = [
+  '「先に連絡するほうが負けではなく、より愛しているほうだ。」2027年の恋は、速さより続けることが勝ちます。',
+  '揺れる月には大きく決断せず、流れが開く月にはもう一歩だけ近づいてください。',
+  '相手の言葉を勝手に解釈する代わりに、「そう言われると、私はこう感じたよ」を練習しましょう。',
+  '関係の温度を上げるのは、大げさなイベントではなく、毎日の小さな近況です。',
+  '2027年は「整理と再スタート」の年 — 未練も縁も、本気で向き合ったものだけが残ります。'
+];
+var LOVE_ARCHETYPES_JA = [
+  {
+    name: '月光のカード — 消えない火種タイプ',
+    desc: '表向きは何でもないふりをして、クールな表情を保っています。でも夜になると、あの人もあなたとの最後の会話を何度も巻き戻して見る人です。感情をうまく表に出さないだけで、心の火種は消えず、内側で静かに燃えています。',
+    hidden: '「会いたい」の代わりに「元気？」という短い挨拶で温度を測るタイプ。こちらから近づくと、意外とすぐに武装を解きます。',
+    silent: '連絡がないからといって気持ちが冷めたわけではありません。あの人は今、自分の内側で整理すべき感情の結び目を解いている最中です。',
+    dont: '「一体私のことをどう思ってるの？」のような詰問は禁物。',
+    do: '「このごろどうしてる？」のような負担のない一行が扉を開きます。'
+  },
+  {
+    name: '剣のカード — プライドに閉じ込められた決断タイプ',
+    desc: 'あの人は感情よりプライドが先に立つ人です。「自分から連絡したら負けのような気がして」と指が止まったことが一度や二度ではありません。でもその内側には、あなたが背を向けた場面が今もはっきり残っています。',
+    hidden: '気持ちと反対の行動をしてしまうタイプ。硬い外見の裏には「先に来てくれたらいいのに」という願いが隠れています。',
+    silent: 'あの人の沈黙は諦めではなく、自分の内で言い訳を組み立てている時間です。もう少しだけ待ってみてください。',
+    dont: '「あのときなんでそうしたの？」のように過去を詰る言葉は禁物。',
+    do: 'あなたの日常を淡々と伝える短い近況が、プライドの掛け金を開く鍵です。'
+  },
+  {
+    name: '星のカード — まだ自信のない探索タイプ',
+    desc: 'あの人はあなたの前でどこまでも小さくなってしまう人です。「俺なんかが…」「迷惑なんじゃないかな？」という考えが先に立って、気持ちはあっても一歩進んでは立ち止まります。でもそれは、それだけあなたを大切に思っている証でもあります。',
+    hidden: '好きの大きさと近づくスピードが反比例するタイプ。応援の一言で勇気が倍になります。',
+    silent: '連絡がないのは自信がないからです。怒っているのではなく、あなたにどう接していいかわからないのです。',
+    dont: '「私のこと好きなの？」のような確認は禁物。あの人をますます小さくします。',
+    do: '「一緒にいると楽」の一言が、あの人の背中を押します。'
+  },
+  {
+    name: '波のカード — 押したり引いたりして確かめたいタイプ',
+    desc: 'あの人の心は波のように寄せては引いていきます。気持ちが大きいときはぐっと人を引き寄せますが、不安になると急に一歩下がって遠くからあなたを観察します。「どこまで自分の気持ちを出していいのか」をずっと測っている人です。',
+    hidden: '読んでも読み切れない波のような心。あの人の押し引きは関心の反対ではなく、関心の別の表れです。',
+    silent: '連絡が減ったなら、不安が少し大きくなった時期です。詰め寄るとさらに離れ、変わらない温度がまたあの人を呼び戻します。',
+    dont: '「なんで今さら？」のような恨み言は禁物。あの人はその一文を長く覚えています。',
+    do: '揺れずに「私はここにいるよ」と伝える一貫した表現が薬になります。'
+  },
+  {
+    name: '紅い糸のカード — 縁を手放せない未練タイプ',
+    desc: 'あの人はあなたとの縁を「終わった」と整理できていない人です。スマホの中の一枚の写真、一緒に聴いた一曲が、あの人を何度もあなたのほうへ呼び戻します。忘れようとするほど鮮やかになる記憶に、本人も苦しんでいます。',
+    hidden: '頭では忘れるべきとわかっていても、心はまだ部屋を空けていないタイプ。先に近況を尋ねると、長くこらえた言葉があふれ出すかもしれません。',
+    silent: 'あの人が疲れずに連絡をこらえているのにも理由があります。「自分が揺れてばかりではいけない」と自分を押しとどめているのです。',
+    dont: '「もう忘れなよ」のような絶縁宣言は禁物。あの人の未練をさらにくっきりさせます。',
+    do: '思い出のワンシーンを淡々と話題にしてみてください。その一言であの人の閉じた扉が少しずつ開きます。'
+  }
+];
+
+var YEAR2027_TIPS_JA = [
+  '上半期には種を蒔き、下半期には収穫する心構えで動いてみてください。',
+  '大きな決断は星の多い月に、後始末は星の少ない月にすると、一年がぐっと楽になります。',
+  '一人では手に余ることは周りの助けを借りてください。この年の福は人から来ます。',
+  '稼ぐことより守る習慣が、2027年の運を決めます。',
+  '体が送る小さなサインを見過ごさないで。体力こそ財産です。'
+];
+var MONEY_TIPS_JA = [
+  '金運の良い月ほど「このくらいでいいか」という感覚が鈍るので、予算を先に決めておきましょう。',
+  '副業・コンテンツ・営業など、活躍の範囲を広げることが2027年の財運に直結します。',
+  '家族や知人とのお金の問題は、情より書面で。口約束は記憶が食い違います。',
+  '現金より先に、生活費3か月分の予備費を作っておくと心が落ち着きます。',
+  '投資・ギャンブルまがいの提案には「一か月寝かせる」ルールを必ず守ってください。'
+];
+var CAREER_TIPS_JA = [
+  '転職や挑戦は春の流れが開きます。急ぐより、準備してから動きましょう。',
+  '成果は独り占めせず、分け合ってください。2027年の人運がそのまま昇進運です。',
+  '新しい資格や学びが、一年の方向を変えてくれることがあります。',
+  '忙しいほど、退勤後の30分を「自分のための勉強」に使うと、年末に大きな差が出ます。',
+  '職場での責任は「自分の分」まで。人の仕事を抱え込むと、本当の成果が遠のきます。'
+];
+var SLEEP_TIPS_JA = [
+  '睡眠時間を7時間以上確保してみてください。',
+  'ぬるめのお湯に浸かって、ストレッチ5分をしてみてください。',
+  '今日あった良いことを三つ書いてみましょう。'
+];
+var HEALTH_TIPS_JA = [
+  '最も弱い五行の体の部位が敏感になりやすいので、症状が長引くときは必ず受診を。',
+  '週2〜3回、30分の軽い有酸素運動を習慣にしましょう。',
+  '気分が沈む日は、日光を15分以上浴びてみてください。'
+];
+var YEAR_QUOTES_JA = [
+  '焦らなければ、2027年はあなたの味方になって流れていく。',
+  '稼ぐ年ではなく、守れる人になれ。',
+  'あなたが蒔いた種は、夏を越えて実になる。',
+  '良い知らせは静かに、そしてコツコツとやって来る。',
+  '最も明るい光は、最も深い夜から始まる。',
+  '月に一度、自分のことをいたわる人が2027年を制する。'
+];
+var FIRST_VIBES_JA = [
+  '「この人、どこか見覚えがある」と感じませんでしたか？ 初対面の空気は、すでに二人の命式の合がつくったものでした。',
+  '最初は何でもない会話だったのに、不思議と何度も思い出す瞬間があったはずです。',
+  '二人が顔を合わせた最初の瞬間、片方は嬉しく、片方は少し緊張した空気でした。その緊張は関心の別名です。',
+  '第一印象は「楽だ」だったはずです。気まずさより先に、慣れ親しさが来る出会いでした。',
+  '初めて互いを見たとき、一方はもう「なぜか通じそう」という予感を感じていました。'
+];
+var ATTRACT_A_JA = [
+  'ほんのり惹きつけられる初恋れのように、相手の視線がつい向かうところ。',
+  '最初はぎこちなくても、時間が経つほど「この人には見せたい」という気持ちが大きくなる魅力。',
+  '言葉で説明しにくい「空気」で相手の心を揺らすところ。',
+  '相手自身も知らなかった良い面を引き出してあげるところ。',
+  '一緒にいると時間があっという間に過ぎる、懐かしいのに新しい魅力。'
+];
+var ATTRACT_B_JA = [
+  '相手がそばにいると、なぜか心が落ち着く、安らぎのような魅力。',
+  '一度聴いたら忘れられない声と雰囲気で相手をとらえるところ。',
+  '表現は不器用でも真心がにじみ出て、知るほど好きになるところ。',
+  '相手の一日に小さなときめきを差し込む、優しい才能。',
+  '人の前では見せないあどけない表情を見せてくれる、特別なところ。'
+];
+var FIRST_IMPRESSION_JA = [
+  '「互いの温度が違うと知りながらも、その差が気になって仕方ない縁」です。',
+  '「もう一度会いたいという思いを消せなくさせる縁」です。',
+  '「近づくほど互いに似ていく、鏡のような縁」です。',
+  '「離れても結局同じ場所へ戻ってくる、強い縁」です。',
+  '「片方は炎、片方は灯火 — 違う燃え方で同じ場所を照らす縁」です。'
+];
+var LOVE_LANGUAGE_TIPS_JA = [
+  '感謝は「それは気にしないで」より「ありがとう、それがすごく力になった」のように具体的に伝えてください。',
+  '寂しさが生まれたら「なんであなたは…」で始めず、「私はあのときこう感じた」で始めてみましょう。',
+  '喧嘩のあとは、内容より先に「あなたとぶつかることのほうが私はつらい」という気持ちを伝えてください。',
+  '月に一度は、それぞれ「最近あった良いこと一つ、寂しかったこと一つ」を話す時間を作ってみましょう。',
+  '互いの愛の伝え方が違うことを覚えておいてください。表現が違っても、気持ちがないわけではありません。'
+];
+var INNER_MATCH_TIPS_JA = [
+  '「二人は互いに足りない気を持つ者どうしが出会った、それぞれの空白を埋め合う間柄です。」',
+  '「違う燃え方をする二つの炎が、互いをより明るくする間柄です。」',
+  '「言葉が通じることより大切なのは、『この人は味方だ』という感覚。二人はすでにその感覚を分かち合っています。」',
+  '「互いのプライドを守る一言があれば、この恋は思っている以上に強くなります。」'
+];
+var PAIR_2027_TIPS_JA = [
+  '「二人が同じ速度で歩く日がいちばん輝く。早いほうが少しだけ待ってあげてください。」',
+  '「違いが大きい年ほど、違いを認める一言が愛を守ります。」',
+  '「2027年に一緒につくる『小さな目標』が一つあると、二人はもっと近づきます。」',
+  '「言葉が増える年ほど、抱きしめる時間と静かに聞く時間が薬になります。」'
+];
+var FINAL_MATCH_WORDS_JA = [
+  '「良い相性は生まれつきではなく、二人で一緒につくっていくものです。」',
+  '「名前のついた相性は星が見た第一印象にすぎず、結末は二人の一言が書いていきます。」',
+  '「互いのプライドを守ってくれる人が、結局は長くそばに残るのです。」',
+  '「あなたたちがつくった縁の結び目は、もう十分に固い。あとはほどける代わりに、もっと締まっていくだけです。」'
+];
+
+var LOCK_PREVIEWS_JA = {
+  love: [
+    'あの人の心は、思っているよりずっと頻繁にあなたのほうへ傾いています。ただ、その気持ちを伝えるのが不器用なだけで…',
+    'これから流れが開く月は — 日支と六合をなす月を中心に、思っているより近いところにあります…',
+    '2027年、未土があなたの日支と結ぶ関係は、今の関係を一段違う場所へ導きます…'
+  ],
+  year2027: [
+    '2027年の天干・丁火は、あなたに○○の気として入ってきます。この年の鍵は「稼ぐこと」ではなく…',
+    '財の扉が開く月は — 帳簿とチャンスが重なる二つの月、その月に何をすべきかは…',
+    '最も注意すべき月には、大きな出費と衝動的な提案が重なります。その前に守るべきルールは…'
+  ],
+  match: [
+    '二人の日干がつくった最初の空気は — 互いの温度を確かめ合うような、微妙な緊張とときめきでした…',
+    '日支と日支が結ぶ関係は — 六合か冲かによって、二人の生活リズムが変わってきます…',
+    '2027年、二人が肩を並べる月は — 一方の日支ともう一方の日支が…'
+  ]
+};
+
+var VN_GREETING_JA = {
+  image: 'assets/hero.png',
+  alt: '月明かりの雪が降る韓屋の縁側、紺色のベルベットクッションの上で金色のタロットカードを浮かべる月下堂の白狐',
+  eyebrow: '月下堂 · 序',
+  speaker: '月下堂の白狐',
+  text: 'こんにちは！ 私は月の下で星を読む、月下堂の白狐。縁と行く先が気になって、ここに来たんだね？ しっぽをふりふり、あなたの話を聞かせて！',
+  button: 'うん、白狐に聞いてみたい'
+};
+var VN_INTRO_JA = {
+  image: 'assets/scene-intro.png',
+  alt: 'ろうそくの灯る和室の机に前足をのせ、興味津々に首をかしげる月下堂の白狐',
+  eyebrow: '月下堂 · 問',
+  speaker: '月下堂の白狐',
+  button: 'よし！ 私の誕生日は…',
+  lines: {
+    love: 'あなたの命式とあの人の縁を読み解くから、名前と誕生日を教えてくれる？',
+    year2027: '2027年 丁未年、赤い羊の年。あなたのお金の器と一年の地図を星の光で広げるから、名前と誕生日を教えてくれる？',
+    match: 'ふたりの命式を重ねて縁の結び目を読むから、ふたりの名前と誕生日を教えてくれる？'
+  }
+};
+var VN_INTRO_FALLBACK_JA = 'あなたの命式を読み解くから、名前と誕生日を教えてくれる？';
+
+/* ---------- JA helpers ---------- */
+function jaEl(i){ return ELEMENTS_JA[i]; }
+function jaGod(g){ return TEN_GODS_JA[g]; }
+function jaStemLabel(S){ return S.stem.hanja + '（' + STEM_JA_READ[S.dayS] + '）'; }
+function jaBrLabel(idx){ return BRANCHES[idx].hanja + '（' + BRANCH_JA_READ[idx] + '）'; }
+function prodL(p){ return isJa() ? PRODUCTS_JA[p.id] : p; }
+function brandLabel(){ return isJa() ? '月下堂（げっかどう）' : CONFIG.brand + '(月下堂)'; }
+function priceText(p){
+  if (isJa()){
+    var q = PRODUCTS_JA[p.id];
+    return q ? q.priceLabel : ('$' + (p.price / 1000).toFixed(2));
+  }
+  return fmtPrice(p.price);
+}
+
+function jaOjaHtml(A){
+  var rows = '';
+  for (var i = 0; i < 5; i++){
+    var w = A.counts[i] === 0 ? 0 : Math.max(A.pct[i], 6);
+    rows += '<div class="oja-row el-' + i + '"><span class="oja-name"><b>' + ELEMENTS_JA[i].ko + '</b> ' + ELEMENTS_JA[i].hanja + '</span>'
+      + '<div class="oja-bar"><div class="oja-fill" style="width:' + w + '%"></div></div>'
+      + '<span class="oja-num">' + A.counts[i] + '個・' + A.pct[i] + '%</span></div>';
+  }
+  return rows;
+}
+
+function jaElemPairText(strongA, strongB, awho, bwho){
+  var ea = ELEMENTS_JA[strongA], eb = ELEMENTS_JA[strongB];
+  if (strongA === strongB) return '二人とも' + ea.ko + 'の気が最も強いです。似た気質どうしが出会うと「なんでこんなに似てるの？」という瞬間が多いものの、同じ場所でぶつかると譲り合いが難しくなります。先に引くのはどちらか、ルールを決めておくと良いでしょう。';
+  if ((strongA + 1) % 5 === strongB) return awho + 'の' + ea.ko + 'の気が' + bwho + 'の' + eb.ko + 'の気を育てる相生の間柄です。片方が炎なら、もう片方はその炎を広げる土壌になる関係です。';
+  if ((strongB + 1) % 5 === strongA) return bwho + 'の' + eb.ko + 'の気が' + awho + 'の' + ea.ko + 'の気を育てる相生の間柄です。' + bwho + 'のそばで' + awho + 'は気持ちが育つのを感じますが、片方だけが寄りかかり続けると、もう片方が疲れてしまいます。';
+  if ((strongA + 2) % 5 === strongB) return awho + 'の' + ea.ko + 'の気が' + bwho + 'の' + eb.ko + 'の気を押さえ込む相剋の間柄です。違う温度がぶつかって緊張が生まれますが、その緊張が関係を強く鍛えることもあります。言葉の温度を少しだけ下げてみてください。';
+  if ((strongB + 2) % 5 === strongA) return bwho + 'の' + eb.ko + 'の気が' + awho + 'の' + ea.ko + 'の気を押さえ込む相剋の間柄です。' + awho + 'が萎縮しないよう、' + bwho + 'は力を抜いて優しさを多めに渡してあげてください。';
+  return '二人の強い気が互いに違う方向へ流れる関係です。お互いにないものを持つ者どうしだからこそ学べることが多いぶん、それぞれのペースを尊重してください。';
+}
+
+function jaStemPairText(rel, who, other, stemA){
+  switch (rel.type){
+    case 'hap': return '二人の日干は天干合（' + rel.name + '）をなします。磁石のように惹き合う合です。' + other + 'は' + who + 'を「なんだか味方みたい」と感じる人です。喧嘩しても情が切りにくく、また手を繋ぎ直す余地がそのぶん大きいのです。';
+    case 'produce': return who + 'の気が' + other + 'を育てる相生の関係です。' + who + 'は' + other + 'にとって「力になれる人」、' + other + 'は' + who + 'にとって「輝かせてくれる人」です。基本的な相性が良いぶん、気持ちが拗れても回復する力があります。';
+    case 'producedBy': return other + 'の気が' + who + 'を育てる相生の関係です。' + who + 'は' + other + 'のそばで安心感を得て、' + other + 'は' + who + 'にやりがいを感じます。ただ' + who + 'が寄りかかりすぎると' + other + 'が疲れてしまいがちです。';
+    case 'control': return who + 'の気が' + other + 'を押さえ込む相剋の関係です。最初は' + who + 'が' + other + 'に惹かれたはずですが、時間が経つほど' + who + 'が主導権を握り、' + other + 'は時々息苦しくなることがあります。「私のほうが愛している」が問題になる関係です。';
+    case 'controlled': return other + 'の気が' + who + 'を押さえ込む相剋の関係です。' + other + 'の強い気に' + who + 'は惹かれつつも、一方で委縮しがちです。' + who + 'が心の主導権を失わないことが大切な関係です。';
+    case 'same': return '二人の日干は同じ天干 — 鏡を見ているような関係です。考え方があまりに似ているので「言わなくても通じる」瞬間があるかと思えば、同じところで意地を張り合うこともあります。';
+    default: return '二人の日干は同じ五行の気です。お互いをよく知りすぎているせいか、似ているぶんよくぶつかり、また似ているぶんすぐ仲直りできる関係です。';
+  }
+}
+
+function jaYearBranchGeneralText(rel, dayB){
+  var bl = jaBrLabel(dayB);
+  switch (rel.type){
+    case 'hap': return '2027年の地支・未（ひつじ）土が、あなたの日支 ' + bl + ' と六合をなします。熱い関係が柔らかく結ばれる年 — 人とのご縁が「家族のような間柄」へ深まっていきます。';
+    case 'samhap': return '2027年の地支・未（ひつじ）土が、あなたの日支 ' + bl + ' と亥卯未の木局（三合）をなします。木の気が巡る年 — 学び・成長・新しい始まりの流れが人を通じて入ってきます。';
+    case 'chung': return '2027年の地支・未（ひつじ）土が、あなたの日支 ' + bl + ' と冲（丑未冲）をなします。2027年は変化と再編の年 — 古い関係や古い習慣を整理し、新しい盤を組み直す動きが大きくなります。';
+    case 'same': return '2027年の地支・未土があなたの日支と重なります。同じ気が二重になる年なので考えが深まり、こだわりと信念の間で揺れることがあります。';
+    default: return '2027年の未土とあなたの日支 ' + bl + ' の間には、直接の合も冲もありません。外からの刺激より、あなたの内側で静かに熟していく一年になります。';
+  }
+}
+
+function jaYearBranchLoveText(rel, dayB){
+  var bl = jaBrLabel(dayB);
+  switch (rel.type){
+    case 'hap': return '未土があなたの日支 ' + bl + ' と六合（午未合）をなします。2027年は熱い縁が「家族のような間柄」へ結ばれる年 — 恋人との関係が一段深まったり、古い縁がもう一度柔らかくなったりします。';
+    case 'samhap': return '未土があなたの日支 ' + bl + ' と亥卯未の木局（三合）をなします。愛の気が巡る年 — 新しい出会いが縁の木として育ちやすい土壌が整います。';
+    case 'chung': return '未土があなたの日支 ' + bl + ' と冲（丑未冲）をなします。2027年は恋の盤面が大きく揺れる年 — 別れも復縁も「整理の風」が吹きます。揺れるときほど、大きな決断は一日置いてから。';
+    case 'same': return '未土が日支と重なります。同じ気が二重になる年なので考えが多くなり、「これで合ってる？」と自分を疑いやすくなります。相手の言葉をもう一度聞いてみてください。';
+    default: return '未土とあなたの日支の間に直接の合も冲もありません。2027年の恋は、外からの刺激よりあなたの内側で静かに熟していくほうです。';
+  }
+}
+
+function jaDayBranchPairText(rel, awho, bwho){
+  switch (rel.type){
+    case 'hap': return '二人の日支が' + rel.name + 'の六合をなします。日支は「暮らしと体の言葉」を宿す場所です。一緒にいると距離が縮まり、習慣も自然に噛み合うほうです。';
+    case 'samhap': return '二人の日支が' + rel.name + 'の三合の輪をなします。一緒にいると同じ方向を見たくなる「運命の同行」の気質があります。';
+    case 'chung': return '二人の日支が' + rel.name + 'の冲をなします。生活のリズムや感情の温度がすれ違うことはありますが、その衝突が互いを違うふうに理解させる刺激になることもあります。喧嘩のときは「どちらが勝ったか」より「何が寂しかったか」を話してみてください。';
+    case 'same': return '二人の日支が同じです。互いの考えることまでわかってしまうような錯覚に陥るほど似た場所です。楽なぶん新鮮さは減るので、時には違う世界をあえて一緒に体験してみてください。';
+    default: return '二人の日支の間には直接の合も冲もありません。日常のリズムはそれぞれ違いますが、そのぶん互いにないものを埋め合える関係です。';
+  }
+}
+
+function jaRelShortText(rel){
+  switch (rel.type){
+    case 'hap': return '日支と六合をなすので、人との流れが滑らかです。';
+    case 'samhap': return '日支と三合をなし、気の流れが穏やかに巡る月です。';
+    case 'chung': return '日支と冲をなすので、思わぬ変動や移動が多い月です。';
+    case 'same': return '日支と同じ地支が重なり、考えが多くなりそうです。';
+    default: return '穏やかな流れの中で小さなチャンスが見える月です。';
+  }
+}
+
+function jaBranchMonthLine(rel, dayB, monthB){
+  var ml = jaBrLabel(monthB), dl = jaBrLabel(dayB);
+  switch (rel.type){
+    case 'hap': return ml + 'が日支 ' + dl + ' と六合（' + rel.name + '）をなし、心の掛け金が外れる月';
+    case 'samhap': return ml + 'が日支 ' + dl + ' と三合（' + rel.name + '）をなし、気の流れが穏やかに巡る月';
+    case 'chung': return ml + 'が日支 ' + dl + ' と冲（' + rel.name + '）をなし、感情の波が大きく揺れる月';
+    case 'same': return ml + 'が日支と重なり、考えが多くなる月';
+    default: return ml + 'と日支 ' + dl + ' の間に特別な合も冲もなく、穏やかに流れる月';
+  }
+}
+
+function jaLoveMonthLine(A, month, info){
+  var txt = jaBranchMonthLine(info.rel, A.dayB, month.b) + '。月干には' + TEN_GODS_JA[info.god].name + 'が入り、' + TEN_GODS_JA[info.god].monthTip;
+  if (info.isLoveStar) txt += ' 縁の星も一緒に輝く月です。';
+  return txt;
+}
+
+function jaMonth2027Line(A, month, info){
+  return TEN_GODS_JA[info.godS].monthTip + ' ' + jaRelShortText(info.rel);
+}
+
+function jaMoneyMonthNote(god){
+  if (god === '편재' || god === '정재') return '月干に財星が入り、お金の扉が直接開く月です。';
+  if (god === '식신' || god === '상관') return '月干に食傷が入り、才能や表現がお金につながりやすい月です。';
+  if (god === '정관' || god === '편관') return '月干に官星が入り、成果・報酬・責任が一緒に来る月です。';
+  if (god === '정인' || god === '편인') return '月干に印星が入り、貴人の助けと学びの福がついてくる月です。';
+  return '月干に比劫が入り、競争や出費が増えやすい月です。';
+}
+
+/* ------------------------------------------------------------
+ * 無料おためし (日本語)
+ * ------------------------------------------------------------ */
+function teaserLoveJa(A, P, rng){
+  var who = whoOf(A, 'あなた');
+  var st = STEM_DETAIL_JA[A.stem.ko];
+  var s = ELEMENTS_JA[A.strongest], w = ELEMENTS_JA[A.weakest];
+  var p1 = '<span class="hl">' + who + 'の日干は ' + jaStemLabel(A) + ' — 「' + st.title + '」。</span> ' + st.essence + ' 恋に向き合うあなたはこんな人です。' + st.love;
+  var weakTxt = (A.absent.indexOf(A.weakest) !== -1)
+    ? w.ko + 'の気が命式にまったく見えません。'
+    : w.ko + 'の気が最も弱い部分です。';
+  var p2 = s.ko + 'の気が命式で最も強い人です。' + s.strong + ' 一方、' + weakTxt + ' ' + w.weak + ' 恋ではこう現れます — ' + w.weakLove;
+  var p3;
+  if (P){
+    var stP = STEM_DETAIL_JA[P.stem.ko];
+    p3 = 'そしてあの人 — <span class="hl">' + P.stem.hanja + '（' + STEM_JA_READ[P.dayS] + '）の日干、' + stP.title + '</span>。' + stP.essence + ' 二人の日干が出会って生まれる空気と、あの人の本当の本音はプレミアムレポート第1章へ続きます。';
+  } else {
+    p3 = 'あなたが一番知りたいのは、結局あの人の気持ちですよね。星はこう告げています — 「' + pick(rng, TEASER_LOVE_HOOKS_JA) + '」 あの人の本音、連絡の扉が開く月、2027年の転機はプレミアムレポートへ続きます。';
+  }
+  return { paras: [p1, p2, p3] };
+}
+
+function teaser2027Ja(A, rng){
+  var yi = year2027Info(A);
+  var who = whoOf(A, 'あなた');
+  var s = ELEMENTS_JA[A.strongest], w = ELEMENTS_JA[A.weakest];
+  var g = TEN_GODS_JA[yi.godY];
+  var p1 = '2027年は丁未（ひのとひつじ）年 — ろうそくのような丁火と、穀物を実らせる未土が一緒に来る年です。' + who + 'の日干 ' + jaStemLabel(A) + ' を基準にすると、2027年は <span class="hl">' + g.name + 'が入ってくる年 — 「' + g.key + '」</span>。' + g.year;
+  var p2 = s.ko + 'の気が強いあなたの命式に、2027年の光と土がどう触れるかが鍵です。' + s.strong + ' 一方、' + w.ko + 'の気が' + (A.absent.indexOf(A.weakest) !== -1 ? '命式になく' : '最も弱く') + ' — ' + w.weak + ' 2027年はこの空きを埋める選択が運の流れを変えます。';
+  var p3 = '最も気になる金運を少しだけ覗くと — 2027年のあなたの財運の星は <span class="hl">' + repeatStar(yi.moneyStars) + ' (' + yi.moneyStars + '/5)</span>。' + yi.moneyLine + ' どの月に金の扉が開き、どの月に財布を閉じるべきかはプレミアムレポート第2章でカレンダーで示します。';
+  return { paras: [p1, p2, p3] };
+}
+
+function teaserMatchJa(A, B, rng){
+  var Awho = whoOf(A, 'あなた'), Bwho = whoOf(B, 'お相手');
+  var md = matchData(A, B), grade = matchGrade(md.score);
+  var dA = STEM_DETAIL_JA[A.stem.ko], dB = STEM_DETAIL_JA[B.stem.ko];
+  var p1 = '<span class="hl">' + Awho + 'の日干は ' + jaStemLabel(A) + ' — 「' + dA.title + '」。</span> ' + dA.essence;
+  var p2 = '<span class="hl">' + Bwho + 'の日干は ' + jaStemLabel(B) + ' — 「' + dB.title + '」。</span> ' + dB.essence;
+  var p3 = '二人の日干が出会いました。' + jaStemPairText(md.dayStemRel, Awho, Bwho, A.stem) + ' 星が測った二人の縁の温度は <span class="hl">' + md.score + '℃</span>、その名は「' + grade.title + ' — ' + grade.line + '」。その温もりがどこから来てどこで揺れるのかはプレミアムレポートへ続きます。';
+  return { paras: [p1, p2, p3], match: md, grade: grade };
+}
+
+/* ------------------------------------------------------------
+ * プレミアムレポート — 恋愛・復縁 (日本語)
+ * ------------------------------------------------------------ */
+function buildReportLoveJa(A, P, rng, now){
+  var who = whoOf(A, 'あなた');
+  var pwho = P ? whoOf(P, 'あの人') : 'あの人';
+  var st = STEM_DETAIL_JA[A.stem.ko];
+  var chapters = [];
+
+  // ---------- 第1章。あの人の本当の本音 ----------
+  var h1 = '';
+  var arch = null;
+  if (P){
+    var stP = STEM_DETAIL_JA[P.stem.ko];
+    h1 += paragraph('<span class="hl">' + pwho + 'の日干は ' + jaStemLabel(P) + ' — 「' + stP.title + '」</span>です。' + stP.essence + ' 恋に向き合うあの人はこんな人です。' + stP.love);
+    h1 += paragraph(pwho + 'の命式で最も強い気は' + ELEMENTS_JA[P.strongest].ko + '、' + ELEMENTS_JA[P.weakest].ko + 'の気が最も弱い部分です。' + ELEMENTS_JA[P.strongest].strongLove + ' ' + ELEMENTS_JA[P.weakest].weakLove);
+    var relP = stemRel(A.dayS, P.dayS);
+    h1 += paragraph('二人の日干 — ' + A.stem.hanja + 'と' + P.stem.hanja + 'の関係を見ると、' + jaStemPairText(relP, who, pwho, A.stem));
+    h1 += '<p><b>あの人がまだ言えていないこと</b></p>';
+    h1 += bullets([
+      '「' + pick(rng, UNSPOKEN_JA) + '」 — こんな一文が' + pwho + 'の口元をぐるぐる回っています。',
+      pwho + 'の日支 ' + jaBrLabel(P.dayB) + ' — ' + BRANCH_JA_NOTE[P.dayB] + '。今あの人はこの場所の言葉であなたを思い出しています。',
+      stP.shadow + ' 今あの人が心の扉を閉ざして見えるのには、こんな理由が隠れています。'
+    ]);
+    h1 += insight('<strong>核心のひと言：</strong> ' + pwho + 'の心は、まだ終わっていない一文の上に立っています。その一文を書き継ぐのは、大げさな出来事ではなく、小さな接触です。');
+  } else {
+    arch = pick(rng, LOVE_ARCHETYPES_JA);
+    h1 += paragraph('「あの人」の生年月日情報がないので、星がタロットの言葉であの人の心を一枚のカードに込めました。');
+    h1 += insight('<strong>' + arch.name + '</strong>');
+    h1 += paragraph(arch.desc);
+    h1 += paragraph('そしてその内側の本心 — ' + arch.hidden);
+    h1 += '<p><b>連絡がないとき、' + pwho + 'の頭の中</b></p>';
+    h1 += paragraph(arch.silent);
+    h1 += '<p><b>あの人がまだ言えていないこと</b></p>';
+    h1 += bullets([
+      '「' + pick(rng, UNSPOKEN_JA) + '」 — こんな一文が口元を回っています。',
+      '「' + pick(rng, UNSPOKEN2_JA) + '」 — ようやく口にできなかった二つ目の一文です。',
+      arch.hidden
+    ]);
+    h1 += insight('<strong>核心のひと言：</strong> ' + arch.do + ' ' + arch.dont);
+  }
+  var temp = randInt(rng, 58, 91);
+  var tempLine = temp >= 85 ? '沸騰寸前 — 心があなたのほうへいっぱいに傾いています。'
+    : temp >= 75 ? 'じんわり温かいです。関心が冷めたのではなく、表現が不器用なだけ。'
+    : temp >= 65 ? 'ぬるめですが火種は生きています。小さな刺激でまた燃え上がれます。'
+    : '少し冷めている状態。でも再点火できない温度ではありません。';
+  h1 += '<div class="card"><div class="card-head"><h4 class="card-title">今のあの人の心の温度</h4><span class="card-sub">星が読んだ温もり</span></div>'
+     + '<div class="gauge-temp">' + temp + '<small>℃</small></div>'
+     + '<div class="gauge"><div class="gauge-fill" style="width:' + temp + '%"></div></div>'
+     + '<p class="pillar-note">' + tempLine + '</p></div>';
+  h1 += '<p><b>今、あの人があなたに望んでいること</b></p>';
+  h1 += bullets(pickN(rng, HOPES_JA, 2).concat([arch ? arch.do : '「先に連絡してほしい」という気持ちを隠しています。軽い近況の一行で十分です。']));
+  chapters.push({ num:'第1章', title:'あの人の本当の本音', html:h1 });
+
+  // ---------- 第2章。近づく連絡・復縁のタイミング ----------
+  var months = upcomingMonths(now, 12);
+  var infos = months.map(function(m){ return loveMonthInfo(A, m); });
+  var sortedIdx = months.map(function(m, i){ return i; }).sort(function(a, b){ return infos[b].score - infos[a].score; });
+  var i1 = sortedIdx[0], i2 = sortedIdx[1], iLow = sortedIdx[sortedIdx.length - 1];
+  var h2 = '';
+  h2 += paragraph('あなたの日支は ' + jaBrLabel(A.dayB) + ' — ' + BRANCH_JA_NOTE[A.dayB] + '。日支は「関係の部屋」であり「自分の内側」を映す場所です。これから12か月の月支がこの' + BRANCHES[A.dayB].hanja + 'とどんな関係を結ぶかを追うと、連絡と復縁の扉が開く月が見えてきます。');
+  h2 += insight('<strong>💌 最初に扉が開く月 — ' + months[i1].label + '（' + months[i1].ganjiHanja + '）</strong><br>' + jaLoveMonthLine(A, months[i1], infos[i1]) + '<br>この月はまず「近況」の一行を送ってみてください。結果を決めず、扉をノックするところまでを目標にすると、心がぐっと楽になります。');
+  h2 += insight('<strong>🌤️ その次に流れが開く月 — ' + months[i2].label + '（' + months[i2].ganjiHanja + '）</strong><br>' + jaLoveMonthLine(A, months[i2], infos[i2]));
+  h2 += '<p><b>これから12か月、連絡・復縁の扉カレンダー</b></p>';
+  h2 += '<div class="month-grid">';
+  months.forEach(function(m, i){
+    var inf = infos[i];
+    var cls = 'month-card';
+    if (i === i1 || i === i2) cls += ' is-hot';
+    else if (i === iLow) cls += ' is-caution';
+    h2 += '<div class="' + cls + '"><div class="month-top"><strong>' + m.label + '</strong><span class="ganji">' + m.ganjiHanja + '</span></div>'
+       + '<div class="month-stars"><span>' + inf.label + '</span><span class="m-tag">月干 ' + TEN_GODS_JA[inf.god].name + '</span></div>'
+       + '<p>' + jaLoveMonthLine(A, m, inf) + '</p></div>';
+  });
+  h2 += '</div>';
+  h2 += insight('<strong>⚠️ 気をつける月 — ' + months[iLow].label + '（' + months[iLow].ganjiHanja + '）</strong><br>' + jaBranchMonthLine(infos[iLow].rel, A.dayB, months[iLow].b) + '。月干には' + TEN_GODS_JA[infos[iLow].god].name + 'が入ります。' + TEN_GODS_JA[infos[iLow].god].monthTip + ' この月は感情の混じったメッセージを夜遅くに送らず、一日置いて伝えてください。', 'caution');
+  h2 += '<p><b>連絡のタイミングはこう取ってみて</b></p>';
+  h2 += bullets([
+    '星が指し示した連絡のゴールデンタイムは' + pick(rng, TIME_HINTS_JA) + 'です。その時間に合わせて最初の一文を用意しておきましょう。',
+    '最初のメッセージは「' + pick(rng, FIRST_MSG_JA) + '」のような、状況に踏み込まない近況から始めてください。',
+    '返事が遅れても急かさないでください。' + months[i1].label + '前後は、返信が長くなるほど心が動いているサインです。'
+  ]);
+  chapters.push({ num:'第2章', title:'近づく連絡・復縁のタイミング', html:h2 });
+
+  // ---------- 第3章。2027年 丁未年、恋の転機 ----------
+  var yi = year2027Info(A);
+  var gY = TEN_GODS_JA[yi.godY];
+  var h3 = '';
+  h3 += paragraph('2027年は丁未（ひのとひつじ）年 — ろうそくのような丁火と、穀物を実らせる未土が一緒に来る年です。' + who + 'の日干 ' + A.stem.hanja + ' を基準にすると、この年は <span class="hl">' + gY.name + 'が入ってくる年 — 「' + gY.key + '」</span>です。' + gY.love);
+  h3 += paragraph(jaYearBranchLoveText(yi.relYb, A.dayB));
+  var m27 = monthsOfYear(2027);
+  var i27 = m27.map(function(m){ return loveMonthInfo(A, m); });
+  var o27 = m27.map(function(m, i){ return i; }).sort(function(a, b){ return i27[b].score - i27[a].score; });
+  h3 += '<p><b>2027年、恋の盤面が動く月</b></p>';
+  h3 += insight('<strong>💗 2027年の決定的な月 1 — ' + m27[o27[0]].label + '（' + m27[o27[0]].ganjiHanja + '）</strong><br>' + jaLoveMonthLine(A, m27[o27[0]], i27[o27[0]]));
+  h3 += insight('<strong>💗 2027年の決定的な月 2 — ' + m27[o27[1]].label + '（' + m27[o27[1]].ganjiHanja + '）</strong><br>' + jaLoveMonthLine(A, m27[o27[1]], i27[o27[1]]));
+  h3 += insight('<strong>⚠️ 2027年の恋の試練 — ' + m27[o27[11]].label + '（' + m27[o27[11]].ganjiHanja + '）</strong><br>' + jaLoveMonthLine(A, m27[o27[11]], i27[o27[11]]) + ' 大きな決断や告白はこの月を避けて先延ばしにし、感情が高ぶったときは会話を翌日に回してください。', 'caution');
+  if (P){
+    var yiP = year2027Info(P);
+    var gP = TEN_GODS_JA[yiP.godY];
+    h3 += paragraph(pwho + 'にとって2027年は' + gP.name + 'の年 — 「' + gP.key + '」。' + gP.love + ' 二人がこの年を一緒に過ごすなら、それぞれのペースを合わせることが愛の鍵です。');
+  }
+  h3 += insight('<strong>2027年の恋の一行処方：</strong> ' + pick(rng, LOVE_2027_TIPS_JA));
+  chapters.push({ num:'第3章', title:'2027年 丁未年、恋の転機', html:h3 });
+
+  // ---------- 第4章。復縁の処方箋 ----------
+  var reopen = Math.max(35, Math.min(93, Math.round(42 + infos[i1].score * 6 + randInt(rng, 0, 10))));
+  var reopenLine = reopen >= 75 ? '扉はかなり開いています。今必要なのは、勇気をスプーン一杯。'
+    : reopen >= 60 ? '扉の隙間から風が通っています。焦らず、一歩ずつ。'
+    : '扉はまだ重く閉じています。急がず、相手の呼吸を先にうかがってください。';
+  var h4 = '';
+  h4 += '<p><b>星が見た復縁の扉の隙間</b></p>';
+  h4 += '<div class="card"><div class="gauge-temp">' + reopen + '<small>%</small></div><div class="gauge"><div class="gauge-fill" style="width:' + reopen + '%"></div></div><p class="pillar-note">' + reopenLine + '</p></div>';
+  h4 += '<p><b>連絡がついたとき — この言葉は禁句</b></p>' + bullets(pickN(rng, SAY_DONT_JA, 3));
+  h4 += '<p><b>この言葉が薬になります</b></p>' + bullets(pickN(rng, SAY_DO_JA, 3));
+  h4 += '<p><b>復縁できたら守るべき三つ</b></p>' + bullets([
+    '同じ理由で二度は喧嘩しない — 過去の喧嘩の責任を決めるより、まず「次はどうするか」を決めてください。',
+    '相手のペースを急かさない — 復縁したあとも、心が完全に戻るには時間がかかります。',
+    '自分を失わない — 愛をつなぎとめるために自尊心まで手放すと、関係はまた傾きます。'
+  ]);
+  h4 += insight('<strong>いちばん良い連絡の時期：</strong> ' + months[i1].label + '前後（' + months[i1].ganjiHanja + '）、一日の中では' + pick(rng, TIME_HINTS_JA) + '。最初のメッセージは「' + pick(rng, FIRST_MSG_JA) + '」のように近況から。');
+  chapters.push({ num:'第4章', title:'復縁の処方箋', html:h4 });
+
+  // ---------- 第5章。自分を守る恋愛の取扱説明書 ----------
+  var h5 = '';
+  h5 += paragraph('<span class="hl">' + who + 'の愛は「' + st.key + '」のやり方で燃え上がります。</span> ' + st.love);
+  h5 += paragraph(st.shadow + ' ' + st.advice);
+  h5 += paragraph('命式で最も弱い' + ELEMENTS_JA[A.weakest].ko + 'の気が、恋ではこう現れます。' + ELEMENTS_JA[A.weakest].weakLove + ' 補い方：' + ELEMENTS_JA[A.weakest].fix);
+  h5 += '<p><b>あなたの恋の落とし穴 3つ</b></p>' + bullets([st.shadow, ELEMENTS_JA[A.weakest].weakLove, pick(rng, LOVE_TRAPS_JA)]);
+  h5 += '<p><b>あなたの愛を輝かせる武器</b></p>' + bullets([st.essence, ELEMENTS_JA[A.strongest].strongLove, pick(rng, LOVE_WEAPONS_JA)]);
+  h5 += insight('<strong>2027年、自分に言ってあげたい言葉：</strong> ' + pick(rng, LOVE_SELFWORDS_JA));
+  chapters.push({ num:'第5章', title:'自分を守る恋愛の取扱説明書', html:h5 });
+
+  return chapters;
+}
+
+/* ------------------------------------------------------------
+ * プレミアムレポート — 2027年 丁未年 新年運勢・金運 (日本語)
+ * ------------------------------------------------------------ */
+function buildReport2027Ja(A, rng, now){
+  var who = whoOf(A, 'あなた');
+  var yi = year2027Info(A);
+  var strongEl = ELEMENTS_JA[A.strongest], weakEl = ELEMENTS_JA[A.weakest];
+  var months = monthsOfYear(2027);
+  var infos = months.map(function(m){ return month2027Info(A, m); });
+  var idxByWealth = months.map(function(m, i){ return i; }).sort(function(a, b){ return infos[b].wealth - infos[a].wealth; });
+  var idxByLuck = months.map(function(m, i){ return i; }).sort(function(a, b){ return infos[b].luck - infos[a].luck; });
+  var careerIdx = -1;
+  for (var ci = 0; ci < idxByLuck.length; ci++){
+    var g = infos[idxByLuck[ci]].godS;
+    if (g === '정관' || g === '편관' || g === '정인' || g === '편인'){ careerIdx = idxByLuck[ci]; break; }
+  }
+  if (careerIdx === -1) careerIdx = idxByLuck[0];
+  var chapters = [];
+  var gY = TEN_GODS_JA[yi.godY], gYb = TEN_GODS_JA[yi.godYb];
+
+  // ---------- 第1章。一年の大きな流れ ----------
+  var h1 = '';
+  h1 += paragraph('2027年は丁未（ひのとひつじ）年。天干の丁は闇夜を照らすろうそく、星明かりのような陰火（いんか）、地支の未は夏の最後の土 — 穀物を実らせ収穫を結ぶ土です。光が土を温めるので、「力を尽くして火を起こし、実らせる」趣の一年です。');
+  h1 += paragraph(who + 'の日干 ' + jaStemLabel(A) + ' を基準にすると、2027年の天干は <span class="hl">' + gY.name + '</span>、地支は <span class="hl">' + gYb.name + '</span> に当たります。');
+  h1 += paragraph(gY.year + ' ' + gYb.year);
+  h1 += paragraph(jaYearBranchGeneralText(yi.relYb, A.dayB));
+  h1 += '<div class="mini-grid">'
+    + '<div class="mini-tile"><p class="mt-k">2027年のキーワード</p><p class="mt-v">' + gY.key + '</p><p class="mt-d">天干・丁火の気</p></div>'
+    + '<div class="mini-tile"><p class="mt-k">一年の星評価</p><p class="mt-v" style="color:var(--gold);letter-spacing:.08em">' + repeatStar(yi.yearStars) + '</p><p class="mt-d">' + yi.yearStars + ' / 5・財運 ' + yi.moneyStars + ' / 5</p></div>'
+    + '</div>';
+  h1 += insight('<strong>2027年の一行要約：</strong> ' + gY.year.split('。')[0] + '。' + pick(rng, YEAR2027_TIPS_JA));
+  chapters.push({ num:'第1章', title:'2027年 丁未年、一年の大きな流れ', html:h1 });
+
+  // ---------- 第2章。金運 ----------
+  var we = ELEMENTS_JA[yi.wealthElem], oe = ELEMENTS_JA[yi.outputElem];
+  var vessel;
+  if (yi.wc === 0) vessel = '命式に財星が見えない「財星不在」の命式です。これは金運がないという意味ではなく、お金を呼ぶ通り道が才能や表現（食傷）のほうに開いているという意味です。自分で稼ぎ自分でつくる活動型の収入からお金が開きます。';
+  else if (yi.wc <= 2) vessel = '財星がほどよく収まった「素朴な器」の命式です。大きな欲がなくても、漏れる場所を塞げばコツコツ貯まる器です。';
+  else vessel = '財星がたっぷりある「大きな器」の命式です。お金が目に入りやすく、稼ぐ感覚も良いほうです。ただ器が大きいぶん、守る力も大きくある必要があります。';
+  var h2 = '';
+  h2 += paragraph('あなたの日干が' + ELEMENTS_JA[A.dayElem].ko + 'であるように、あなたにとって「お金」は' + we.ko + 'の気です。あなたの命式でこの' + we.ko + 'の気は' + yi.wc + '個、お金を育てる食傷（' + oe.ko + '）の気は' + yi.oc + '個 — ' + vessel);
+  h2 += paragraph('ところが2027年は — ' + gY.money + ' ' + gYb.money);
+  h2 += '<div class="card"><div class="card-head"><h4 class="card-title">2027 金運の星評価</h4><span class="card-sub">' + yi.moneyStars + ' / 5</span></div>'
+     + '<div class="gauge-temp" style="color:var(--gold);letter-spacing:.1em">' + repeatStar(yi.moneyStars) + '</div>'
+     + '<div class="gauge"><div class="gauge-fill" style="width:' + (yi.moneyStars * 20) + '%"></div></div>'
+     + '<p class="pillar-note">' + yi.moneyLine + '</p></div>';
+  var m1 = months[idxByWealth[0]], i1 = infos[idxByWealth[0]];
+  var m2 = months[idxByWealth[1]], i2 = infos[idxByWealth[1]];
+  var mLow = months[idxByWealth[11]], iLow = infos[idxByWealth[11]];
+  h2 += '<p><b>💰 お金が入る月 — 最初に開く扉</b></p>';
+  h2 += insight('<strong>' + m1.label + '（' + m1.ganjiHanja + '）— 月干 ' + TEN_GODS_JA[i1.godS].name + '、月支 ' + TEN_GODS_JA[i1.godB].name + '</strong><br>' + jaMonth2027Line(A, m1, i1) + ' ' + jaMoneyMonthNote(i1.godS));
+  h2 += insight('<strong>' + m2.label + '（' + m2.ganjiHanja + '）— 月干 ' + TEN_GODS_JA[i2.godS].name + '、月支 ' + TEN_GODS_JA[i2.godB].name + '</strong><br>' + jaMonth2027Line(A, m2, i2) + ' ' + jaMoneyMonthNote(i2.godS));
+  h2 += insight('<strong>⚠️ 財布を閉じるべき月 — ' + mLow.label + '（' + mLow.ganjiHanja + '）— 月干 ' + TEN_GODS_JA[iLow.godS].name + '</strong><br>' + TEN_GODS_JA[iLow.godS].monthTip + ' この月は大きな出費・衝動買い・知人絡みの金銭の提案を避け、どうしても必要な出費は一晩寝かせて決めてください。', 'caution');
+  h2 += '<p><b>2027年の金運の処方 3つ</b></p>' + bullets([
+    '収入が入った日は、10%だけ先に自動振替で取り分けておいてください。この年の金運は「先に抜く習慣」で分かれます。',
+    '大きな出費は' + mLow.shortLabel + '前後を避け、' + m1.shortLabel + '・' + m2.shortLabel + 'には入ってくるお金の使い道を帳簿に書いてみてください。',
+    pick(rng, MONEY_TIPS_JA)
+  ]);
+  chapters.push({ num:'第2章', title:'金運 — お金が入る月と扉', html:h2 });
+
+  // ---------- 第3章。仕事・キャリア運 ----------
+  var cm = months[careerIdx], ciInfo = infos[careerIdx];
+  var h3 = '';
+  h3 += paragraph(gY.work + ' ' + gYb.work);
+  h3 += insight('<strong>📈 2027年のキャリアの月 — ' + cm.label + '（' + cm.ganjiHanja + '・月干 ' + TEN_GODS_JA[ciInfo.godS].name + '）</strong><br>' + TEN_GODS_JA[ciInfo.godS].monthTip + ' ' + jaRelShortText(ciInfo.rel) + ' この月は転職・面接・プレゼン・試験など「自分を見せる場」が開きやすいです。');
+  h3 += '<p><b>2027年のキャリアの助言</b></p>' + bullets([
+    '試験・資格・面接があるなら、星の高い月（' + months[idxByLuck[0]].shortLabel + '・' + months[idxByLuck[1]].shortLabel + '）を目標に準備しましょう。',
+    '上司や同僚との摩擦は感情ではなく「基準とスケジュール」で話してください。',
+    pick(rng, CAREER_TIPS_JA)
+  ]);
+  chapters.push({ num:'第3章', title:'仕事・キャリア運', html:h3 });
+
+  // ---------- 第4章。人間関係と健康 ----------
+  var h4 = '';
+  h4 += paragraph('2027年の人との関係運から見てみましょう。' + gY.love + ' ' + jaYearBranchGeneralText(yi.relYb, A.dayB));
+  h4 += paragraph('健康は最も弱い' + weakEl.ko + 'の気が送るサインに注目してください。' + weakEl.ko + 'の気は' + weakEl.part + 'といった部位とつながっています。' + weakEl.weak + ' 2027年は' + weakEl.fix + 'で前もって気を補ってください。');
+  h4 += '<p><b>2027年の体と心のチェックリスト</b></p>' + bullets([
+    '眠る1時間前には画面を消して、' + pick(rng, SLEEP_TIPS_JA),
+    '水・コーヒー・お酒の量を調整し、定期健診は先延ばしにしないでください。',
+    pick(rng, HEALTH_TIPS_JA)
+  ]);
+  h4 += insight('<strong>関係の一行：</strong> ' + (yi.relYb.type === 'chung' ? '揺れる人ほど、軸を保たせてくれる人のそばにいてください。今年は「誰が味方か」を先に見ましょう。' : '今年の福は人から来ます。先に手を差し伸べる側になってみてください。'));
+  chapters.push({ num:'第4章', title:'人間関係と健康', html:h4 });
+
+  // ---------- 第5章。カレンダー ----------
+  var h5 = '<p>2027年1月から12月まで、月ごとに星が送った星評価と一行運勢です。星の高い月には大きなことを押し進め、低い月には休みましょう。</p>';
+  h5 += '<div class="month-grid">';
+  months.forEach(function(m, i){
+    var inf = infos[i];
+    var cls = 'month-card';
+    if (i === idxByWealth[0] || i === idxByWealth[1]) cls += ' is-hot';
+    else if (i === idxByWealth[11]) cls += ' is-caution';
+    h5 += '<div class="' + cls + '"><div class="month-top"><strong>' + m.shortLabel + '</strong><span class="ganji">' + m.ganjiHanja + '</span></div>'
+       + '<div class="month-stars"><span>' + repeatStar(inf.stars) + '</span><span class="m-tag">' + month2027Tag(inf) + '</span></div>'
+       + '<p>' + jaMonth2027Line(A, m, inf) + '</p></div>';
+  });
+  h5 += '</div>';
+  h5 += '<p class="pillar-note">月別の地支は節気の区間を基準に割り当てています。月初の数日は前月の気が続くことがあります。</p>';
+  chapters.push({ num:'第5章', title:'2027年 月別運勢カレンダー', html:h5 });
+
+  // ---------- 第6章。幸運の鍵 ----------
+  var suppElem = ELEMENTS_JA[(A.dayElem + 4) % 5];
+  var luckyNum = randInt(rng, 1, 9);
+  var luckyNum2 = randInt(rng, 2, 9);
+  var h6 = paragraph('運の最後のひとつは、小さくて具体的なものです。2027年にあなたがそばに置いておくと良いものを集めました。');
+  h6 += '<div class="mini-grid">'
+    + '<div class="mini-tile"><p class="mt-k">幸運の色</p><p class="mt-v">' + weakEl.color + '</p><p class="mt-d">足りない' + weakEl.ko + 'の気を補う色</p></div>'
+    + '<div class="mini-tile"><p class="mt-k">幸運の方角</p><p class="mt-v">' + weakEl.dir + '</p><p class="mt-d">散歩・約束・引っ越しに良い方角</p></div>'
+    + '<div class="mini-tile"><p class="mt-k">幸運のアイテム</p><p class="mt-v">' + weakEl.item + '</p><p class="mt-d">バッグ・机・部屋の一角に置くと良いです</p></div>'
+    + '<div class="mini-tile"><p class="mt-k">幸運の食べ物</p><p class="mt-v">' + weakEl.food + '</p><p class="mt-d">無理のない範囲で</p></div>'
+    + '<div class="mini-tile"><p class="mt-k">幸運の数字</p><p class="mt-v">' + luckyNum + ' · ' + (luckyNum + 1) + ' · ' + luckyNum2 + '</p><p class="mt-d">大切な日に少し重ねてみてください</p></div>'
+    + '<div class="mini-tile"><p class="mt-k">あなたを活かす気</p><p class="mt-v">' + suppElem.ko + '（' + suppElem.hanja + '）</p><p class="mt-d">つらいときは ' + suppElem.fix + '</p></div>'
+    + '</div>';
+  h6 += insight('<strong>2027年のひとこと：</strong> 「' + pick(rng, YEAR_QUOTES_JA) + '」');
+  chapters.push({ num:'第6章', title:'2027年 幸運の鍵', html:h6 });
+
+  return chapters;
+}
+
+/* ------------------------------------------------------------
+ * プレミアムレポート — ふたりの相性・縁 (日本語)
+ * ------------------------------------------------------------ */
+function buildReportMatchJa(A, B, md, rng, now){
+  var Awho = whoOf(A, 'あなた'), Bwho = whoOf(B, 'お相手');
+  var dA = STEM_DETAIL_JA[A.stem.ko], dB = STEM_DETAIL_JA[B.stem.ko];
+  var grade = matchGrade(md.score);
+  var chapters = [];
+
+  // ---------- 第1章。ふたりの第一印象と惹かれ合い ----------
+  var h1 = '';
+  h1 += paragraph('<span class="hl">' + Awho + 'は ' + jaStemLabel(A) + ' の日干 — 「' + dA.title + '」</span>。' + dA.essence);
+  h1 += paragraph('<span class="hl">' + Bwho + 'は ' + jaStemLabel(B) + ' の日干 — 「' + dB.title + '」</span>。' + dB.essence);
+  h1 += paragraph(jaStemPairText(md.dayStemRel, Awho, Bwho, A.stem));
+  h1 += paragraph('二人が初めて顔を合わせたときの空気はどうでしたか？ ' + pick(rng, FIRST_VIBES_JA));
+  h1 += '<p><b>互いに惹かれ合うところ</b></p>' + bullets([
+    Awho + 'の「' + dA.key + '」 — ' + pick(rng, ATTRACT_A_JA),
+    Bwho + 'の「' + dB.key + '」 — ' + pick(rng, ATTRACT_B_JA),
+    '二人の強い気：' + jaElemPairText(A.strongest, B.strongest, Awho, Bwho)
+  ]);
+  h1 += insight('<strong>第一印象の一行：</strong> ' + pick(rng, FIRST_IMPRESSION_JA));
+  chapters.push({ num:'第1章', title:'ふたりの第一印象と惹かれ合い', html:h1 });
+
+  // ---------- 第2章。日干から見る本音の相性 ----------
+  var h2 = '';
+  h2 += paragraph('<span class="hl">' + Awho + 'の恋</span> — ' + dA.love + ' ' + dA.essence);
+  h2 += paragraph('<span class="hl">' + Bwho + 'の恋</span> — ' + dB.love + ' ' + dB.essence);
+  h2 += paragraph(jaElemPairText(A.strongest, B.strongest, Awho, Bwho));
+  var compPieces = [];
+  if (B.weakest === (A.strongest + 1) % 5) compPieces.push(Awho + 'の' + ELEMENTS_JA[A.strongest].ko + 'の気は、' + Bwho + 'に足りない' + ELEMENTS_JA[B.weakest].ko + 'の気を補う相生の贈り物です。');
+  if (A.weakest === (B.strongest + 1) % 5) compPieces.push(Bwho + 'の' + ELEMENTS_JA[B.strongest].ko + 'の気は、' + Awho + 'に足りない' + ELEMENTS_JA[A.weakest].ko + 'の気を補う相生の贈り物です。');
+  if (A.strongest === B.strongest) compPieces.push('二人とも' + ELEMENTS_JA[A.strongest].ko + 'の気が強く、互いをよく理解しますが、意地が重なった瞬間は譲り合いが難しいです。');
+  if (!compPieces.length) compPieces.push(Awho + 'の' + ELEMENTS_JA[A.strongest].ko + 'の気と' + Bwho + 'の' + ELEMENTS_JA[B.strongest].ko + 'の気は違う方向を向いています。その違いを「間違い」ではなく「役割」に変えられれば、チームのような恋になります。');
+  h2 += paragraph(compPieces.join(' '));
+  h2 += paragraph('二人がぶつかるポイントはここです。' + dA.shadow + ' ' + dB.shadow);
+  h2 += '<p><b>二人の「愛の言葉」の使い方</b></p>' + bullets([
+    Awho + 'には — ' + dA.advice,
+    Bwho + 'には — ' + dB.advice,
+    pick(rng, LOVE_LANGUAGE_TIPS_JA)
+  ]);
+  h2 += insight('<strong>本音の相性の一行：</strong> ' + pick(rng, INNER_MATCH_TIPS_JA));
+  chapters.push({ num:'第2章', title:'日干から見る本音の相性', html:h2 });
+
+  // ---------- 第3章。縁の結び目 ----------
+  var h3 = '';
+  var chips = '';
+  md.stemHaps.forEach(function(n){ chips += '<span>' + n + '</span>'; });
+  md.branchHaps.forEach(function(n){ chips += '<span>' + n + '</span>'; });
+  md.triads.forEach(function(n){ chips += '<span>三合 ' + n + '</span>'; });
+  md.chungs.forEach(function(n){ chips += '<span class="chung">' + n + '</span>'; });
+  if (!chips) chips = '<span>直接の合・冲なし</span>';
+  h3 += '<div class="relation-chips">' + chips + '</div>';
+  if (md.stemHaps.length) h3 += paragraph('<span class="hl">天干の合 — ' + md.stemHaps.join('、') + '</span>。二人の考え方と表現が通じ合う場所です。話が噛み合い、説明しなくてもわかってくれる感覚があります。');
+  if (md.branchHaps.length) h3 += paragraph('<span class="hl">地支の六合 — ' + md.branchHaps.join('、') + '</span>。暮らしと習慣が互いに噛み合う場所です。一緒にいる時間が心地よく、距離が縮まりやすい縁です。');
+  if (md.triads.length) h3 += paragraph('<span class="hl">三合 — ' + md.triads.join('、') + '</span>。二人の間に流れる目的と運命の輪です。一緒にいると同じ方向を見たくなる関係です。');
+  if (md.chungs.length) h3 += paragraph('<span class="hl">冲（沖） — ' + md.chungs.join('、') + '</span>。冲は互いを押しのける気ではなく、「私たちは違うんだと確かめさせる」刺激です。冲があるカップルは喧嘩が多くても情が切れにくいことが多いです。');
+  if (!md.stemHaps.length && !md.branchHaps.length && !md.triads.length && !md.chungs.length) h3 += paragraph('二人の命式の天干・地支には直接の合も冲も現れていません。これは縁が浅いという意味ではなく、二人が自由な距離から互いを「選んでいく」関係だという意味です。合がなければ未練もない代わりに、努力したぶんだけ深くなります。');
+  h3 += paragraph(jaDayBranchPairText(md.dayBranchRel, Awho, Bwho));
+  h3 += '<div class="card"><div class="card-head"><h4 class="card-title">二人の縁の温度</h4><span class="card-sub">' + grade.title + '</span></div>'
+     + '<div class="gauge-temp">' + md.score + '<small>℃</small></div>'
+     + '<div class="gauge"><div class="gauge-fill" style="width:' + md.score + '%"></div></div>'
+     + '<div class="gauge-labels"><span>不思議な縁</span><span>王道の相性</span><span>天与の縁</span></div>'
+     + '<p class="pillar-note"><b>' + grade.title + ' — ' + grade.line + '</b><br>' + grade.desc + '</p></div>';
+  chapters.push({ num:'第3章', title:'三合・六合・冲 — 縁の結び目を読む', html:h3 });
+
+  // ---------- 第4章。2027年の転機 ----------
+  var yiA = year2027Info(A), yiB = year2027Info(B);
+  var gA = TEN_GODS_JA[yiA.godY], gB = TEN_GODS_JA[yiB.godY];
+  var h4 = '';
+  h4 += paragraph(Awho + 'にとって2027年は <span class="hl">' + gA.name + 'の年 — 「' + gA.key + '」</span>。' + gA.love);
+  h4 += paragraph(Bwho + 'にとって2027年は <span class="hl">' + gB.name + 'の年 — 「' + gB.key + '」</span>。' + gB.love);
+  h4 += paragraph('2027年の未土は、' + Awho + 'の日支 ' + jaBrLabel(A.dayB) + ' と' + yiA.relYb.label + '、' + Bwho + 'の日支 ' + jaBrLabel(B.dayB) + ' と' + yiB.relYb.label + 'の関係を結びます。');
+  var m27 = monthsOfYear(2027);
+  var scores27 = m27.map(function(m){
+    var rA = branchRel(A.dayB, m.b), rB = branchRel(B.dayB, m.b);
+    var sc = 0;
+    sc += rA.type === 'hap' ? 2 : rA.type === 'samhap' ? 1.5 : rA.type === 'chung' ? -1.5 : rA.type === 'same' ? -0.4 : 0;
+    sc += rB.type === 'hap' ? 2 : rB.type === 'samhap' ? 1.5 : rB.type === 'chung' ? -1.5 : rB.type === 'same' ? -0.4 : 0;
+    return { sc: sc, rA: rA, rB: rB };
+  });
+  var order27 = m27.map(function(m, i){ return i; }).sort(function(a, b){ return scores27[b].sc - scores27[a].sc; });
+  function pairMonthLine(idx){
+    var m = m27[idx], s = scores27[idx];
+    return m.label + '（' + m.ganjiHanja + '）— ' + Awho + 'の日支とは' + s.rA.label + '、' + Bwho + 'の日支とは' + s.rB.label + 'の関係です。' + (s.sc > 0 ? '二人の間の空気が柔らかく開く月です。' : s.sc < 0 ? '片方の感情が敏感になりやすいので、言葉を優しく選んでください。' : '穏やかに流れる月です。');
+  }
+  h4 += '<p><b>2027年、二人が肩を並べる月</b></p>';
+  h4 += insight('<strong>💞 ' + pairMonthLine(order27[0]) + '</strong><br>この月は旅行・約束・告白など「二人の記憶」になることを計画してみてください。');
+  h4 += insight('<strong>🌤️ ' + pairMonthLine(order27[1]) + '</strong>');
+  h4 += insight('<strong>⚠️ ' + pairMonthLine(order27[11]) + '</strong><br>この月は大きな決断を先延ばしにし、感情が高ぶったときは会話を翌日に回してください。', 'caution');
+  h4 += insight('<strong>2027年の二人への一行：</strong> ' + pick(rng, PAIR_2027_TIPS_JA));
+  chapters.push({ num:'第4章', title:'2027年 丁未年、ふたりの転機', html:h4 });
+
+  // ---------- 第5章。長く続く処方 ----------
+  var h5 = paragraph('長く続く関係は「生まれつきの相性」ではなく、「お互いの取扱説明書」を知るところから生まれます。この命式が教えてくれる二人の取扱説明書はこれです。');
+  h5 += '<p><b>' + Awho + 'に言ってあげたい言葉</b></p>' + bullets(pickN(rng, SAY_DO_JA, 2).concat([dA.advice]));
+  h5 += '<p><b>' + Bwho + 'に言ってあげたい言葉</b></p>' + bullets(pickN(rng, SAY_DO_JA, 2).concat([dB.advice]));
+  h5 += '<p><b>二人にとって禁句の言葉</b></p>' + bullets(pickN(rng, SAY_DONT_JA, 3));
+  h5 += '<p><b>長く続く関係のための三つの約束</b></p>' + bullets([
+    '腹が立ったとき「今話すとまずいかも」という言葉を、互いの安全装置に決めておきましょう。',
+    '「どう思ってる？」と推測せず、月に一度は直接聞いてみてください。',
+    '互いのプライドを傷つける言葉の代わりに、「私はあなたの味方だよ」を惜しまないでください。'
+  ]);
+  h5 += insight('<strong>二人へ：</strong> ' + pick(rng, FINAL_MATCH_WORDS_JA));
+  chapters.push({ num:'第5章', title:'長く続く関係のための処方', html:h5 });
+
+  return chapters;
+}
+
+/* ------------------------------------------------------------
+ * 日本語 UI 文字列・固定ページ翻訳・言語切替
+ * ------------------------------------------------------------ */
+var UI_JA = {
+  'nav-aria': 'メインメニュー',
+  'nav-products': '運勢テーマ',
+  'nav-how': '利用方法',
+  'nav-faq': 'よくある質問',
+  'nav-cta': '運勢を見る',
+  'lang-aria': '言語選択',
+  'hero-eyebrow': '🌙 ウェブトゥーンで読むプレミアム四柱推命・タロット',
+  'hero-h1': '夜が深まるほど、<br><em>星はもっと鮮やかに</em>',
+  'hero-sub': '月下堂（げっかどう）は、伝統的な四柱推命とタロットの言葉を、ウェブトゥーンのように読める物語へと紡ぎます。生年月日ひとつで、あなただけの星読みをお届けします。',
+  'hero-cta1': '今日の運勢を見る <span aria-hidden="true">→</span>',
+  'hero-cta2': '2027年 新年運勢をのぞく',
+  'hero-point1': '<span aria-hidden="true">☾</span> 万年暦に基づく四柱推命計算',
+  'hero-point2': '<span aria-hidden="true">✎</span> 無料おためし付き',
+  'hero-point3': '<span aria-hidden="true">⚡</span> 決済後すぐに閲覧',
+  'hero-tag': '<span>月下堂</span>月の下で、あなたの物語を読む',
+  'hero-img-alt': '月明かりの雪が降る韓屋の縁側、紺色のベルベットクッションの上で優雅に座り、金色のタロットカードを浮かべる月下堂の白狐イラスト',
+  'products-h2': '今日、星が届ける三つの物語',
+  'products-sub': '気になるテーマを選んでください。まずは無料おためしで確かめて、気に入ったらプレミアムレポートを閲覧できます。',
+  'how-h2': '三度のタップで、星を読む時間',
+  'how-sub': '面倒な登録もアプリのインストールも不要。生年月日を入力すればすぐに始まります。',
+  'step1-h3': 'テーマを選んで生年月日を入力',
+  'step1-p': '気になる運勢を選び、生年月日と生まれた時間を入力してください。時間がわからなくても時柱を除いて読み解きます。相性は二人分の情報を一緒に入力します。',
+  'step2-h3': '無料おためしで命式をチェック',
+  'step2-p': '命式（天干・地支）と五行のバランスを自動で計算し、星が語るおためしストーリーを三つ、無料でお見せします。',
+  'step3-h3': '決済後、ライセンスキーで全文を閲覧',
+  'step3-p': 'Gumroadのボタンからカードで決済すると、使い捨てのライセンスキーが発行されます。届いたキーを入力すると、ロックされていたプレミアムレポートがその場で開きます。',
+  'faq-h2': 'よくある質問',
+  'faq1-q': '生年月日は新暦ですか、旧暦ですか？',
+  'faq1-a': '入力は<b>新暦（西暦）の生年月日</b>が基本です。旧暦の誕生日の方は、換算サイトなどで新暦に直した日付を入力してください。節気の境目（立春・啓蟄など）は±1日ほどの誤差が出ることがあります。',
+  'faq2-q': '生まれた時間がわからないときは？',
+  'faq2-a': '「不明」を選ぶと、時柱を除いた年・月・日の三柱（六文字）で読み解きます。時柱が抜けるぶん少し広い読み方になりますが、レポートは同じように閲覧できます。',
+  'faq3-q': '決済後、レポートはどう届きますか？',
+  'faq3-a': 'Gumroadのボタンからカードで決済すると、使い捨ての<b>ライセンスキー</b>が発行されます。届いたキーをロック画面に入力すると、その場でプレミアムレポートが開きます。同じ端末では、次に入ったときも閲覧状態が保たれます。',
+  'faq4-q': '返金はできますか？',
+  'faq4-a': '見た瞬間に届くデジタルコンテンツの性質上、閲覧を始めたあとの返金は難しいです。閲覧前のご質問はInstagramのDMまでお気軽にどうぞ。',
+  'faq5-q': 'このレポートはどのくらい正確ですか？',
+  'faq5-a': '月下堂は、伝統的な四柱推命の暦計算（天干・地支・五行・十神）をもとに、それを現代的なストーリーテリングとして再解釈した<b>娯楽・参考コンテンツ</b>を提供しています。医療・法律・投資など大切な判断の根拠にはしないでください。',
+  'cta-eyebrow': '月が今日の答えを知っているなら',
+  'cta-h2': '今、自分の星が気になるなら、<br>月の下へおいでください',
+  'cta-p': '無料おためしまで20秒で十分です。',
+  'cta-btn': '運勢テーマを見に行く <span aria-hidden="true">→</span>',
+  'footer-biz-brand': '商号',
+  'footer-biz-brand-v': '月下堂（げっかどう）',
+  'footer-biz-ceo': '代表',
+  'footer-biz-reg': '事業者登録番号',
+  'footer-biz-reg-v': '000-00-00000',
+  'footer-biz-mail': '通信販売業届出',
+  'footer-biz-mail-v': '第0000-○○○号',
+  'footer-biz-addr': '住所',
+  'footer-biz-addr-v': 'ソウル特別市 ○○区 ○○路 00, 0階',
+  'footer-biz-contact': 'お問い合わせ',
+  'footer-disclaimer': '月下堂のすべてのレポートは、伝統的な四柱推命を現代的に再解釈した娯楽・参考コンテンツであり、医療・法律・投資・財務など大切な判断の根拠にはなりません。入力された生年月日情報はブラウザ内だけで計算され、サーバーへ送信・保存されることはありません。 · 利用規約（準備中） · プライバシーポリシー（準備中）',
+  'footer-link-mail': 'メールでのお問い合わせ',
+  'footer-copy': '© 2026 月下堂. All rights reserved.',
+  'sheet-back-aria': '戻る',
+  'sheet-eyebrow': '無料おためし',
+  'sheet-title': '運勢レポート',
+  'sheet-close-aria': '閉じる'
+};
+var UI_JA_META = {
+  title: '月下堂（げっかどう）— ウェブトゥーンで読むプレミアム四柱推命・タロット',
+  desc: '月の下で、あなたの物語を読む。月下堂は四柱推命とタロットを、ウェブトゥーンのように読める物語へと紡ぐプレミアム占いストアです。恋愛・復縁、2027年 丁未年の新年運勢・金運、ふたりの相性レポート。',
+  ogTitle: '月下堂（げっかどう）— ウェブトゥーンで読むプレミアム四柱推命・タロット',
+  ogDesc: '無料おためしで命式と五行を確認して、プレミアムレポートで深い物語を読みましょう。'
+};
+
+/* API(verify-license)가 돌려주는 한국어 오류 메시지를 일본어로 안내 */
+var JA_SERVER_ERRORS = {
+  '환불된 주문의 라이선스 키예요.': '返金済みの注文のライセンスキーです。',
+  '취소(차지백) 처리된 주문의 라이선스 키예요.': '取り消し（チャージバック）処理された注文のライセンスキーです。',
+  '이미 사용 횟수를 초과한 라이선스 키예요.': 'すでに使用回数の上限を超えたライセンスキーです。',
+  '라이선스 키가 맞지 않아요. 다시 확인해 주세요.': 'ライセンスキーが正しくありません。もう一度確認してください。',
+  'Gumroad 상품 연결 대기 중이에요.': 'Gumroad商品の接続を準備中です。しばらくお待ちください。',
+  '지금 라이선스를 확인할 수 없어요. 잠시 후 다시 시도해 주세요.': '現在ライセンスを確認できません。しばらくしてからもう一度お試しください。',
+  '라이선스 키를 입력해 주세요.': 'ライセンスキーを入力してください。',
+  '알 수 없는 상품이에요.': '不明な商品です。',
+  'POST 요청만 지원해요.': 'POSTリクエストのみ対応しています。'
+};
+function jaServerError(msg){
+  if (!msg) return '';
+  var s = String(msg);
+  if (JA_SERVER_ERRORS[s]) return JA_SERVER_ERRORS[s];
+  return isJa() ? 'ライセンスを確認できませんでした。もう一度お試しください。' : s;
+}
+
+function applyStaticLang(){
+  if (!isJa() || typeof document === 'undefined') return;
+  try { if (document.documentElement) document.documentElement.lang = 'ja'; } catch(e){}
+  try { document.title = UI_JA_META.title; } catch(e){}
+  try {
+    var md = document.querySelector('meta[name="description"]');
+    if (md && md.setAttribute) md.setAttribute('content', UI_JA_META.desc);
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if (ogt && ogt.setAttribute) ogt.setAttribute('content', UI_JA_META.ogTitle);
+    var ogd = document.querySelector('meta[property="og:description"]');
+    if (ogd && ogd.setAttribute) ogd.setAttribute('content', UI_JA_META.ogDesc);
+  } catch(e){}
+  try {
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++){
+      var key = nodes[i].getAttribute('data-i18n');
+      var val = UI_JA[key];
+      if (val === undefined) continue;
+      if (val.indexOf('<') !== -1) nodes[i].innerHTML = val;
+      else nodes[i].textContent = val;
+    }
+    var attrs = document.querySelectorAll('[data-i18n-attr]');
+    for (var j = 0; j < attrs.length; j++){
+      var spec = attrs[j].getAttribute('data-i18n-val') || '';
+      var p = spec.split(':');
+      if (p.length < 2) continue;
+      var ak = attrs[j].getAttribute('data-i18n-attr');
+      var av = UI_JA[ak];
+      if (av === undefined) av = p.slice(1).join(':');
+      attrs[j].setAttribute(p[0], av);
+    }
+  } catch(e){}
+}
+
+function switchLang(code){
+  try {
+    if (typeof URL === 'undefined' || typeof location === 'undefined' || !location.href) return;
+    var url = new URL(location.href);
+    if (code === 'ja') url.searchParams.set('lang', 'ja');
+    else url.searchParams.delete('lang');
+    location.href = url.toString();
+  } catch(e){}
+}
+
+function initLangUI(){
+  if (typeof document === 'undefined') return;
+  var cur = isJa() ? 'ja' : 'ko';
+  try {
+    var btns = document.querySelectorAll('.lang-btn');
+    for (var i = 0; i < btns.length; i++){
+      (function(btn){
+        var code = btn.getAttribute('data-set-lang');
+        if (btn.classList){
+          if (code === cur) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+        if (btn.setAttribute) btn.setAttribute('aria-pressed', code === cur ? 'true' : 'false');
+        if (btn.addEventListener) btn.addEventListener('click', function(){ switchLang(code); });
+      })(btns[i]);
+    }
+  } catch(e){}
+  if (isJa()){
+    applyStaticLang();
+    try {
+      var seller = document.getElementById('openSellerNote');
+      if (seller && seller.style) seller.style.display = 'none';
+    } catch(e){}
+  }
+}
+
 var API = {
-  CONFIG: CONFIG, PRODUCTS: PRODUCTS, STEMS: STEMS, BRANCHES: BRANCHES, ELEMENTS: ELEMENTS,
+  LANG: LANG, CONFIG: CONFIG, PRODUCTS: PRODUCTS, PRODUCTS_JA: PRODUCTS_JA, STEMS: STEMS, BRANCHES: BRANCHES, ELEMENTS: ELEMENTS, ELEMENTS_JA: ELEMENTS_JA,
+  STEM_DETAIL_JA: STEM_DETAIL_JA, TEN_GODS_JA: TEN_GODS_JA, UI_JA: UI_JA,
   computeSaju: computeSaju, yearMonthPillars: yearMonthPillars, dayPillarIndex: dayPillarIndex,
   monthGanji: monthGanji, upcomingMonths: upcomingMonths, monthsOfYear: monthsOfYear,
   tenGod: tenGod, branchRel: branchRel, stemRel: stemRel, matchData: matchData, matchGrade: matchGrade,
