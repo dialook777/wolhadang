@@ -25,9 +25,9 @@ const ENV_BY_PRODUCT = {
 
 // 환경변수가 아직 없을 때 쓰는 기본값 (나중에 product_id를 여기에 채워 넣어도 돼요)
 const FALLBACK_PRODUCT_IDS = {
-  love: '',
-  year2027: '',
-  match: ''
+  love: 'aM9VoX6yeZk54T87-DSmTQ==',
+  year2027: '5JNHVsQS8H--XtBiwZRZRw==',
+  match: 'GTGLqxs_ROZxL2OHph5jkQ=='
 };
 
 // 한 키로 허용할 최대 검증(사용) 횟수 — 휴대폰 + 새로고침 정도까지 여유를 둬요
