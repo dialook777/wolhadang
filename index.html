@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090818'/%3E%3Cpath d='M41 13a21 21 0 1 0 10 33A17 17 0 0 1 41 13z' fill='%23e7c27d'/%3E%3Ccircle cx='47' cy='20' r='2.4' fill='%23e7c27d'/%3E%3Ccircle cx='53' cy='29' r='1.4' fill='%23e7c27d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ============ 1. Base & tokens ============ */
 :root{
@@ -41,6 +41,10 @@
   --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   --radius:22px;
   --shadow:0 20px 50px rgba(0,0,0,.45);
+}
+html[lang="ja"]{
+  --serif:'Noto Serif JP','Gowun Batang','Nanum Myeongjo','Yu Mincho',Georgia,serif;
+  --sans:'Noto Sans JP','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Hiragino Sans','Yu Gothic',sans-serif;
 }
 .el-0{--el:var(--el0);--el-bg:var(--el0-bg);--el-line:var(--el0-line);}
 .el-1{--el:var(--el1);--el-bg:var(--el1-bg);--el-line:var(--el1-line);}
@@ -759,9 +763,9 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="#top" aria-label="월하당 홈">
+    <a class="brand" href="#top" aria-label="월하당 홈" data-i18n-aria="brand-aria">
       <span class="brand-moon" aria-hidden="true"></span>
-      <span class="brand-text"><strong>월하당</strong><span>月下堂</span></span>
+      <span class="brand-text" data-i18n="brand-text"><strong>월하당</strong><span>月下堂</span></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴" data-i18n-aria="nav-aria">
       <a href="#products" data-i18n="nav-products">운세 상품</a>
@@ -890,7 +894,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-brand">
+    <div class="footer-brand" data-i18n="footer-brand-text">
       <span class="brand-moon" aria-hidden="true"></span>
       <strong>월하당</strong><span>月下堂</span>
     </div>
@@ -4462,6 +4466,9 @@ function buildReportMatchJa(A, B, md, rng, now){
  * ------------------------------------------------------------ */
 var UI_JA = {
   'nav-aria': 'メインメニュー',
+  'brand-aria': '月下堂 ホーム',
+  'brand-text': '<strong>月下堂</strong><span>げっかどう</span>',
+  'footer-brand-text': '<span class="brand-moon" aria-hidden="true"></span><strong>月下堂</strong><span>げっかどう</span>',
   'nav-products': '運勢テーマ',
   'nav-how': '利用方法',
   'nav-faq': 'よくある質問',
