@@ -4525,7 +4525,8 @@ var UI_JA = {
   'sheet-back-aria': '戻る',
   'sheet-eyebrow': '無料おためし',
   'sheet-title': '運勢レポート',
-  'sheet-close-aria': '閉じる'
+  'sheet-close-aria': '閉じる',
+  'seller-note-btn': '販売者向け情報'
 };
 var UI_JA_META = {
   title: '月下堂（げっかどう）— ウェブトゥーンで読むプレミアム四柱推命・タロット',
@@ -4573,6 +4574,12 @@ function applyStaticLang(){
       if (val === undefined) continue;
       if (val.indexOf('<') !== -1) nodes[i].innerHTML = val;
       else nodes[i].textContent = val;
+    }
+    var arias = document.querySelectorAll('[data-i18n-aria]');
+    for (var a = 0; a < arias.length; a++){
+      var ak = arias[a].getAttribute('data-i18n-aria');
+      var av2 = UI_JA[ak];
+      if (av2 !== undefined) arias[a].setAttribute('aria-label', av2);
     }
     var attrs = document.querySelectorAll('[data-i18n-attr]');
     for (var j = 0; j < attrs.length; j++){
