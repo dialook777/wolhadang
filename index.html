@@ -770,7 +770,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
       </div>
       <div class="hero-visual">
         <figure class="hero-frame">
-          <img src="assets/hero.png" alt="달빛 눈 내리는 겨울 정원, 한옥 등불 아래 흰 북극여우와 함께 앉은 월하당 여우 언니 일러스트" width="756" height="1344">
+          <img src="assets/hero.png" alt="달빛 눈 내리는 한옥 툇마루, 남색 벨벳 쿠션 위에 도도하게 앉아 황금빛 타로 카드를 띄운 월하당 백여우 일러스트" width="756" height="1344">
           <span class="seal" aria-hidden="true">月下堂</span>
           <figcaption class="hero-tag"><span>月下堂</span>달 아래에서, 당신의 이야기를 읽다</figcaption>
         </figure>
@@ -936,7 +936,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
     </ol>
 
     <h4>5. 테스트 해보기</h4>
-    <p>아무 상품이나 누르면 여우 언니 컷신(인사 → 소개)이 나온 뒤 생년월일 입력으로 이어져요. 생년월일을 입력하면 무료 맛보기(사주 원국·오행·이야기 3토막)가 나와요. 이어서 열람코드 칸에 그 상품의 판매용 코드를 넣으면 프리미엄 리포트 전체가 열립니다. 리포트 화면 맨 아래 “PDF로 저장 / 인쇄” 버튼으로 손님용 저장본도 확인해 보세요.</p>
+    <p>아무 상품이나 누르면 🦊 월하당 백여우 컷신(인사 → 소개)이 나온 뒤 생년월일 입력으로 이어져요. 생년월일을 입력하면 무료 맛보기(사주 원국·오행·이야기 3토막)가 나와요. 이어서 열람코드 칸에 그 상품의 판매용 코드를 넣으면 프리미엄 리포트 전체가 열립니다. 리포트 화면 맨 아래 “PDF로 저장 / 인쇄” 버튼으로 손님용 저장본도 확인해 보세요.</p>
   </div>
 </div>
 
@@ -1446,7 +1446,7 @@ var PRODUCTS = [
     hook: '그 사람은 지금 나를 어떻게 생각할까? 연락이 끊긴 밤, 별이 대신 읽어드립니다.',
     tags: ['#속마음', '#재회타이밍', '#2027연애운'],
     image: 'assets/product-love.png', imgW: 1024, imgH: 1024,
-    imageAlt: '달빛 눈 내리는 겨울 정원에서 흰 여우와 붉은 인연의 실을 잡고 있는 여우 언니 일러스트',
+    imageAlt: '촛불 아래에서 윙크하며 붉은 인연의 실을 잡고 있는 월하당 백여우 일러스트',
     needPartner: true,
     teaserTitle: '별이 먼저 읽은 당신의 연애 기질',
     lockTitle: '프리미엄 리포트 · 총 5장',
@@ -1465,7 +1465,7 @@ var PRODUCTS = [
     hook: '붉은 양의 해, 2027 정미년. 내 돈그릇과 한 해의 지도를 별빛으로 펼칩니다.',
     tags: ['#2027신년운세', '#재물운', '#월별캘린더'],
     image: 'assets/product-2027.png',
-    imageAlt: '등불 아래 황금빛 부채를 펼쳐 든 여우 언니와 흰 여우 일러스트',
+    imageAlt: '등불과 황금 동전, 초승달 부적 옆에 앉아 금빛 별가루를 반짝이는 월하당 백여우 일러스트',
     needPartner: false,
     teaserTitle: '2027 정미년, 별이 먼저 본 한 해의 윤곽',
     lockTitle: '프리미엄 리포트 · 총 6장',
@@ -1485,7 +1485,7 @@ var PRODUCTS = [
     hook: '우리는 왜 여기까지 왔을까? 두 사람의 사주를 겹쳐 보면 인연의 매듭이 보입니다.',
     tags: ['#궁합', '#인연온도', '#속궁합'],
     image: 'assets/product-match.png',
-    imageAlt: '눈 내리는 한옥 퇼마루에서 해와 달의 인연 카드를 든 여우 언니와 흰 여우 일러스트',
+    imageAlt: '촛불 켜진 한옥 방 벨벳 쿠션 위, 해와 달의 인연 카드를 다정하게 내려다보는 월하당 백여우 일러스트',
     needPartner: false,
     twoPeople: true,
     teaserTitle: '두 사람의 사주가 만나면, 별이 먼저 웃어요',
@@ -2518,17 +2518,17 @@ function setCutsceneMode(on){
 /* ---------- 비주얼 노벨 컷신 (9:16) ---------- */
 var VN_GREETING = {
   image: 'assets/hero.png',
-  alt: '달빛 눈 내리는 겨울 정원, 한옥 등불 아래 흰 북극여우와 함께 앉은 월하당 여우 언니',
+  alt: '달빛 눈 내리는 한옥 툇마루, 남색 벨벳 쿠션 위에 앉아 황금빛 타로 카드를 띄운 월하당 백여우',
   eyebrow: '月下堂 · 序',
-  speaker: '여우 언니',
-  text: '어머, 왔구나? 인연이랑 앞날이 궁금해서 날 찾아온 거지? 난 월하당의 여우 언니야.',
-  button: '응, 언니한테 물어보려고'
+  speaker: '월하당 백여우',
+  text: '안녕! 나는 달 아래에서 별을 읽는 월하당 백여우야. 인연이랑 앞날이 궁금해서 날 찾아온 거지? 꼬리를 살랑살랑, 네 이야기를 들려줄게!',
+  button: '응, 백여우한테 물어보려고'
 };
 var VN_INTRO = {
   image: 'assets/scene-intro.png',
-  alt: '살짝 몸을 기울여 다정하게 미소 짓는 여우 언니와 곁에 앉은 흰 여우',
+  alt: '촛불 켜진 한옥 탁자에 앞발을 올리고 호기심 가득 고개를 기울이는 월하당 백여우',
   eyebrow: '月下堂 · 問',
-  speaker: '여우 언니',
+  speaker: '월하당 백여우',
   button: '좋아! 내 생일은...',
   lines: {
     love: '내가 너의 사주랑 그 사람 인연을 짚어줄 테니, 이름이랑 생일을 알려줄래?',
@@ -2783,11 +2783,11 @@ function renderLoading(){
   state.vnTyping = false;
   setCutsceneMode(false);
   setSheetHead(p.emoji + ' ' + p.badge + ' · 별을 읽는 중', p.title, false);
-  var lines = ['생년월일을 만세력으로 옮기는 중…', '천간과 지지를 세우는 중…', '오행의 흐름을 읽는 중…', '별이 이야기를 쓰는 중…'];
+  var lines = ['백여우가 생년월일을 만세력에 옮겨 적는 중…', '백여우가 천간과 지지를 나란히 세우는 중…', '백여우가 오행의 흐름을 꼬리 끝으로 읽는 중…', '백여우가 별빛으로 네 이야기를 쓰는 중…'];
   $('sheetBody').innerHTML = '<div class="loading-view is-scene">'
-    + '<img class="loading-scene" src="assets/scene-reading.png" alt="한옥 방 안에서 촛불처럼 빛나는 타로 카드를 펼치는 여우 언니와 카드를 들여다보는 흰 여우" width="756" height="1344">'
+    + '<img class="loading-scene" src="assets/scene-reading.png" alt="한옥 방 안 촛불 아래, 황금빛으로 빛나는 사주 카드를 앞발로 톡 건드리는 월하당 백여우" width="756" height="1344">'
     + '<div class="loading-scrim"></div>'
-    + '<div class="loading-content"><div class="loading-moon"></div><p class="loading-title">별을 읽는 중입니다</p><p class="loading-line" id="loadingLine">' + lines[0] + '</p></div>'
+    + '<div class="loading-content"><div class="loading-moon"></div><p class="loading-title">백여우가 별을 읽는 중이에요</p><p class="loading-line" id="loadingLine">' + lines[0] + '</p></div>'
     + '</div>';
   $('sheetBody').scrollTop = 0;
   state.view = 'loading';
