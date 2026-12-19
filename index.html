@@ -2995,7 +2995,7 @@ function personFieldsHtml(prefix, opts){
   var html = '';
   if (opts.showName){
     html += '<div class="field"><label for="' + prefix + '-name">' + (opts.nameLabel || t('부르는 이름', '呼び名')) + ' <span class="opt">' + t('(선택 · 리포트에 표시돼요)', '（任意・レポートに表示されます）') + '</span></label>'
-      + '<input type="text" id="' + prefix + '-name" name="' + prefix + '-name" maxlength="10" placeholder="' + (opts.namePh || t('예: 나윤', '例：さくら')) + '" autocomplete="off"></div>';
+      + '<input type="text" id="' + prefix + '-name" name="' + prefix + '-name" maxlength="10" placeholder="' + (opts.namePh || t('예: 지수', '例：さくら')) + '" autocomplete="off"></div>';
   }
   html += '<div class="field"><label for="' + prefix + '-date">' + (opts.dateLabel || t('생년월일', '生年月日')) + ' <span class="req">' + t('필수 · 양력', '必須・新暦') + '</span></label>'
     + '<input type="date" id="' + prefix + '-date" name="' + prefix + '-date" min="1920-01-01" max="2026-12-31">'
@@ -3024,10 +3024,10 @@ function renderInput(){
   body += '<div class="form-intro"><span class="fi-emoji">' + p.emoji + '</span><div><h3>' + q.title + '</h3><p>' + q.hook + '</p></div></div>';
   body += '<form class="reading-form" id="readingForm" novalidate>';
   if (p.twoPeople){
-    body += '<fieldset class="person-card"><legend><b>壹</b>' + t('나의 정보', '本人の情報') + '</legend>' + personFieldsHtml('a', { nameLabel:t('내 이름', 'あなたの名前'), namePh:t('예: 나윤', '例：さくら'), showName:true }) + '</fieldset>';
+    body += '<fieldset class="person-card"><legend><b>壹</b>' + t('나의 정보', '本人の情報') + '</legend>' + personFieldsHtml('a', { nameLabel:t('내 이름', 'あなたの名前'), namePh:t('예: 지수', '例：さくら'), showName:true }) + '</fieldset>';
     body += '<fieldset class="person-card"><legend><b>貳</b>' + t('상대방 정보', 'お相手の情報') + '</legend>' + personFieldsHtml('b', { nameLabel:t('상대방 이름', 'お相手の名前'), namePh:t('예: 그 사람', '例：あの人'), showName:true, dateLabel:t('상대방 생년월일', 'お相手の生年月日') }) + '</fieldset>';
   } else {
-    body += '<fieldset class="person-card"><legend><b>壹</b>' + t('나의 정보', '本人の情報') + '</legend>' + personFieldsHtml('a', { showName:true, namePh:t('예: 나윤', '例：さくら') }) + '</fieldset>';
+    body += '<fieldset class="person-card"><legend><b>壹</b>' + t('나의 정보', '本人の情報') + '</legend>' + personFieldsHtml('a', { showName:true, namePh:t('예: 지수', '例：さくら') }) + '</fieldset>';
     if (p.id === 'love'){
       body += '<details class="partner-box"><summary>💌 ' + t('그 사람 생년월일을 안다면?', 'あの人の生年月日がわかるなら？') + ' <small>' + t('더 정밀한 속마음 풀이', 'より精密な本音の読み解き') + '</small></summary>'
         + '<div class="partner-inner">' + personFieldsHtml('p', { showName:true, nameLabel:t('그 사람 이름', 'あの人の名前'), namePh:t('예: 그 사람', '例：あの人'), dateLabel:t('그 사람 생년월일', 'あの人の生年月日') }) + '</div></details>';
