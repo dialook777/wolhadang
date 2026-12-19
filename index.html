@@ -630,6 +630,8 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
 .pay-btn .pay-arrow{flex:none;opacity:.6;font-size:15px;}
 .pay-btn.kakao{background:#fee500;color:#1a1600;border-color:#fee500;}
 .pay-btn.kakao .pay-mark{background:#1a1600;color:#fee500;}
+.pay-btn.gumroad{background:#ff90e8;color:#111;border-color:#ff90e8;}
+.pay-btn.gumroad .pay-mark{background:#111;color:#ff90e8;}
 .pay-or{display:flex;align-items:center;gap:12px;margin:6px 0 14px;color:var(--muted);font-size:11.5px;letter-spacing:.16em;}
 .pay-or::before,.pay-or::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(231,194,125,.35),transparent);}
 .code-row{display:flex;gap:8px;}
@@ -915,11 +917,12 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
     <h3 id="sellerTitle">🌙 판매자 안내 (운영용)</h3>
     <p class="modal-sub">나윤님만 보는 체크리스트예요. 실제 손님에게는 이 내용을 숨기거나 문의 링크로 바꿔 주세요.</p>
 
-    <h4>1. 결제 링크 (카카오페이 연결 완료)</h4>
-    <p><code>CONFIG.kakaoPayUrl</code>에 나윤님의 카카오페이 송금링크(<code>https://qr.kakaopay.com/Ej9GYCDsm</code>)가 연결돼 있어요. 잠금 화면에는 카카오페이 버튼 하나만 보이고, 상품 금액(5,900원·7,900원·6,900원)을 정확히 송금한 뒤 송금자명과 상품명을 인스타그램 DM으로 보내달라는 안내가 함께 표시됩니다. 다른 결제 버튼은 제거했어요.</p>
+    <h4>1. 결제 링크 (카카오페이 연결 완료 · Gumroad 준비됨)</h4>
+    <p><code>CONFIG.kakaoPayUrl</code>에 나윤님의 카카오페이 송금링크(<code>https://qr.kakaopay.com/Ej9GYCDsm</code>)가 연결돼 있어요. 잠금 화면에는 카카오페이 버튼이 보이고, 상품 금액(5,900원·7,900원·6,900원)을 정확히 송금한 뒤 송금자명과 상품명을 인스타그램 DM으로 보내달라는 안내가 함께 표시됩니다.</p>
+    <p>Gumroad 1회용 라이선스 결제를 켜려면 <code>CONFIG.gumroadLinks</code>의 <code>love</code>·<code>year2027</code>·<code>match</code>에 Gumroad 상품 링크를 넣고, Vercel 환경변수 <code>GUMROAD_PRODUCT_LOVE</code>·<code>GUMROAD_PRODUCT_2027</code>·<code>GUMROAD_PRODUCT_MATCH</code>에 각 상품의 Gumroad product_id를 넣어 주세요. 링크가 비어 있는 동안에는 카카오페이 버튼만 보이고 사이트는 그대로 동작해요.</p>
 
     <h4>2. 판매용 열람코드</h4>
-    <p>체험용 코드와 화면 힌트는 삭제했어요. 지금은 상품별 판매용 코드가 <code>CONFIG.unlockCodes</code>에 들어 있고, 잠금 화면에는 어떤 코드도 표시되지 않아요. 결제를 확인한 뒤 그 상품의 코드를 DM으로 보내주세요. (코드는 브라우저에서 검사하기 때문에 소스 보기로 확인될 수 있어요. 본격 판매 시에는 서버 검증으로 옮기는 걸 추천해요.)</p>
+    <p>체험용 코드와 화면 힌트는 삭제했어요. 지금은 상품별 판매용 코드가 <code>CONFIG.unlockCodes</code>에 들어 있고, 잠금 화면에는 어떤 코드도 표시되지 않아요. 결제를 확인한 뒤 그 상품의 코드를 DM으로 보내주세요. (코드는 브라우저에서 검사하기 때문에 소스 보기로 확인될 수 있어요. Gumroad 라이선스 키는 <code>/api/verify-license</code> 서버 함수가 Gumroad에 직접 확인해요 — 1회용 키, 최대 2회 사용 허용, 환불·차지백은 거절돼요.)</p>
 
     <h4>3. 꼭 바꿔야 할 정보</h4>
     <ul>
@@ -932,6 +935,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.82) sepia(.
     <ol>
       <li><code>projects/saju-web/</code> 폴더 전체(assets 포함)를 그대로 올립니다.</li>
       <li>Netlify Drop에 폴더를 끌어다 놓거나, Vercel·GitHub Pages에 연결하면 끝!</li>
+      <li>Gumroad 라이선스 검증은 Vercel Serverless Function(<code>api/verify-license.js</code>, <code>package.json</code>의 <code>"type": "module"</code>)으로 동작해요. Vercel에 연결하면 <code>/api/verify-license</code>가 자동으로 살아나요.</li>
       <li>index.html의 이미지 경로는 모두 <code>assets/…</code> 상대경로라 어디에 올려도 그대로 동작해요.</li>
     </ol>
 
@@ -962,6 +966,13 @@ var CONFIG = {
     match: 'DALBIT69'
   },
   kakaoPayUrl: 'https://qr.kakaopay.com/Ej9GYCDsm',
+  // Gumroad 1회용 라이선스 키 결제 링크 — 비워 두면 카카오페이 버튼만 보여요.
+  // 링크를 넣으면 잠금 화면에 Gumroad 결제 버튼이 함께 나오고, /api/verify-license가 키를 검증해요.
+  gumroadLinks: {
+    love: '',
+    year2027: '',
+    match: ''
+  },
   instagramUrl: 'https://instagram.com/wolhadang_official',
   storageKey: 'wolhadang_unlocked_v1'
 };
@@ -2446,6 +2457,7 @@ var state = {
   rngSeed: '',
   teaser: null,
   unlocked: {},
+  verifying: false,
   vnTyping: false,
   vnFinishTyping: null
 };
@@ -2956,9 +2968,11 @@ function renderLock(){
   });
 
   var igHandle = CONFIG.instagramUrl.replace('https://instagram.com/', '@').replace('http://instagram.com/', '@');
+  var gLink = (CONFIG.gumroadLinks && CONFIG.gumroadLinks[p.id]) ? String(CONFIG.gumroadLinks[p.id]) : '';
   html += '<div class="pay-card">'
     + '<h3>열람 방법</h3>'
     + '<p class="pay-sub">카카오페이로 <b>' + fmtPrice(p.price) + '</b>을 정확히 송금한 뒤, 받은 <b>열람코드</b>를 입력하면 잠겨 있던 프리미엄 리포트 전체가 바로 열립니다.</p>'
+    + (gLink ? '<p class="pay-sub">또는 아래 <b>Gumroad</b> 버튼으로 카드 결제하면 <b>1회용 라이선스 키</b>가 발급돼요. 받은 키를 아래에 입력해도 바로 열려요. (카카오페이 열람코드도 그대로 사용할 수 있어요)</p>' : '')
     + '<ol class="pay-guide">'
     + '<li><b>카카오페이로 ' + fmtPrice(p.price) + '</b>을 정확히 송금해 주세요. (금액이 다르면 확인이 지연돼요)</li>'
     + '<li>송금 후 <b>송금자명</b>과 <b>상품명</b>을 인스타그램 DM(' + igHandle + ')으로 보내주세요. <a href="' + CONFIG.instagramUrl + '" target="_blank" rel="noopener" style="color:var(--gold-2)">DM 보내기</a></li>'
@@ -2966,10 +2980,11 @@ function renderLock(){
     + '</ol>'
     + '<div class="pay-options">'
     + '<button type="button" class="pay-btn kakao" data-action="pay" data-kind="kakao"><span class="pay-mark">pay</span><span class="pay-text"><strong>카카오페이로 ' + fmtPrice(p.price) + ' 송금하기</strong><small>송금 후 송금자명 + 상품명을 DM으로 보내주세요</small></span><span class="pay-arrow" aria-hidden="true">→</span></button>'
+    + (gLink ? '<button type="button" class="pay-btn gumroad" data-action="pay" data-kind="gumroad"><span class="pay-mark">G</span><span class="pay-text"><strong>Gumroad에서 카드로 결제하고 라이선스 키 받기</strong><small>결제하면 1회용 라이선스 키가 발급돼요 · 받은 키를 아래에 입력하면 바로 열려요</small></span><span class="pay-arrow" aria-hidden="true">→</span></button>' : '')
     + '</div>'
-    + '<div class="pay-or">이미 열람코드를 받으셨다면</div>'
+    + '<div class="pay-or">' + (gLink ? '이미 라이선스 키나 열람코드를 받으셨다면' : '이미 열람코드를 받으셨다면') + '</div>'
     + '<div class="code-row">'
-    + '<input type="text" id="codeInput" autocomplete="off" maxlength="16" placeholder="열람코드 입력" aria-label="열람코드">'
+    + '<input type="text" id="codeInput" autocomplete="off" maxlength="64" placeholder="열람코드 또는 라이선스 키" aria-label="열람코드 또는 라이선스 키">'
     + '<button type="button" class="btn btn-primary" data-action="unlock" id="unlockBtn">열람하기</button>'
     + '</div>'
     + '<p class="code-error" id="codeError" role="alert"></p>'
@@ -2979,27 +2994,76 @@ function renderLock(){
   state.view = 'lock';
 }
 
-function doUnlock(){
-  var input = $('codeInput');
-  var errEl = $('codeError');
-  if (!input || !errEl) return;
-  var val = input.value.trim().toUpperCase();
-  if (!val){ errEl.textContent = '열람코드를 입력해 주세요.'; input.focus(); return; }
-  var expected = CONFIG.unlockCodes ? CONFIG.unlockCodes[state.productId] : '';
-  var ok = !!expected && String(expected).toUpperCase() === val;
-  if (!ok){
-    errEl.textContent = '열람코드가 맞지 않아요. 다시 확인해 주세요.';
-    var row = input.parentNode;
-    row.classList.remove('shake');
-    void row.offsetWidth;
-    row.classList.add('shake');
-    input.focus();
-    return;
-  }
+function looksLikeLicenseKey(val){
+  // Gumroad 라이선스 키: 하이픈으로 구분된 영숫자 덩어리(예: A1B2C3D4-E5F6G7H8-...) 또는 12자 이상 영숫자
+  if (!val) return false;
+  if (/^[A-Z0-9]+(-[A-Z0-9]+)+$/.test(val) && val.length >= 11) return true;
+  return /^[A-Z0-9]{12,}$/.test(val);
+}
+
+function verifyLicenseKey(productId, licenseKey){
+  // /api/verify-license 서버 함수에 라이선스 키를 확인해요. 실패해도 reject하지 않고 null을 돌려줘요.
+  if (typeof fetch !== 'function') return Promise.resolve(null);
+  return fetch('/api/verify-license', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ productKey: productId, licenseKey: licenseKey })
+  }).then(function(res){
+    return res.json().catch(function(){ return null; });
+  }).catch(function(){ return null; });
+}
+
+function unlockSuccess(){
   state.unlocked[state.productId] = true;
   saveUnlocked();
   showToast('열람코드가 확인됐어요! 프리미엄 리포트를 엽니다.');
   renderReport();
+}
+
+function unlockFail(errEl, input, message){
+  errEl.textContent = message || '열람코드가 맞지 않아요. 다시 확인해 주세요.';
+  if (input && input.parentNode){
+    var row = input.parentNode;
+    row.classList.remove('shake');
+    void row.offsetWidth;
+    row.classList.add('shake');
+  }
+  if (input && input.focus) input.focus();
+}
+
+function doUnlock(){
+  var input = $('codeInput');
+  var errEl = $('codeError');
+  if (!input || !errEl) return;
+  var raw = input.value.trim();
+  var val = raw.toUpperCase();
+  if (!val){ errEl.textContent = '열람코드를 입력해 주세요.'; if (input.focus) input.focus(); return; }
+  var productId = state.productId;
+  var expected = CONFIG.unlockCodes ? CONFIG.unlockCodes[productId] : '';
+  if (expected && String(expected).toUpperCase() === val){
+    unlockSuccess();
+    return;
+  }
+  // 카카오페이 DM 열람코드가 아니면: Gumroad가 연결됐거나 라이선스 키처럼 생겼을 때 서버 검증을 시도해요.
+  var gumroadConfigured = !!(CONFIG.gumroadLinks && CONFIG.gumroadLinks[productId]);
+  var canCheckServer = typeof fetch === 'function' && (gumroadConfigured || looksLikeLicenseKey(val));
+  if (!canCheckServer){
+    unlockFail(errEl, input, '열람코드가 맞지 않아요. 다시 확인해 주세요.');
+    return;
+  }
+  if (state.verifying) return;
+  state.verifying = true;
+  var btn = $('unlockBtn');
+  if (btn){ btn.disabled = true; btn.textContent = '확인 중…'; }
+  var finish = function(data){
+    state.verifying = false;
+    if (btn){ btn.disabled = false; btn.textContent = '열람하기'; }
+    if (productId !== state.productId) return;
+    if (data && data.ok === true){ unlockSuccess(); return; }
+    var msg = (data && data.error) ? String(data.error) : '라이선스 확인 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.';
+    unlockFail(errEl, input, msg);
+  };
+  verifyLicenseKey(productId, raw).then(finish, function(){ finish(null); });
 }
 
 /* ---------- 프리미엄 리포트 ---------- */
@@ -3043,7 +3107,9 @@ function renderReport(){
 
 /* ---------- 결제 버튼 ---------- */
 function handlePay(kind){
-  var url = CONFIG.kakaoPayUrl;
+  var url = kind === 'gumroad'
+    ? ((CONFIG.gumroadLinks && CONFIG.gumroadLinks[state.productId]) ? CONFIG.gumroadLinks[state.productId] : '')
+    : CONFIG.kakaoPayUrl;
   if (!url){
     showToast('결제 링크를 준비 중이에요. 인스타그램 DM으로 문의해 주세요.');
     return;
@@ -3154,7 +3220,7 @@ var API = {
   buildReportLove: buildReportLove, buildReport2027: buildReport2027, buildReportMatch: buildReportMatch,
   makeRng: makeRng,
   _state: state,
-  _ui: { openProduct: openProduct, renderInput: renderInput, renderLoading: renderLoading, renderTeaser: renderTeaser, renderLock: renderLock, handleStart: handleStart, doUnlock: doUnlock, renderReport: renderReport, handlePay: handlePay, renderGreeting: renderGreeting, renderIntro: renderIntro, vnAdvance: vnAdvance, closeSheet: closeSheet }
+  _ui: { openProduct: openProduct, renderInput: renderInput, renderLoading: renderLoading, renderTeaser: renderTeaser, renderLock: renderLock, handleStart: handleStart, doUnlock: doUnlock, verifyLicenseKey: verifyLicenseKey, looksLikeLicenseKey: looksLikeLicenseKey, renderReport: renderReport, handlePay: handlePay, renderGreeting: renderGreeting, renderIntro: renderIntro, vnAdvance: vnAdvance, closeSheet: closeSheet }
 };
 if (typeof window !== 'undefined') window.Wolhadang = API;
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
